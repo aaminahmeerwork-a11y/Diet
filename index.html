@@ -145,6 +145,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--rose)}
 .btn.light{background:var(--pink);color:var(--ink)}
 .btn.link{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:500}
 .btn:disabled{opacity:.55}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.pbtns button{border:1px solid var(--line);background:var(--pink2);border-radius:16px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:500}
+.pbtns svg.i{width:26px;height:26px}
+.pbox{display:flex;align-items:center;gap:12px;background:var(--pink2);border-radius:16px;padding:8px;margin-bottom:12px}
+.pbox img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.pbox div{flex:1;min-width:0}.pbox b{display:block;font-size:13px;margin-bottom:4px}.pbox input{padding:8px 10px;font-size:14px;background:#fff;border-radius:10px}
+.pbox button{border:0;background:none;font-size:22px;color:var(--muted);padding:0 8px}
+.thumb img{width:100%;height:100%;object-fit:cover;border-radius:14px}
 .rchips{display:flex;gap:6px;overflow-x:auto;margin-top:12px}
 .rchips button{flex:none;border:0;background:var(--pink2);border-radius:18px;padding:7px 12px;font-size:12.5px;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .irow{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left}
@@ -267,6 +275,7 @@ nav button.on svg.i.f{fill:var(--ink)}
     <button class="li" onclick="sheetAllowance()"><svg class="i"><use href="#i-flame"/></svg><span>Daily Allowance</span><small id="pKcal"></small><svg class="i"><use href="#i-right"/></svg></button>
     <button class="li" onclick="sheetKey()"><svg class="i"><use href="#i-key"/></svg><span>AI Key</span><small id="pKey"></small><svg class="i"><use href="#i-right"/></svg></button>
     <button class="li" onclick="go('food')"><svg class="i"><use href="#i-clock"/></svg><span>Past Days</span><svg class="i"><use href="#i-right"/></svg></button>
+    <button class="li" onclick="sheetLabels()"><svg class="i"><use href="#i-camera"/></svg><span>Saved Labels</span><small id="pLabels"></small><svg class="i"><use href="#i-right"/></svg></button>
     <button class="li" onclick="sheetBackup()"><svg class="i"><use href="#i-save"/></svg><span>Backup & Restore</span><svg class="i"><use href="#i-right"/></svg></button>
     <button class="li" onclick="showSplash(true)"><svg class="i"><use href="#i-heart"/></svg><span>Today's Quote</span><svg class="i"><use href="#i-right"/></svg></button>
   </div>
@@ -310,6 +319,8 @@ nav button.on svg.i.f{fill:var(--ink)}
   <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
   <symbol id="i-pct" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/><path d="M3 4v4M2 4v3a1 1 0 0 0 2 0V4M3 8v12M21 4c-1 .5-1.5 2-1.5 4h1.5v12"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
 </svg>
 
@@ -326,9 +337,9 @@ const store = {
   get(k, d) { let v; try { v = DEMO ? mem[k] : localStorage.getItem('diet_' + k); } catch (e) { v = mem[k]; } return v == null ? d : JSON.parse(v); },
   set(k, v) { const s = JSON.stringify(v); if (DEMO) { mem[k] = s; return; } try { localStorage.setItem('diet_' + k, s); } catch (e) { mem[k] = s; } }
 };
-let settings, entries, weights, lockins, daily;
-function load() { settings = store.get('settings', null); entries = store.get('entries', []); weights = store.get('weights', []); lockins = store.get('lockins', []); daily = store.get('daily', {}); }
-function save() { store.set('settings', settings); store.set('entries', entries); store.set('weights', weights); store.set('lockins', lockins); store.set('daily', daily); }
+let settings, entries, weights, lockins, daily, products;
+function load() { settings = store.get('settings', null); entries = store.get('entries', []); weights = store.get('weights', []); lockins = store.get('lockins', []); daily = store.get('daily', {}); products = store.get('products', []); }
+function save() { store.set('settings', settings); store.set('entries', entries); store.set('weights', weights); store.set('lockins', lockins); store.set('daily', daily); store.set('products', products); }
 
 /* ---------- dates ---------- */
 const pad = n => String(n).padStart(2, '0');
@@ -378,7 +389,7 @@ function closeFinishedLocks() { const t = todayKey(); lockins.forEach(l => { if 
 const mealName = ts => { const h = new Date(ts).getHours(); return h < 11 ? 'Breakfast' : h < 15 ? 'Lunch' : h < 17 ? 'Snack' : 'Dinner'; };
 
 /* ---------- AI ---------- */
-async function ask(system, user, maxTokens = 700) {
+async function ask(system, user, maxTokens = 700) { // user can be text or a content array
   if (!settings?.key) throw new Error('Add your AI key in Profile first.');
   const res = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
@@ -397,8 +408,16 @@ Rules:
 - Otherwise use typical UK supermarket labels and UK official food composition data (McCance and Widdowson).
 - Use their quantities and sizes. For vague amounts use standard UK portion sizes.
 - kcal as whole numbers, protein and fibre to 1 decimal place.
+- If they list a homemade dish's ingredients and say how much they had (e.g. "I had a quarter"), total the whole dish and log ONE item for their share.
 - Give each item one fitting food emoji.
 Reply with JSON only, no other text: {"items":[{"name":"short name","amount":"e.g. 100ml","kcal":0,"protein":0,"fibre":0,"emoji":"🥛"}]}`;
+const COMBO_SYS = `You are a UK nutrition calculator. The user logs everything they ate in one go: some photos plus some typed lines. Return one list covering ALL of it.
+For a NUTRITION LABEL photo: read the product name and brand and the printed values per 100g/100ml and per serving (kcal, protein g, fibre g; 0 if fibre isn't shown). Work out the amount they say they had (assume 1 serving if they don't say). Use only numbers printed on the label. Also add the product to "products".
+For a MEAL photo: identify each food, estimate portions from the photo and use their notes (a named shop or restaurant means use its published UK nutrition where you know it; homemade means a typical home recipe including any oil or extras they mention; if they ate part of it, scale down). Be realistic, hidden oil and sauces count.
+For typed lines: if they state kcal use exactly that times the quantity; a named brand means that brand's UK label; otherwise typical UK supermarket values (McCance and Widdowson). If they list a homemade dish's ingredients and say how much they had, total the dish and log ONE item for their share.
+kcal whole numbers, protein and fibre to 1 decimal place, one emoji per item.
+Reply with JSON only: {"items":[{"name":"short name","amount":"what they had","kcal":0,"protein":0,"fibre":0,"emoji":"🍞"}],"products":[{"name":"brand + product","per100":{"kcal":0,"protein":0,"fibre":0},"serving":{"size":"e.g. 1 slice (40g)","kcal":0,"protein":0,"fibre":0}}]}`;
+const savedLabels = () => products.length ? '\n\nSaved labels from her own photos (use these exact values when she mentions the product):\n' + products.slice(0, 40).map(p => `- ${p.name}: per 100g ${p.per100?.kcal} kcal, ${p.per100?.protein}g protein, ${p.per100?.fibre || 0}g fibre; per serving (${p.serving?.size || '?'}) ${p.serving?.kcal} kcal, ${p.serving?.protein}g protein`).join('\n') : '';
 const actSys = () => `You estimate calories burned during exercise for a ${settings?.sex === 'm' ? 'man' : 'woman'} weighing ${curWeight() || 70} kg${settings?.age ? ', age ' + settings.age : ''}. Use MET values from the Compendium of Physical Activities. Be realistic, not generous. Count only calories above resting. Give each item one fitting emoji.
 Reply with JSON only: {"items":[{"name":"short name","amount":"e.g. 30 min","kcal":0,"emoji":"🚶‍♀️"}]}`;
 async function maybeNudge() {
@@ -568,17 +587,18 @@ function showSplash(force) {
   const k = todayKey(); daily[k] = daily[k] || {};
   if (!force && daily[k].splashSeen) return;
   const q = todayQuote(); $('spQ').textContent = q[0]; $('spQ').classList.toggle('long', q[0].length > 70); $('spBy').textContent = q[1] || '';
-  $('splash').classList.add('on');
+  $('splash').classList.add('on'); history.pushState({ splash: 1 }, '');
 }
-window.hideSplash = () => { const k = todayKey(); daily[k] = daily[k] || {}; daily[k].splashSeen = true; save(); $('splash').classList.remove('on'); };
+window.hideSplash = () => { const k = todayKey(); daily[k] = daily[k] || {}; daily[k].splashSeen = true; save(); if (!$('splash').classList.contains('on')) return; $('splash').classList.remove('on'); if (history.state?.splash) history.back(); };
 
 /* ---------- UI helpers ---------- */
 function toast(m) { const t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 2800); }
-function sheet(html, cls = '') { $('sheet').className = 'sheet ' + cls; $('sheet').innerHTML = '<div class="grab"></div>' + html; $('modal').classList.add('on'); }
-window.closeSheet = () => $('modal').classList.remove('on');
+function sheet(html, cls = '') { if (!$('modal').classList.contains('on')) history.pushState({ sheet: 1 }, ''); $('sheet').className = 'sheet ' + cls; $('sheet').innerHTML = '<div class="grab"></div>' + html; $('modal').classList.add('on'); }
+window.closeSheet = () => { if (!$('modal').classList.contains('on')) return; $('modal').classList.remove('on'); if (history.state?.sheet) history.back(); };
 $('modal').onclick = e => { if (e.target.id === 'modal') closeSheet(); };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-function go(v) { document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x.dataset.v === v)); document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v)); window.scrollTo(0, 0); }
+let curView = 'home';
+function go(v, fromBack) { if (!fromBack && v !== curView) history.pushState({ v }, ''); curView = v; document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x.dataset.v === v)); document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v)); window.scrollTo(0, 0); }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.v));
 
 /* ---------- chart ---------- */
@@ -626,7 +646,7 @@ let viewDay = null;
 window.shiftDay = n => { const nk = addDays(viewDay, n); if (nk > todayKey()) return; viewDay = nk; renderFood(); };
 function entryCard(e) {
   const em = e.items[0]?.emoji || (e.type === 'food' ? '🍽️' : '🏃‍♀️'), kc = e.items.reduce((a, i) => a + (+i.kcal || 0), 0);
-  return `<button class="meal" onclick="openEntry('${e.id}')"><div class="thumb">${em}</div><div class="txt"><b>${e.type === 'food' ? mealName(e.ts) : 'Activity'} · ${fmtTime(e.ts)}</b><span>${esc(e.items.map(i => i.name).join(', '))}</span><em class="${e.type === 'food' ? '' : 'burn'}">${e.type === 'food' ? fmt(kc) + ' kcal' : '−' + fmt(kc) + ' kcal'}</em></div>${ico('right')}</button>`;
+  return `<button class="meal" onclick="openEntry('${e.id}')"><div class="thumb">${e.thumb ? `<img src="${e.thumb}">` : em}</div><div class="txt"><b>${e.type === 'food' ? mealName(e.ts) : 'Activity'} · ${fmtTime(e.ts)}</b><span>${esc(e.items.map(i => i.name).join(', '))}</span><em class="${e.type === 'food' ? '' : 'burn'}">${e.type === 'food' ? fmt(kc) + ' kcal' : '−' + fmt(kc) + ' kcal'}</em></div>${ico('right')}</button>`;
 }
 function renderFood() {
   const k = viewDay, t = totals(k), allow = kcalTarget() + t.burned, isToday = k === todayKey();
@@ -649,40 +669,122 @@ window.openEntry = id => {
   sheet(`<h2>${e.type === 'food' ? mealName(e.ts) : 'Activity'} · ${fmtTime(e.ts)}</h2>
     ${e.items.map((i, n) => `<button class="irow" onclick="editItem('${id}',${n})"><span>${i.emoji || ''} ${esc(i.name)} <small>${esc(i.amount || '')}</small></span><b>${e.type === 'food' ? fmt(i.kcal) + ' kcal · ' + r1(i.protein || 0) + 'g' : '−' + fmt(i.kcal) + ' kcal'}</b></button>`).join('')}
     <div class="note">Tap an item to change it.</div>
+    ${e.thumb ? `<img src="${e.thumb}" style="width:100%;max-height:200px;object-fit:cover;border-radius:16px;margin-top:12px">` : ''}${e.text && e.src ? `<div class="note">${esc(e.text)}</div>` : ''}
     ${e.type === 'food' ? `<button class="btn light" onclick="readd('${id}')">Log this again now</button>` : ''}
     <button class="btn link" onclick="delEntry('${id}')">Delete</button>`);
 };
 window.editItem = (id, n) => {
   const e = entries.find(x => x.id === id), i = e.items[n];
   sheet(`<h2>Edit item</h2><div class="field"><label>Name</label><input id="eName" value="${esc(i.name)}"></div>
+    <div class="field"><label>Amount</label><input id="eAmt" value="${esc(i.amount || '')}" placeholder="e.g. 150ml, 3 slices"></div>
     <div class="row"><div class="field"><label>${e.type === 'food' ? 'kcal' : 'kcal burned'}</label><input id="eKcal" type="number" inputmode="numeric" value="${Math.round(i.kcal)}"></div>
     ${e.type === 'food' ? `<div class="field"><label>Protein (g)</label><input id="eProt" type="number" step="0.1" inputmode="decimal" value="${r1(i.protein || 0)}"></div>` : ''}</div>
-    <button class="btn" onclick="saveItem('${id}',${n})">Save</button><button class="btn link" onclick="removeItem('${id}',${n})">Remove item</button>`);
+    <div class="note">Change the amount and the numbers update by themselves when you save. Or type your own numbers.</div>
+    <button class="btn" id="eSave" onclick="saveItem('${id}',${n})">Save</button><button class="btn link" onclick="removeItem('${id}',${n})">Remove item</button>`);
 };
-window.saveItem = (id, n) => { const e = entries.find(x => x.id === id), i = e.items[n]; i.name = $('eName').value; i.kcal = +$('eKcal').value || 0; if ($('eProt')) i.protein = +$('eProt').value || 0; save(); renderAll(); openEntry(id); };
+const splitAmt = a => { const m = String(a || '').trim().toLowerCase().replace('½', '.5').match(/^(\d*\.?\d+)\s*(.*)$/); return m ? { n: parseFloat(m[1]), u: m[2].replace(/s$/, '').trim() } : null; };
+window.saveItem = async (id, n) => {
+  const e = entries.find(x => x.id === id), i = e.items[n];
+  const newAmt = $('eAmt').value.trim(), kc = +$('eKcal').value || 0, pr = $('eProt') ? +$('eProt').value || 0 : null;
+  const amtChanged = newAmt && newAmt !== (i.amount || ''), numsChanged = kc !== Math.round(i.kcal) || (pr != null && pr !== r1(i.protein || 0));
+  i.name = $('eName').value;
+  if (amtChanged && !numsChanged) {
+    const a = splitAmt(i.amount), b = splitAmt(newAmt);
+    if (a && b && a.n > 0 && a.u === b.u) { const k = b.n / a.n; i.kcal = Math.round(i.kcal * k); i.protein = r1((i.protein || 0) * k); i.fibre = r1((i.fibre || 0) * k); }
+    else {
+      const btn = $('eSave'); btn.disabled = true; btn.textContent = 'Updating…';
+      try {
+        const r = parseJSON(await ask('You rescale nutrition for a new portion. Reply with JSON only: {"kcal":0,"protein":0,"fibre":0}', `${i.name}: ${i.amount || 'previous portion'} was ${i.kcal} kcal, ${i.protein || 0} g protein, ${i.fibre || 0} g fibre. What is ${newAmt}?`, 100));
+        i.kcal = Math.round(r.kcal); i.protein = r1(r.protein || 0); i.fibre = r1(r.fibre || 0);
+      } catch (err) { toast(err.message); btn.disabled = false; btn.textContent = 'Save'; return; }
+    }
+    i.amount = newAmt;
+  } else { if (newAmt) i.amount = newAmt; i.kcal = kc; if (pr != null) i.protein = pr; }
+  save(); renderAll(); openEntry(id); toast('Updated');
+};
 window.removeItem = (id, n) => { const e = entries.find(x => x.id === id); e.items.splice(n, 1); if (!e.items.length) entries = entries.filter(x => x.id !== id); save(); renderAll(); closeSheet(); };
 window.delEntry = id => { if (!confirm('Delete this entry?')) return; entries = entries.filter(e => e.id !== id); save(); renderAll(); closeSheet(); };
-window.readd = id => { const e = entries.find(x => x.id === id); entries.push({ id: uid(), ts: Date.now(), type: 'food', text: e.text, items: JSON.parse(JSON.stringify(e.items)) }); save(); viewDay = todayKey(); renderAll(); closeSheet(); toast('Logged again'); maybeNudge(); };
+window.readd = id => { const e = entries.find(x => x.id === id); entries.push({ id: uid(), ts: Date.now(), type: 'food', text: e.text, items: JSON.parse(JSON.stringify(e.items)), thumb: e.thumb, src: e.src }); save(); viewDay = todayKey(); renderAll(); closeSheet(); toast('Logged again'); maybeNudge(); };
+
+/* ---------- photos ---------- */
+let photos = [], pickKind = 'label';
+function shrink(file, max, q) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const sc = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', q)); };
+    img.onerror = () => rej(new Error("Couldn't open that photo."));
+    img.src = url;
+  });
+}
+function renderPhotos() {
+  $('photoBox').innerHTML = photos.map((p, n) => `<div class="pbox"><img src="${p.thumb}"><div><b>${p.kind === 'label' ? 'Label' : 'Meal'} photo</b><input value="${esc(p.note)}" oninput="photos[${n}].note=this.value" placeholder="${p.kind === 'label' ? 'How much? e.g. 2 slices, 30g' : 'Notes? e.g. homemade, from Greggs'}"></div><button onclick="photos.splice(${n},1);renderPhotos()">×</button></div>`).join('');
+}
+window.pickPhoto = kind => { pickKind = kind; $('photoIn').click(); };
+window.gotPhoto = async inp => {
+  const files = [...inp.files]; inp.value = '';
+  for (const f of files) {
+    try { const big = await shrink(f, 1280, .82), thumb = await shrink(f, 140, .6); photos.push({ kind: pickKind, data: big.split(',')[1], thumb, note: '' }); }
+    catch (e) { toast(e.message); }
+  }
+  renderPhotos();
+  const inputs = $('photoBox').querySelectorAll('input'); inputs[inputs.length - 1]?.focus();
+};
+
+/* ---------- suggestions while typing ---------- */
+function pastLines() {
+  const seen = new Map();
+  [...entries].reverse().forEach(e => { if (e.type !== 'food') return; e.text.split('\n').forEach(l => { const t = l.trim(); if (t && !seen.has(t.toLowerCase())) seen.set(t.toLowerCase(), t); }); e.items.forEach(i => { const t = ((i.amount ? i.amount + ' ' : '') + i.name).trim(); if (!seen.has(t.toLowerCase())) seen.set(t.toLowerCase(), t); }); });
+  products.forEach(p => { if (!seen.has(p.name.toLowerCase())) seen.set(p.name.toLowerCase(), p.name); });
+  return [...seen.values()];
+}
+function curLine(ta) { const v = ta.value, c = ta.selectionStart, s = v.lastIndexOf('\n', c - 1) + 1, e = v.indexOf('\n', c); return { s, e: e < 0 ? v.length : e, text: v.slice(s, e < 0 ? v.length : e) }; }
+window.suggest = () => {
+  const ta = $('logIn'), box = $('sugg'); if (!box) return;
+  const q = curLine(ta).text.trim().toLowerCase();
+  if (q.length < 2) { box.innerHTML = ''; return; }
+  const words = q.split(/\s+/);
+  const hits = pastLines().filter(l => { const L = l.toLowerCase(); return L !== q && words.every(w => L.includes(w)); })
+    .sort((a, b) => (b.toLowerCase().startsWith(q) - a.toLowerCase().startsWith(q))).slice(0, 6);
+  box.innerHTML = hits.map(h => `<button onmousedown="event.preventDefault()" onclick="useSugg(this.textContent)">${esc(h)}</button>`).join('');
+};
+window.useSugg = t => {
+  const ta = $('logIn'), L = curLine(ta), v = ta.value;
+  const after = v.slice(L.e);
+  ta.value = v.slice(0, L.s) + t + (after.startsWith('\n') ? after : '\n' + after);
+  const pos = L.s + t.length + 1; ta.focus(); ta.setSelectionRange(pos, pos); $('sugg').innerHTML = '';
+};
 
 /* ---------- log sheet ---------- */
 window.openLog = mode => {
-  const seen = new Set(), recent = [];
-  [...entries].reverse().forEach(e => { if (e.type === 'food' && !seen.has(e.text) && recent.length < 8) { seen.add(e.text); recent.push(e); } });
+  photos = [];
   sheet(`<h2>${mode === 'food' ? 'Log food' : 'Track activity'}</h2>
-    <textarea id="logIn" placeholder="${mode === 'food' ? 'Around 100ml whole milk\n2 slices white bread, each 78kcal\n1 large plum' : '30 min brisk walk\n45 min gym, weights'}"></textarea>
-    <div class="note">Type it how you'd say it. One thing per line.</div>
-    <button class="btn" id="logBtn" onclick="submitLog('${mode}')">Add</button>
-    ${mode === 'food' && recent.length ? `<div class="note" style="margin-top:14px">Recent, tap to log again</div><div class="rchips">${recent.map(e => `<button onclick="readd('${e.id}')">${e.items[0]?.emoji || ''} ${esc(e.text.split('\n')[0])}${e.text.includes('\n') ? ' +' : ''}</button>`).join('')}</div>` : ''}`);
+    ${mode === 'food' ? `<div class="pbtns"><button onclick="pickPhoto('label')">${ico('camera')}Photo of label</button><button onclick="pickPhoto('meal')">${ico('plate')}Photo of meal</button></div><div id="photoBox"></div><input type="file" id="photoIn" accept="image/*" multiple style="display:none" onchange="gotPhoto(this)">` : ''}
+    <div class="rchips" id="sugg" style="margin:0 0 8px"></div>
+    <textarea id="logIn" oninput="suggest()" onclick="suggest()" placeholder="${mode === 'food' ? 'Around 100ml whole milk\n2 slices white bread, each 78kcal\n2 boiled eggs' : '30 min brisk walk\n45 min gym, weights'}"></textarea>
+    <div class="note">${mode === 'food' ? "Put everything you had on separate lines and add as many photos as you like. It all gets logged together. For a homemade dish, list the ingredients and say how much you had, e.g. \"I had a quarter\"." : "Type it how you'd say it. One thing per line."}</div>
+    <button class="btn" id="logBtn" onclick="submitLog('${mode}')">Add</button>`);
   setTimeout(() => $('logIn')?.focus(), 250);
 };
 window.submitLog = async mode => {
-  const text = $('logIn').value.trim(); if (!text) return;
-  const b = $('logBtn'); b.disabled = true; b.textContent = 'Working it out…';
+  const text = $('logIn').value.trim(), ph = mode === 'food' ? photos.slice() : [];
+  if (!text && !ph.length) return;
+  const b = $('logBtn'); b.disabled = true; b.textContent = ph.length ? 'Reading your photos…' : 'Working it out…';
   try {
-    const r = parseJSON(await ask(mode === 'food' ? FOOD_SYS : actSys(), text));
-    if (!r.items?.length) throw new Error("Couldn't read that, try rewording.");
-    entries.push({ id: uid(), ts: Date.now(), type: mode, text, items: r.items }); save(); viewDay = todayKey(); renderAll(); closeSheet();
-    toast(mode === 'food' ? 'Added ' + fmt(r.items.reduce((a, i) => a + (+i.kcal || 0), 0)) + ' kcal' : 'Burned ' + fmt(r.items.reduce((a, i) => a + (+i.kcal || 0), 0)) + ' kcal');
+    let sys, msg;
+    if (ph.length) {
+      sys = COMBO_SYS; msg = [];
+      ph.forEach((p, n) => { msg.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: p.data } }); msg.push({ type: 'text', text: `Photo ${n + 1} is a ${p.kind === 'label' ? 'NUTRITION LABEL. How much I had: ' : 'MEAL. My notes: '}${p.note || 'none'}` }); });
+      msg.push({ type: 'text', text: (text ? 'I also had (typed):\n' + text : 'Nothing typed.') + savedLabels() });
+    } else { sys = mode === 'food' ? FOOD_SYS : actSys(); msg = mode === 'food' ? text + savedLabels() : text; }
+    const r = parseJSON(await ask(sys, msg, 1400));
+    if (!r.items?.length) throw new Error(r.error ? "Couldn't read that: " + r.error : "Couldn't read that, try rewording.");
+    (r.products || []).filter(p => p?.name).forEach(p => { products = [p, ...products.filter(x => x.name.toLowerCase() !== p.name.toLowerCase())]; });
+    const notes = ph.map(p => p.note).filter(Boolean).join(', ');
+    const etext = ph.length ? r.items.map(i => i.name).join(', ') + (notes ? ' (' + notes + ')' : '') : text;
+    entries.push({ id: uid(), ts: Date.now(), type: mode, text: etext, items: r.items, thumb: ph.find(p => p.kind === 'meal')?.thumb || ph[0]?.thumb, src: ph.length ? 'photo' : undefined });
+    save(); viewDay = todayKey(); renderAll(); closeSheet();
+    const tot = fmt(r.items.reduce((a, i) => a + (+i.kcal || 0), 0));
+    toast(mode === 'food' ? `Added ${tot} kcal` + (r.products?.length ? ` · saved ${r.products.length} label${r.products.length > 1 ? 's' : ''}` : '') : 'Burned ' + tot + ' kcal');
     if (mode === 'food') maybeNudge();
   } catch (e) { toast(e.message); b.disabled = false; b.textContent = 'Add'; }
 };
@@ -760,7 +862,7 @@ function renderProfile() {
   $('pName').textContent = (s.name || 'You') + ' ♡';
   $('pGoal').textContent = s.goal && curWeight() ? 'Lose ' + r1(Math.max(0, curWeight() - s.goal)) + ' kg' : '';
   $('pKcal').textContent = kcalTarget() ? fmt(kcalTarget()) + ' kcal' : '';
-  $('pKey').textContent = s.key ? 'Added' : 'Not added';
+  $('pKey').textContent = s.key ? 'Added' : 'Not added'; $('pLabels').textContent = products.length ? products.length : '';
 }
 window.sheetNumbers = () => {
   const s = settings || {};
@@ -794,11 +896,12 @@ window.sheetAllowance = () => {
 };
 window.useAuto = () => { delete settings.manualKcal; save(); renderAll(); sheetAllowance(); };
 window.sheetKey = () => sheet(`<h2>AI key</h2><div class="field"><input id="sKey" type="password" placeholder="sk-ant-..." autocomplete="off" value="${esc(settings?.key || '')}"></div><div class="note">From platform.claude.com. It's saved only on this phone and only sent to Anthropic.</div><button class="btn" onclick="settings={...(settings||{}),key:$('sKey').value.trim()};save();renderAll();closeSheet();toast('Saved')">Save</button>`);
+window.sheetLabels = () => sheet(`<h2>Saved labels</h2>${products.length ? products.map((p, n) => `<div class="irow"><span>${esc(p.name)}<br><small>${p.serving?.size ? esc(p.serving.size) + ': ' + fmt(p.serving.kcal) + ' kcal · ' : ''}${fmt(p.per100?.kcal || 0)} kcal per 100g</small></span><button style="border:0;background:none;font-size:18px;color:var(--muted)" onclick="products.splice(${n},1);save();renderAll();sheetLabels()">×</button></div>`).join('') : '<div class="empty">Labels you photograph are saved here, so next time you can just type the name.</div>'}`);
 window.sheetBackup = () => sheet(`<h2>Backup & restore</h2><button class="btn" onclick="exportData()">Save backup file</button><button class="btn light" onclick="$('impFile').click()">Restore from file</button><div class="note">Restore replaces everything on this phone. Your AI key isn't included in backups.</div>`);
-window.exportData = () => { const blob = new Blob([JSON.stringify({ settings: { ...settings, key: undefined }, entries, weights, lockins, daily }, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'diet-backup-' + todayKey() + '.json'; a.click(); };
+window.exportData = () => { const blob = new Blob([JSON.stringify({ settings: { ...settings, key: undefined }, entries, weights, lockins, daily, products }, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'diet-backup-' + todayKey() + '.json'; a.click(); };
 $('impFile').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
-  try { const d = JSON.parse(await f.text()); if (!confirm('Replace everything on this phone with this backup?')) return; const key = settings?.key; settings = { ...d.settings, key }; entries = d.entries || []; weights = d.weights || []; lockins = d.lockins || []; daily = d.daily || {}; save(); renderAll(); closeSheet(); toast('Backup restored'); }
+  try { const d = JSON.parse(await f.text()); if (!confirm('Replace everything on this phone with this backup?')) return; const key = settings?.key; settings = { ...d.settings, key }; entries = d.entries || []; weights = d.weights || []; lockins = d.lockins || []; daily = d.daily || {}; products = d.products || []; save(); renderAll(); closeSheet(); toast('Backup restored'); }
   catch (err) { toast("That file isn't a Diet backup."); }
 };
 
@@ -825,6 +928,12 @@ function seedDemo() {
 }
 
 /* ---------- start ---------- */
+history.replaceState({ v: 'home' }, '');
+window.addEventListener('popstate', e => {
+  if ($('modal').classList.contains('on')) { $('modal').classList.remove('on'); return; }
+  if ($('splash').classList.contains('on')) { $('splash').classList.remove('on'); const k = todayKey(); daily[k] = daily[k] || {}; daily[k].splashSeen = true; save(); return; }
+  go(e.state?.v || 'home', true);
+});
 load();
 if (DEMO) seedDemo();
 viewDay = todayKey();
