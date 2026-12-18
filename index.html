@@ -259,6 +259,7 @@ body.dark .splash{background:rgba(13,22,38,.82)}
     <button class="btile" style="background:var(--sky)" id="stepTile" onclick="openSteps()"></button>
     <div id="homeLock"></div>
   </div>
+  <div id="homeQuick"></div>
   <div class="tiles">
     <button class="tile" onclick="openLog('food')"><svg class="i"><use href="#i-plus"/></svg>Food</button>
     <button class="tile" onclick="openLog('activity')"><svg class="i"><use href="#i-shoe"/></svg>Activity</button>
@@ -504,12 +505,14 @@ Rules:
 - Use their quantities and sizes. For vague amounts use standard UK portion sizes.
 - kcal as whole numbers, protein and fibre to 1 decimal place.
 - If they list a homemade dish's ingredients and say how much they had (e.g. "I had a quarter"), total the whole dish and log ONE item for their share.
+- If an amount is vague (a handful, some, half the pack, the whole pack), estimate on the generous side so it is never under-counted. If a pack size isn't known, assume a typical large sharing bag or family pack.
 - Give each item one fitting food emoji.
 Reply with JSON only, no other text: {"items":[{"name":"short name","amount":"e.g. 100ml","kcal":0,"protein":0,"fibre":0,"emoji":"🥛"}]}`;
 const COMBO_SYS = `You are a UK nutrition calculator. The user logs everything they ate in one go: some photos plus some typed lines. Return one list covering ALL of it.
 For a NUTRITION LABEL photo: read the product name and brand and the printed values per 100g/100ml and per serving (kcal, protein g, fibre g; 0 if fibre isn't shown). Work out the amount they say they had (assume 1 serving if they don't say). Use only numbers printed on the label. Also add the product to "products".
 For a MEAL photo: identify each food, estimate portions from the photo and use their notes (a named shop or restaurant means use its published UK nutrition where you know it; homemade means a typical home recipe including any oil or extras they mention; if they ate part of it, scale down). Be realistic, hidden oil and sauces count.
 For typed lines: if they state kcal use exactly that times the quantity; a named brand means that brand's UK label; otherwise typical UK supermarket values (McCance and Widdowson). If they list a homemade dish's ingredients and say how much they had, total the dish and log ONE item for their share.
+Vague amounts (a handful, half the pack, the whole pack): estimate on the generous side so nothing is under-counted; use the pack size from a label photo if there is one, otherwise assume a typical large sharing bag.
 kcal whole numbers, protein and fibre to 1 decimal place, one emoji per item.
 Reply with JSON only: {"items":[{"name":"short name","amount":"what they had","kcal":0,"protein":0,"fibre":0,"emoji":"🍞"}],"products":[{"name":"brand + product","per100":{"kcal":0,"protein":0,"fibre":0},"serving":{"size":"e.g. 1 slice (40g)","kcal":0,"protein":0,"fibre":0}}]}`;
 const savedLabels = () => products.length ? '\n\nSaved labels from her own photos (use these exact values when she mentions the product):\n' + products.slice(0, 40).map(p => `- ${p.name}: per 100g ${p.per100?.kcal} kcal, ${p.per100?.protein}g protein, ${p.per100?.fibre || 0}g fibre; per serving (${p.serving?.size || '?'}) ${p.serving?.kcal} kcal, ${p.serving?.protein}g protein`).join('\n') : '';
@@ -688,6 +691,13 @@ function showSplash(force) {
   $('spQ').textContent = '“' + q[0] + '”'; $('spQ').classList.toggle('long', q[0].length > 60); $('spBy').textContent = q[1] || '';
   $('splash').classList.add('on'); history.pushState({ splash: 1 }, '');
 }
+function needCheckin() { const k = todayKey(), h = new Date().getHours(); return h >= 4 && !daily[k]?.checked && entries.length > 0; }
+function showCheckin() {
+  sheet(`<h2>Morning check-in</h2><div style="font-size:17px;font-weight:700;margin-bottom:6px">Did you eat anything after dinner last night?</div><div class="note" style="margin:0 0 12px">Be honest, it only helps you. It goes on yesterday, not today.</div>
+    <button class="btn light" onclick="checkinNo()">No, nothing</button><button class="btn" onclick="checkinYes()">Yes, log it</button>`);
+}
+window.checkinNo = () => { const k = todayKey(); daily[k] = daily[k] || {}; daily[k].checked = true; save(); closeSheet(); setTimeout(() => showSplash(), 350); };
+window.checkinYes = () => { $('modal').classList.remove('on'); history.replaceState({ v: curView }, ''); openLog('food', { lastNight: true }); };
 window.hideSplash = () => { const k = todayKey(); daily[k] = daily[k] || {}; daily[k].splashSeen = true; save(); if (!$('splash').classList.contains('on')) return; $('splash').classList.remove('on'); if (history.state?.splash) history.back(); };
 
 /* ---------- UI helpers ---------- */
@@ -751,6 +761,7 @@ function renderHome() {
   $('homeMeals').innerHTML = f.length ? f.map(entryCard).join('') : '<div class="empty">Nothing logged yet today.</div>';
   $('homeAct').innerHTML = `<div class="sec" style="margin-top:0"><h2>Activity</h2><a href="#" onclick="openLog('activity');return false">Add ${ico('plus', 'width:16px;height:16px')}</a></div>${a.length ? `<div style="font-size:26px;font-weight:800;letter-spacing:-.6px">${fmt(t.burned)} <small style="font-size:14px;color:var(--muted)">kcal burned</small></div><div class="note" style="color:var(--ink);opacity:.75">${esc(a.map(e => e.items.map(i => i.name).join(', ')).join(' · '))}</div>` : '<div class="note" style="margin:0">No activity yet today.</div>'}`;
   $('homeChart').innerHTML = chart(14);
+  const hr = new Date().getHours(); $('homeQuick').innerHTML = hr >= 21 || hr < 4 ? `<button class="pill dark" onclick="openLog('food')">${ico('plus')}Quick log · rough is fine</button>` : '';
   const q = todayQuote(); $('homeQuote').innerHTML = `<p>“${esc(q[0])}”</p>${q[1] ? `<small>${esc(q[1])}</small>` : ''}`;
 }
 window.toggleDark = () => { settings = { ...(settings || {}), dark: !settings?.dark }; save(); applyDark(); };
@@ -847,6 +858,14 @@ window.gotPhoto = async inp => {
   const inputs = $('photoBox').querySelectorAll('input'); inputs[inputs.length - 1]?.focus();
 };
 
+window.addAmt = a => {
+  const ta = $('logIn');
+  if (photos.length && !ta.value.trim()) { const p = photos[photos.length - 1]; p.note = (p.note ? p.note + ', ' : '') + a; renderPhotos(); return; }
+  const L = curLine(ta), v = ta.value, line = L.text.replace(/\s+$/, '');
+  if (!line) { toast('Type what it was first, e.g. crisps'); ta.focus(); return; }
+  ta.value = v.slice(0, L.s) + line + ' (' + a + ')' + v.slice(L.e); ta.focus(); const pos = L.s + line.length + a.length + 3; ta.setSelectionRange(pos, pos);
+};
+
 /* ---------- suggestions while typing ---------- */
 function pastLines() {
   const seen = new Map();
@@ -872,12 +891,14 @@ window.useSugg = t => {
 };
 
 /* ---------- log sheet ---------- */
-window.openLog = mode => {
-  photos = [];
-  sheet(`<h2>${mode === 'food' ? 'Log food' : 'Track activity'}</h2>
+let logOpts = {};
+window.openLog = (mode, opts = {}) => {
+  photos = []; logOpts = opts;
+  sheet(`<h2>${opts.lastNight ? 'Log last night' : mode === 'food' ? 'Log food' : 'Track activity'}</h2>${opts.lastNight ? '<div class="note" style="margin:-6px 0 12px">This goes on yesterday, so today starts clean. Rough is fine.</div>' : ''}
     ${mode === 'food' ? `<div class="pbtns"><button onclick="pickPhoto('label')">${ico('camera')}Photo of label</button><button onclick="pickPhoto('meal')">${ico('plate')}Photo of meal</button></div><div id="photoBox"></div><input type="file" id="photoIn" accept="image/*" multiple style="display:none" onchange="gotPhoto(this)">` : ''}
     <div class="rchips" id="sugg" style="margin:0 0 8px"></div>
     <textarea id="logIn" oninput="suggest()" onclick="suggest()" placeholder="${mode === 'food' ? 'Around 100ml whole milk\n2 slices white bread, each 78kcal\n2 boiled eggs' : '30 min brisk walk\n45 min gym, weights'}"></textarea>
+    ${mode === 'food' ? `<div class="note" style="font-weight:700;color:var(--ink);margin:10px 0 6px">No idea how much? Tap one:</div><div class="rchips" style="flex-wrap:wrap">${['a few bites', 'a handful', 'a few handfuls', 'about half the pack', 'most of the pack', 'the whole pack'].map(a => `<button onmousedown="event.preventDefault()" onclick="addAmt('${a}')">${a}</button>`).join('')}</div>` : ''}
     <div class="note">${mode === 'food' ? "Put everything you had on separate lines and add as many photos as you like. It all gets logged together. For a homemade dish, list the ingredients and say how much you had, e.g. \"I had a quarter\"." : "Type it how you'd say it. One thing per line."}</div>
     <button class="btn" id="logBtn" onclick="submitLog('${mode}')">Add</button>`);
   setTimeout(() => $('logIn')?.focus(), 250);
@@ -898,11 +919,13 @@ window.submitLog = async mode => {
     (r.products || []).filter(p => p?.name).forEach(p => { products = [p, ...products.filter(x => x.name.toLowerCase() !== p.name.toLowerCase())]; });
     const notes = ph.map(p => p.note).filter(Boolean).join(', ');
     const etext = ph.length ? r.items.map(i => i.name).join(', ') + (notes ? ' (' + notes + ')' : '') : text;
-    entries.push({ id: uid(), ts: Date.now(), type: mode, text: etext, items: r.items, thumb: ph.find(p => p.kind === 'meal')?.thumb || ph[0]?.thumb, src: ph.length ? 'photo' : undefined });
+    const lastNightTs = (() => { const d = new Date(); d.setDate(d.getDate() - 1); d.setHours(23, 30, 0, 0); return d.getTime(); })();
+    entries.push({ id: uid(), ts: logOpts.lastNight ? lastNightTs : Date.now(), meal: logOpts.lastNight ? 'Snack' : undefined, type: mode, text: etext, items: r.items, thumb: ph.find(p => p.kind === 'meal')?.thumb || ph[0]?.thumb, src: ph.length ? 'photo' : undefined });
     save(); viewDay = todayKey(); renderAll(); closeSheet();
     const tot = fmt(r.items.reduce((a, i) => a + (+i.kcal || 0), 0));
     toast(mode === 'food' ? `Added ${tot} kcal` + (r.products?.length ? ` · saved ${r.products.length} label${r.products.length > 1 ? 's' : ''}` : '') : 'Burned ' + tot + ' kcal');
-    if (mode === 'food') maybeNudge();
+    if (logOpts.lastNight) { const k = todayKey(); daily[k] = daily[k] || {}; daily[k].checked = true; save(); setTimeout(() => showSplash(), 350); }
+    else if (mode === 'food') maybeNudge();
   } catch (e) { toast(e.message); b.disabled = false; b.textContent = 'Add'; }
 };
 
@@ -1135,7 +1158,7 @@ applyDark();
 closeFinishedLocks(); save();
 renderAll();
 if (!settings) { go('profile'); setTimeout(() => { sheetNumbers(); toast('Welcome to Diet ♡ Fill in your goals to start.'); }, 300); }
-else showSplash();
+else if (needCheckin()) setTimeout(showCheckin, 200); else showSplash();
 if (!DEMO && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
