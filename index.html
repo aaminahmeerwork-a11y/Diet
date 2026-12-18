@@ -163,6 +163,8 @@ input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:16
 textarea{min-height:110px;resize:none}
 input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+input[type=checkbox]{-webkit-appearance:auto;appearance:auto;width:22px!important;height:22px!important;padding:0;accent-color:var(--ink);flex:none}
+input[type=time]{-webkit-appearance:auto;appearance:auto;min-height:48px}
 .row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
 .btn{display:block;width:100%;border:1.5px solid var(--ink);border-radius:30px;padding:14px;background:var(--lilac);color:var(--ink);font-size:15px;font-weight:800;margin-top:8px}
 .btn.light{background:var(--card)}
@@ -262,6 +264,7 @@ body.dark .splash{background:rgba(13,22,38,.82)}
     <button class="tile" onclick="openLog('activity')"><svg class="i"><use href="#i-shoe"/></svg>Activity</button>
     <button class="tile" onclick="openWeight()"><svg class="i"><use href="#i-scale"/></svg>Weight</button>
   </div>
+  <div class="card sky" id="weekCard"></div>
   <div class="card" id="mealPlan"></div>
   <div id="homeTip"></div>
   <div class="card"><div class="sec" style="margin-top:0"><h2>Today's food</h2><a href="#" onclick="go('food');return false">See all <svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></a></div><div id="homeMeals"></div>
@@ -297,6 +300,7 @@ body.dark .splash{background:rgba(13,22,38,.82)}
   <div class="card chart"><div id="bigChart"></div>
     <div class="chips" id="range"><button data-r="7">1W</button><button data-r="30" class="on">1M</button><button data-r="90">3M</button><button data-r="180">6M</button><button data-r="9999">All</button></div></div>
   <button class="pill dark" onclick="openWeight()"><svg class="i"><use href="#i-plus"/></svg>Log weight</button>
+  <div class="card chart" id="weekChart"></div>
   <div class="card" id="planCard"></div>
   <div class="sec"><h2>Stats</h2></div>
   <div class="stats3" id="stats"></div>
@@ -326,7 +330,7 @@ body.dark .splash{background:rgba(13,22,38,.82)}
   </div>
   <div class="list">
     <button class="li" onclick="sheetNumbers()"><svg class="i"><use href="#i-target"/></svg><span>My Goals</span><small id="pGoal"></small><svg class="i"><use href="#i-right"/></svg></button>
-    <button class="li" onclick="sheetAllowance()"><svg class="i"><use href="#i-flame"/></svg><span>Daily Plan</span><small id="pKcal"></small><svg class="i"><use href="#i-right"/></svg></button>
+    <button class="li" onclick="sheetAllowance()"><svg class="i"><use href="#i-flame"/></svg><span>Daily Plan & Meal Times</span><small id="pKcal"></small><svg class="i"><use href="#i-right"/></svg></button>
     <button class="li" onclick="sheetKey()"><svg class="i"><use href="#i-key"/></svg><span>AI Key</span><small id="pKey"></small><svg class="i"><use href="#i-right"/></svg></button>
     <button class="li" onclick="go('food')"><svg class="i"><use href="#i-clock"/></svg><span>Past Days</span><svg class="i"><use href="#i-right"/></svg></button>
     <button class="li" onclick="sheetLabels()"><svg class="i"><use href="#i-camera"/></svg><span>Saved Labels</span><small id="pLabels"></small><svg class="i"><use href="#i-right"/></svg></button>
@@ -429,9 +433,27 @@ function autoKcal() { const m = maintenance(); if (!m) return null; return Math.
 const kcalTarget = () => settings?.dailyKcal || 1400;
 const MEAL_DEF = { Breakfast: 350, Lunch: 400, Snack: 100, Dinner: 550 };
 const mealTargets = () => ({ ...MEAL_DEF, ...(settings?.meals || {}) });
+const bmrSet = () => settings?.bmrManual || 1300;
+const isWalk = i => i.walk === true || /walk|stroll|steps/i.test(i.name || '');
+function burned(k) { const steps = daily[k]?.steps || 0, act = dayEntries(k).filter(e => e.type !== 'food').reduce((a, e) => a + e.items.filter(i => !isWalk(i)).reduce((b, i) => b + (+i.kcal || 0), 0), 0); return { base: Math.round(bmrSet() * 1.15), steps: Math.round(steps * 0.045), act: Math.round(act), total: Math.round(bmrSet() * 1.15 + steps * 0.045 + act), stepsLogged: !!daily[k]?.steps }; }
+function weekDays() { const t = todayKey(), dow = (new Date(t + 'T12:00').getDay() + 6) % 7, out = []; for (let i = 0; i <= dow; i++) out.push(addDays(t, i - dow)); return out; }
+function weekDeficit() { return weekDays().map(k => { const eaten = totals(k).eaten, b = burned(k), logged = dayEntries(k).some(e => e.type === 'food'); return { k, eaten, burned: b.total, def: logged ? b.total - eaten : 0, logged, stepsLogged: b.stepsLogged }; }); }
+function renderWeek() {
+  const days = weekDeficit(), tot = days.reduce((a, d) => a + d.def, 0), kg = Math.abs(tot) / 7700, noSteps = days.filter(d => d.logged && !d.stepsLogged).length;
+  $('weekCard').innerHTML = `<div class="sec" style="margin-top:0"><h2>This week</h2><span class="note" style="margin:0">since Monday</span></div>
+    <div class="bigline ${tot < 0 ? 'bad' : ''}">${tot >= 0 ? '−' : '+'}${fmt(Math.abs(tot))} <small>kcal ${tot >= 0 ? 'deficit' : 'surplus'}</small></div>
+    <div class="note" style="color:var(--ink);font-weight:700">≈ ${kg.toFixed(2)} kg ${tot >= 0 ? 'lost' : 'gained'} so far</div>
+    ${noSteps ? `<div class="note">${noSteps} day${noSteps > 1 ? 's have' : ' has'} no steps entered, so they count as 0.</div>` : ''}<div class="note">Today updates as you log.</div>`;
+  const W = 330, H = 150, mx = Math.max(300, ...days.map(d => Math.abs(d.def))), mid = 70, bw = 30, names = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  let g = `<svg viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="currentColor" stroke-opacity=".2"/>`;
+  names.forEach((n, i) => { const x = 12 + i * 46, d = days[i];
+    if (d && d.logged) { const h = Math.abs(d.def) / mx * 58, up = d.def >= 0; g += `<rect x="${x}" y="${up ? mid - h : mid}" width="${bw}" height="${Math.max(2, h)}" rx="6" style="fill:${up ? 'var(--ink)' : 'var(--red)'}"/><text x="${x + bw / 2}" y="${up ? mid - h - 5 : mid + h + 13}" font-size="10" font-weight="700" text-anchor="middle" fill="currentColor">${up ? '−' : '+'}${fmt(Math.abs(d.def))}</text>`; }
+    g += `<text x="${x + bw / 2}" y="${H - 4}" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">${n}</text>`; });
+  $('weekChart').innerHTML = `<div class="sec" style="margin-top:0"><h2>Deficit by day</h2></div>${g}</svg><div class="note">Navy bars are a deficit (calories you burned but didn't eat). Red bars are a surplus.</div>`;
+}
 const stepGoal = () => settings?.stepGoal || 10000;
 const addBack = t => settings?.addBack ? t.burned : 0;
-function mealEaten(k) { const o = { Breakfast: 0, Lunch: 0, Snack: 0, Dinner: 0 }; dayEntries(k).filter(e => e.type === 'food').forEach(e => { o[mealName(e.ts)] += e.items.reduce((a, i) => a + (+i.kcal || 0), 0); }); return o; }
+function mealEaten(k) { const o = { Breakfast: 0, Lunch: 0, Snack: 0, Dinner: 0 }; dayEntries(k).filter(e => e.type === 'food').forEach(e => { o[mealOf(e)] += e.items.reduce((a, i) => a + (+i.kcal || 0), 0); }); return o; }
 const protTarget = () => Math.round((curWeight() || 60) * 0.75);
 function trend() {
   const w = sortedW().filter(p => p.ts > Date.now() - 28 * 864e5);
@@ -450,7 +472,16 @@ function lockStats(l) {
   return { total, elapsed, left, lost, remaining, suggest, tooHard, floorLoss };
 }
 function closeFinishedLocks() { const t = todayKey(); lockins.forEach(l => { if (!l.ended && l.end < t) { l.ended = true; l.endWeight = curWeight(); } }); }
-const mealName = ts => { const h = new Date(ts).getHours(); return h < 11 ? 'Breakfast' : h < 15 ? 'Lunch' : h < 17 ? 'Snack' : 'Dinner'; };
+const toMin = t => { const [h, m] = String(t).split(':').map(Number); return h * 60 + (m || 0); };
+const bfEnd = () => settings?.bfEnd || '12:00', luEnd = () => settings?.luEnd || '18:00';
+const windowOf = ts => { const d = new Date(ts), m = d.getHours() * 60 + d.getMinutes(); return m < toMin(bfEnd()) ? 'Breakfast' : m < toMin(luEnd()) ? 'Lunch' : 'Dinner'; };
+function mealOf(e) {
+  if (e.meal) return e.meal;
+  const w = windowOf(e.ts), k = keyOf(e.ts);
+  const first = dayEntries(k).filter(x => x.type === 'food' && !x.meal && windowOf(x.ts) === w).sort((a, b) => a.ts - b.ts)[0];
+  return first && first.id !== e.id ? 'Snack' : w;
+}
+const mealName = ts => windowOf(ts);
 
 /* ---------- AI ---------- */
 async function ask(system, user, maxTokens = 700) { // user can be text or a content array
@@ -483,7 +514,8 @@ kcal whole numbers, protein and fibre to 1 decimal place, one emoji per item.
 Reply with JSON only: {"items":[{"name":"short name","amount":"what they had","kcal":0,"protein":0,"fibre":0,"emoji":"🍞"}],"products":[{"name":"brand + product","per100":{"kcal":0,"protein":0,"fibre":0},"serving":{"size":"e.g. 1 slice (40g)","kcal":0,"protein":0,"fibre":0}}]}`;
 const savedLabels = () => products.length ? '\n\nSaved labels from her own photos (use these exact values when she mentions the product):\n' + products.slice(0, 40).map(p => `- ${p.name}: per 100g ${p.per100?.kcal} kcal, ${p.per100?.protein}g protein, ${p.per100?.fibre || 0}g fibre; per serving (${p.serving?.size || '?'}) ${p.serving?.kcal} kcal, ${p.serving?.protein}g protein`).join('\n') : '';
 const actSys = () => `You estimate calories burned during exercise for a ${settings?.sex === 'm' ? 'man' : 'woman'} weighing ${curWeight() || 70} kg${settings?.age ? ', age ' + settings.age : ''}. Use MET values from the Compendium of Physical Activities. Be realistic, not generous. Count only calories above resting. Give each item one fitting emoji.
-Reply with JSON only: {"items":[{"name":"short name","amount":"e.g. 30 min","kcal":0,"emoji":"🚶‍♀️"}]}`;
+Set "walk": true for walking, strolling or hiking (her steps already count these), otherwise false.
+Reply with JSON only: {"items":[{"name":"short name","amount":"e.g. 30 min","kcal":0,"walk":false,"emoji":"🏋️‍♀️"}]}`;
 async function maybeNudge() {
   const k = todayKey(); daily[k] = daily[k] || {};
   const foods = dayEntries(k).filter(e => e.type === 'food');
@@ -701,7 +733,7 @@ function renderHome() {
   $('calArc').style.strokeDashoffset = 226.2 * (1 - Math.min(1, pc)); $('calArc').style.stroke = left < 0 ? 'var(--red)' : 'var(--ink)';
   $('calPc').textContent = Math.round(pc * 100) + '%';
   const me = mealEaten(todayKey()), mt = mealTargets(), preBudget = allow - mt.Dinner, preLeft = preBudget - (t.eaten - me.Dinner);
-  if (h < 17 && me.Dinner === 0) $('calLeft').innerHTML = preLeft >= 0 ? `${fmt(preLeft)} kcal left before dinner<br>${fmt(mt.Dinner)} kept for dinner` : `<span class="bad">${fmt(-preLeft)} into your dinner calories</span>`;
+  if ((new Date().getHours() * 60 + new Date().getMinutes()) < toMin(luEnd()) && me.Dinner === 0) $('calLeft').innerHTML = preLeft >= 0 ? `${fmt(preLeft)} kcal left before dinner<br>${fmt(mt.Dinner)} kept for dinner` : `<span class="bad">${fmt(-preLeft)} into your dinner calories</span>`;
   else $('calLeft').innerHTML = left >= 0 ? `${fmt(left)} kcal left` : `<span class="bad">${fmt(-left)} kcal over</span>`;
   $('mealPlan').innerHTML = `<div class="sec" style="margin-top:0"><h2>Today's plan</h2><span class="note" style="margin:0">${fmt(kcalTarget())} kcal</span></div>` + Object.keys(mt).map(m => { const e = Math.round(me[m]), tg = mt[m], over = e > tg; return `<div class="mp"><div class="mph"><b>${m}</b><span class="${over ? 'bad' : ''}">${fmt(e)} / ${fmt(tg)}</span></div><div class="bar"><i style="width:${Math.min(100, e / tg * 100)}%;${over ? 'background:var(--red)' : ''}"></i></div></div>`; }).join('');
   const st = daily[todayKey()]?.steps || 0, sg = stepGoal();
@@ -729,7 +761,7 @@ let viewDay = null;
 window.shiftDay = n => { const nk = addDays(viewDay, n); if (nk > todayKey()) return; viewDay = nk; renderFood(); };
 function entryCard(e) {
   const em = e.items[0]?.emoji || (e.type === 'food' ? '🍽️' : '🏃‍♀️'), kc = e.items.reduce((a, i) => a + (+i.kcal || 0), 0);
-  return `<button class="meal" onclick="openEntry('${e.id}')"><div class="thumb">${e.thumb ? `<img src="${e.thumb}">` : em}</div><div class="txt"><b>${e.type === 'food' ? mealName(e.ts) : 'Activity'} · ${fmtTime(e.ts)}</b><span>${esc(e.items.map(i => i.name).join(', '))}</span><em class="${e.type === 'food' ? '' : 'burn'}">${e.type === 'food' ? fmt(kc) + ' kcal' : '−' + fmt(kc) + ' kcal'}</em></div>${ico('right')}</button>`;
+  return `<button class="meal" onclick="openEntry('${e.id}')"><div class="thumb">${e.thumb ? `<img src="${e.thumb}">` : em}</div><div class="txt"><b>${e.type === 'food' ? mealOf(e) : 'Activity'} · ${fmtTime(e.ts)}</b><span>${esc(e.items.map(i => i.name).join(', '))}</span><em class="${e.type === 'food' ? '' : 'burn'}">${e.type === 'food' ? fmt(kc) + ' kcal' : '−' + fmt(kc) + ' kcal'}</em></div>${ico('right')}</button>`;
 }
 function renderFood() {
   const k = viewDay, t = totals(k), allow = kcalTarget() + addBack(t), isToday = k === todayKey();
@@ -749,13 +781,15 @@ function renderFood() {
 }
 window.openEntry = id => {
   const e = entries.find(x => x.id === id); if (!e) return;
-  sheet(`<h2>${e.type === 'food' ? mealName(e.ts) : 'Activity'} · ${fmtTime(e.ts)}</h2>
+  sheet(`<h2>${e.type === 'food' ? mealOf(e) : 'Activity'} · ${fmtTime(e.ts)}</h2>
+    ${e.type === 'food' ? `<div class="chips" style="justify-content:flex-start;flex-wrap:wrap;margin:0 0 10px">${['Breakfast', 'Lunch', 'Dinner', 'Snack'].map(m => `<button class="${mealOf(e) === m ? 'on' : ''}" onclick="setMeal('${id}','${m}')">${m}</button>`).join('')}</div>` : ''}
     ${e.items.map((i, n) => `<button class="irow" onclick="editItem('${id}',${n})"><span>${i.emoji || ''} ${esc(i.name)} <small>${esc(i.amount || '')}</small></span><b>${e.type === 'food' ? fmt(i.kcal) + ' kcal · ' + r1(i.protein || 0) + 'g' : '−' + fmt(i.kcal) + ' kcal'}</b></button>`).join('')}
     <div class="note">Tap an item to change it.</div>
     ${e.thumb ? `<img src="${e.thumb}" style="width:100%;max-height:200px;object-fit:cover;border-radius:16px;margin-top:12px">` : ''}${e.text && e.src ? `<div class="note">${esc(e.text)}</div>` : ''}
     ${e.type === 'food' ? `<button class="btn light" onclick="readd('${id}')">Log this again now</button>` : ''}
     <button class="btn link" onclick="delEntry('${id}')">Delete</button>`);
 };
+window.setMeal = (id, m) => { const e = entries.find(x => x.id === id); e.meal = windowOf(e.ts) === m && mealOf({ ...e, meal: undefined }) === m ? undefined : m; save(); renderAll(); openEntry(id); };
 window.editItem = (id, n) => {
   const e = entries.find(x => x.id === id), i = e.items[n];
   sheet(`<h2>Edit item</h2><div class="field"><label>Name</label><input id="eName" value="${esc(i.name)}"></div>
@@ -972,15 +1006,17 @@ window.saveNumbers = () => {
 window.sheetAllowance = () => {
   const mt = mealTargets();
   sheet(`<h2>Daily plan</h2>
-    <div class="row"><div class="field"><label>Calories a day</label><input id="aK" type="number" inputmode="numeric" value="${kcalTarget()}"></div><div class="field"><label>Steps a day</label><input id="aS" type="number" inputmode="numeric" value="${stepGoal()}"></div></div>
+    <div class="row"><div class="field"><label>Calories a day</label><input id="aK" type="number" inputmode="numeric" value="${kcalTarget()}"></div><div class="field"><label>Steps a day</label><input id="aS" type="number" inputmode="numeric" value="${stepGoal()}"></div><div class="field"><label>BMR</label><input id="aBmr" type="number" inputmode="numeric" value="${bmrSet()}"></div></div>
     <div class="row">${Object.keys(mt).map(m => `<div class="field"><label>${m}</label><input id="aM${m}" type="number" inputmode="numeric" value="${mt[m]}"></div>`).join('')}</div>
-    <div class="note">Meals: breakfast before 11am, lunch 11 to 3, snack 3 to 5, dinner after 5. Your dinner calories are kept aside until then.</div>
+    <div class="row"><div class="field"><label>Breakfast ends</label><input id="aBf" type="time" value="${bfEnd()}"></div><div class="field"><label>Lunch ends</label><input id="aLu" type="time" value="${luEnd()}"></div></div>
+    <div class="note">After lunch ends it's dinner. The first thing you log in each meal time is that meal, and anything extra in the same meal time counts as a snack. Tap an entry to change it.</div>
+    <div class="note">Burned each day = BMR × 1.15 + steps × 0.045 + any activities you log (walks are left out because your steps count them).</div>
     <label style="display:flex;gap:10px;align-items:center;margin:14px 0 4px;font-weight:700;font-size:14px"><input type="checkbox" id="aB" style="width:20px;height:20px" ${settings?.addBack ? 'checked' : ''}> Add exercise calories back</label>
     <div class="note">Leave this off. Your 1,400 already allows for your steps, so adding walks back would count them twice.</div>
     <div style="margin-top:12px"><div class="irow"><span>Protein <small>healthy minimum, 0.75g per kg</small></span><b>${protTarget()} g</b></div></div>
     <button class="btn" onclick="saveAllowance()">Save</button>`);
 };
-window.saveAllowance = () => { const meals = {}; Object.keys(MEAL_DEF).forEach(m => meals[m] = +$('aM' + m).value || MEAL_DEF[m]); settings = { ...(settings || {}), dailyKcal: +$('aK').value || 1400, stepGoal: +$('aS').value || 10000, meals, addBack: $('aB').checked }; save(); renderAll(); closeSheet(); toast('Saved'); };
+window.saveAllowance = () => { const meals = {}; Object.keys(MEAL_DEF).forEach(m => meals[m] = +$('aM' + m).value || MEAL_DEF[m]); settings = { ...(settings || {}), dailyKcal: +$('aK').value || 1400, stepGoal: +$('aS').value || 10000, meals, addBack: $('aB').checked, bfEnd: $('aBf').value || '12:00', luEnd: $('aLu').value || '18:00', bmrManual: +$('aBmr').value || 1300 }; save(); renderAll(); closeSheet(); toast('Saved'); };
 window.useAuto = () => { delete settings.manualKcal; save(); renderAll(); sheetAllowance(); };
 window.sheetKey = () => sheet(`<h2>AI key</h2><div class="field"><input id="sKey" type="password" placeholder="sk-ant-..." autocomplete="off" value="${esc(settings?.key || '')}"></div><div class="note">From platform.claude.com. It's saved only on this phone and only sent to Anthropic.</div><button class="btn" onclick="settings={...(settings||{}),key:$('sKey').value.trim()};save();renderAll();closeSheet();toast('Saved')">Save</button>`);
 window.sheetLabels = () => sheet(`<h2>Saved labels</h2>${products.length ? products.map((p, n) => `<div class="irow"><span>${esc(p.name)}<br><small>${p.serving?.size ? esc(p.serving.size) + ': ' + fmt(p.serving.kcal) + ' kcal · ' : ''}${fmt(p.per100?.kcal || 0)} kcal per 100g</small></span><button style="border:0;background:none;font-size:18px;color:var(--muted)" onclick="products.splice(${n},1);save();renderAll();sheetLabels()">×</button></div>`).join('') : '<div class="empty">Labels you photograph are saved here, so next time you can just type the name.</div>'}`);
@@ -1063,7 +1099,7 @@ function renderPlan() {
   $('planCard').innerHTML = h + '</div><div class="note">Your weigh-in shows under that day\'s goal, with a ✓ when you hit it.</div><button class="btn link" onclick="restartPlan()">Restart plan from today\'s weight</button>';
 }
 
-function renderAll() { renderLift(); renderPlan(); renderHome(); renderFood(); renderProgress(); renderLockin(); renderProfile(); }
+function renderAll() { renderWeek(); renderLift(); renderPlan(); renderHome(); renderFood(); renderProgress(); renderLockin(); renderProfile(); }
 
 /* ---------- demo data (preview only) ---------- */
 function seedDemo() {
@@ -1082,7 +1118,7 @@ function seedDemo() {
   ];
   const ls = new Date(now); ls.setDate(ls.getDate() - 6);
   lockins = [{ id: 'l1', name: 'Madinah', start: keyOf(ls), end: '2027-01-05', target: 4, startWeight: 76.8 }];
-  daily = { [todayKey()]: { steps: 6240, nudge: 'Fibre is low today. Add an apple or a handful of chickpeas with dinner.', nudgeDone: true } };
+  daily = { [addDays(todayKey(), -1)]: { steps: 9100 }, [todayKey()]: { steps: 6240, nudge: 'Fibre is low today. Add an apple or a handful of chickpeas with dinner.', nudgeDone: true } };
 }
 
 /* ---------- start ---------- */
