@@ -434,6 +434,7 @@ function autoKcal() { const m = maintenance(); if (!m) return null; return Math.
 const kcalTarget = () => settings?.dailyKcal || 1400;
 const MEAL_DEF = { Breakfast: 350, Lunch: 400, Snack: 100, Dinner: 550 };
 const mealTargets = () => ({ ...MEAL_DEF, ...(settings?.meals || {}) });
+const weekTarget = () => settings?.weekTarget || 4000;
 const bmrSet = () => settings?.bmrManual || 1300;
 const isWalk = i => i.walk === true || /walk|stroll|steps/i.test(i.name || '');
 function burned(k) { const steps = daily[k]?.steps || 0, act = dayEntries(k).filter(e => e.type !== 'food').reduce((a, e) => a + e.items.filter(i => !isWalk(i)).reduce((b, i) => b + (+i.kcal || 0), 0), 0); return { base: Math.round(bmrSet() * 1.15), steps: Math.round(steps * 0.045), act: Math.round(act), total: Math.round(bmrSet() * 1.15 + steps * 0.045 + act), stepsLogged: !!daily[k]?.steps }; }
@@ -442,8 +443,10 @@ function weekDeficit() { return weekDays().map(k => { const eaten = totals(k).ea
 function renderWeek() {
   const days = weekDeficit(), tot = days.reduce((a, d) => a + d.def, 0), kg = Math.abs(tot) / 7700, noSteps = days.filter(d => d.logged && !d.stepsLogged).length;
   $('weekCard').innerHTML = `<div class="sec" style="margin-top:0"><h2>This week</h2><span class="note" style="margin:0">since Monday</span></div>
-    <div class="bigline ${tot < 0 ? 'bad' : ''}">${tot >= 0 ? '−' : '+'}${fmt(Math.abs(tot))} <small>kcal ${tot >= 0 ? 'deficit' : 'surplus'}</small></div>
-    <div class="note" style="color:var(--ink);font-weight:700">≈ ${kg.toFixed(2)} kg ${tot >= 0 ? 'lost' : 'gained'} so far</div>
+    <div class="bigline ${tot < 0 ? 'bad' : ''}">${tot >= 0 ? '' : '+'}${fmt(Math.abs(tot))} <small>/ ${fmt(weekTarget())} kcal ${tot >= 0 ? 'deficit' : 'surplus'}</small></div>
+    <div class="track" style="margin-top:10px"><i style="width:${Math.max(0, Math.min(100, tot / weekTarget() * 100))}%"></i></div>
+    <div class="note" style="color:var(--ink);font-weight:700">${tot >= weekTarget() ? 'Weekly target hit ✓' : fmt(Math.max(0, weekTarget() - tot)) + ' kcal to go this week'}</div>
+    <div class="note">≈ ${kg.toFixed(2)} kg ${tot >= 0 ? 'lost' : 'gained'} so far</div>
     ${noSteps ? `<div class="note">${noSteps} day${noSteps > 1 ? 's have' : ' has'} no steps entered, so they count as 0.</div>` : ''}<div class="note">Today updates as you log.</div>`;
   const W = 330, H = 150, mx = Math.max(300, ...days.map(d => Math.abs(d.def))), mid = 70, bw = 30, names = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
   let g = `<svg viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="currentColor" stroke-opacity=".2"/>`;
@@ -691,13 +694,15 @@ function showSplash(force) {
   $('spQ').textContent = '“' + q[0] + '”'; $('spQ').classList.toggle('long', q[0].length > 60); $('spBy').textContent = q[1] || '';
   $('splash').classList.add('on'); history.pushState({ splash: 1 }, '');
 }
-function needCheckin() { const k = todayKey(), h = new Date().getHours(); return h >= 4 && !daily[k]?.checked && entries.length > 0; }
+function needCheckin() { const k = todayKey(), h = new Date().getHours(); return h >= 4 && h < 21 && !daily[k]?.checked && entries.length > 0; }
 function showCheckin() {
-  sheet(`<h2>Morning check-in</h2><div style="font-size:17px;font-weight:700;margin-bottom:6px">Did you eat anything after dinner last night?</div><div class="note" style="margin:0 0 12px">Be honest, it only helps you. It goes on yesterday, not today.</div>
+  const y = addDays(todayKey(), -1);
+  sheet(`<h2>Morning check-in</h2>${!daily[y]?.steps ? `<div style="font-size:17px;font-weight:700;margin-bottom:6px">How many steps did you do yesterday?</div><div class="field"><input id="ckSteps" type="number" inputmode="numeric" placeholder="From your watch"></div>` : ''}<div style="font-size:17px;font-weight:700;margin-bottom:6px">Did you eat anything after dinner last night?</div><div class="note" style="margin:0 0 12px">Be honest, it only helps you. It goes on yesterday, not today.</div>
     <button class="btn light" onclick="checkinNo()">No, nothing</button><button class="btn" onclick="checkinYes()">Yes, log it</button>`);
 }
-window.checkinNo = () => { const k = todayKey(); daily[k] = daily[k] || {}; daily[k].checked = true; save(); closeSheet(); setTimeout(() => showSplash(), 350); };
-window.checkinYes = () => { $('modal').classList.remove('on'); history.replaceState({ v: curView }, ''); openLog('food', { lastNight: true }); };
+function saveCkSteps() { const el = $('ckSteps'); if (el && +el.value) { const y = addDays(todayKey(), -1); daily[y] = daily[y] || {}; daily[y].steps = +el.value; save(); renderAll(); } }
+window.checkinNo = () => { saveCkSteps(); const k = todayKey(); daily[k] = daily[k] || {}; daily[k].checked = true; save(); closeSheet(); setTimeout(() => showSplash(), 350); };
+window.checkinYes = () => { saveCkSteps(); $('modal').classList.remove('on'); history.replaceState({ v: curView }, ''); openLog('food', { lastNight: true }); };
 window.hideSplash = () => { const k = todayKey(); daily[k] = daily[k] || {}; daily[k].splashSeen = true; save(); if (!$('splash').classList.contains('on')) return; $('splash').classList.remove('on'); if (history.state?.splash) history.back(); };
 
 /* ---------- UI helpers ---------- */
@@ -761,7 +766,7 @@ function renderHome() {
   $('homeMeals').innerHTML = f.length ? f.map(entryCard).join('') : '<div class="empty">Nothing logged yet today.</div>';
   $('homeAct').innerHTML = `<div class="sec" style="margin-top:0"><h2>Activity</h2><a href="#" onclick="openLog('activity');return false">Add ${ico('plus', 'width:16px;height:16px')}</a></div>${a.length ? `<div style="font-size:26px;font-weight:800;letter-spacing:-.6px">${fmt(t.burned)} <small style="font-size:14px;color:var(--muted)">kcal burned</small></div><div class="note" style="color:var(--ink);opacity:.75">${esc(a.map(e => e.items.map(i => i.name).join(', ')).join(' · '))}</div>` : '<div class="note" style="margin:0">No activity yet today.</div>'}`;
   $('homeChart').innerHTML = chart(14);
-  const hr = new Date().getHours(); $('homeQuick').innerHTML = hr >= 21 || hr < 4 ? `<button class="pill dark" onclick="openLog('food')">${ico('plus')}Quick log · rough is fine</button>` : '';
+  const hr = new Date().getHours(); $('homeQuick').innerHTML = hr >= 21 || hr < 4 ? `<div class="row" style="margin-bottom:14px"><button class="pill dark" style="margin:0" onclick="openLog('food')">${ico('plus')}Quick log</button><button class="pill" style="margin:0" onclick="openSteps()">${ico('shoe')}Today's steps</button></div>` : '';
   const q = todayQuote(); $('homeQuote').innerHTML = `<p>“${esc(q[0])}”</p>${q[1] ? `<small>${esc(q[1])}</small>` : ''}`;
 }
 window.toggleDark = () => { settings = { ...(settings || {}), dark: !settings?.dark }; save(); applyDark(); };
@@ -938,7 +943,7 @@ window.openWeight = () => {
 };
 window.openSteps = () => {
   const k = todayKey();
-  sheet(`<h2>Steps today</h2><div class="field"><input id="stIn" type="number" inputmode="numeric" placeholder="From your watch" value="${daily[k]?.steps || ''}"></div><div class="note">Type in the total from your watch. You can update it as many times as you like.</div><button class="btn" onclick="saveSteps()">Save</button>`);
+  sheet(`<h2>Today's steps</h2><div class="field"><input id="stIn" type="number" inputmode="numeric" placeholder="From your watch" value="${daily[k]?.steps || ''}"></div><div class="note">Type the total from your watch, last thing at night is best. If you forget, the morning check-in asks for yesterday's.</div><button class="btn" onclick="saveSteps()">Save</button>`);
   setTimeout(() => $('stIn')?.focus(), 250);
 };
 window.saveSteps = () => { const k = todayKey(), v = parseInt($('stIn').value) || 0; daily[k] = daily[k] || {}; daily[k].steps = v; save(); renderAll(); closeSheet(); toast(v >= stepGoal() ? 'Step goal hit ✓' : fmt(stepGoal() - v) + ' steps to go'); };
@@ -1029,7 +1034,7 @@ window.saveNumbers = () => {
 window.sheetAllowance = () => {
   const mt = mealTargets();
   sheet(`<h2>Daily plan</h2>
-    <div class="row"><div class="field"><label>Calories a day</label><input id="aK" type="number" inputmode="numeric" value="${kcalTarget()}"></div><div class="field"><label>Steps a day</label><input id="aS" type="number" inputmode="numeric" value="${stepGoal()}"></div><div class="field"><label>BMR</label><input id="aBmr" type="number" inputmode="numeric" value="${bmrSet()}"></div></div>
+    <div class="row"><div class="field"><label>Calories a day</label><input id="aK" type="number" inputmode="numeric" value="${kcalTarget()}"></div><div class="field"><label>Steps a day</label><input id="aS" type="number" inputmode="numeric" value="${stepGoal()}"></div><div class="field"><label>Weekly deficit</label><input id="aWk" type="number" inputmode="numeric" value="${weekTarget()}"></div><div class="field"><label>BMR</label><input id="aBmr" type="number" inputmode="numeric" value="${bmrSet()}"></div></div>
     <div class="row">${Object.keys(mt).map(m => `<div class="field"><label>${m}</label><input id="aM${m}" type="number" inputmode="numeric" value="${mt[m]}"></div>`).join('')}</div>
     <div class="row"><div class="field"><label>Breakfast ends</label><input id="aBf" type="time" value="${bfEnd()}"></div><div class="field"><label>Lunch ends</label><input id="aLu" type="time" value="${luEnd()}"></div></div>
     <div class="note">After lunch ends it's dinner. The first thing you log in each meal time is that meal, and anything extra in the same meal time counts as a snack. Tap an entry to change it.</div>
@@ -1039,7 +1044,7 @@ window.sheetAllowance = () => {
     <div style="margin-top:12px"><div class="irow"><span>Protein <small>healthy minimum, 0.75g per kg</small></span><b>${protTarget()} g</b></div></div>
     <button class="btn" onclick="saveAllowance()">Save</button>`);
 };
-window.saveAllowance = () => { const meals = {}; Object.keys(MEAL_DEF).forEach(m => meals[m] = +$('aM' + m).value || MEAL_DEF[m]); settings = { ...(settings || {}), dailyKcal: +$('aK').value || 1400, stepGoal: +$('aS').value || 10000, meals, addBack: $('aB').checked, bfEnd: $('aBf').value || '12:00', luEnd: $('aLu').value || '18:00', bmrManual: +$('aBmr').value || 1300 }; save(); renderAll(); closeSheet(); toast('Saved'); };
+window.saveAllowance = () => { const meals = {}; Object.keys(MEAL_DEF).forEach(m => meals[m] = +$('aM' + m).value || MEAL_DEF[m]); settings = { ...(settings || {}), dailyKcal: +$('aK').value || 1400, stepGoal: +$('aS').value || 10000, meals, addBack: $('aB').checked, bfEnd: $('aBf').value || '12:00', luEnd: $('aLu').value || '18:00', bmrManual: +$('aBmr').value || 1300, weekTarget: +$('aWk').value || 4000 }; save(); renderAll(); closeSheet(); toast('Saved'); };
 window.useAuto = () => { delete settings.manualKcal; save(); renderAll(); sheetAllowance(); };
 window.sheetKey = () => sheet(`<h2>AI key</h2><div class="field"><input id="sKey" type="password" placeholder="sk-ant-..." autocomplete="off" value="${esc(settings?.key || '')}"></div><div class="note">From platform.claude.com. It's saved only on this phone and only sent to Anthropic.</div><button class="btn" onclick="settings={...(settings||{}),key:$('sKey').value.trim()};save();renderAll();closeSheet();toast('Saved')">Save</button>`);
 window.sheetLabels = () => sheet(`<h2>Saved labels</h2>${products.length ? products.map((p, n) => `<div class="irow"><span>${esc(p.name)}<br><small>${p.serving?.size ? esc(p.serving.size) + ': ' + fmt(p.serving.kcal) + ' kcal · ' : ''}${fmt(p.per100?.kcal || 0)} kcal per 100g</small></span><button style="border:0;background:none;font-size:18px;color:var(--muted)" onclick="products.splice(${n},1);save();renderAll();sheetLabels()">×</button></div>`).join('') : '<div class="empty">Labels you photograph are saved here, so next time you can just type the name.</div>'}`);
