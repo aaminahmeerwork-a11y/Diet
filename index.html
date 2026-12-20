@@ -610,7 +610,7 @@ const QUOTES = [
 ],
 [
 "Hunger is not an emergency.",
-"r/WeightLossAdvice"
+"Judith Beck"
 ],
 [
 "The moment you have an instinct to act on a goal, you must 5-4-3-2-1 and physically move or your brain will stop you.",
@@ -943,10 +943,210 @@ const QUOTES = [
 [
 "Health is a state of complete harmony of the body, mind and spirit.",
 "B.K.S. Iyengar"
+],
+[
+"Suffering is not a strategy. Guilt is not data.",
+"Weight Loss Mindset Podcast"
+],
+[
+"If guilt could make you thin, wouldn't you be thin by now?",
+"Weight Loss Mindset Podcast"
+],
+[
+"Knowledge without practice is just entertainment.",
+"Weight Loss Mindset Podcast"
+],
+[
+"Reset the thermostat. Stop opening windows.",
+"Weight Loss Mindset Podcast"
+],
+[
+"You get to pick the form of restriction.",
+"Layne Norton"
+],
+[
+"Don't quit. Stay consistent.",
+"Layne Norton"
+],
+[
+"The best diet is the one you'll follow.",
+"Stan Efferding"
+],
+[
+"If you don't change now, when will you?",
+"Dr Rangan Chatterjee"
+],
+[
+"The brain uses behaviour as evidence of identity.",
+"Charles Duhigg"
+],
+[
+"It's possible to love your food and love your health at the same time.",
+"Dr William Li"
+],
+[
+"Weight loss wasn't the real win. Keeping promises to myself was.",
+"Kylie, Losing It! Podcast"
+],
+[
+"It's about eating a little less and moving a little bit more.",
+"Bob Harper"
+],
+[
+"Unless you puke, faint, or die, keep going!",
+"Jillian Michaels"
+],
+[
+"If you can get past day three, things improve.",
+"Martha Beck"
+],
+[
+"Treat yourself as if you already are enough.",
+"Geneen Roth"
+],
+[
+"If you're not hungry enough to eat an apple, you're probably not hungry.",
+"Dayna Miller, lost 92 lbs"
+],
+[
+"Even if you stop and start 100 times, just keep going.",
+"Lost 100+ lbs"
+],
+[
+"The real trick is to stay on the diet.",
+"Teresa, lost 100+ lbs"
+],
+[
+"Take it one day at a time! You didn't gain weight overnight.",
+"Lost 100 lbs"
+],
+[
+"If you don't lose your emotional weight, you'll never keep it off.",
+"Corinne Crabtree"
+],
+[
+"Stop eating before you're full.",
+"Michael Pollan"
+],
+[
+"The banquet is in the first bite.",
+"Michael Pollan"
+],
+[
+"Eat all the junk food you want, as long as you cook it yourself.",
+"Michael Pollan"
+],
+[
+"Eat until you are eight parts full.",
+"Okinawan saying"
+],
+[
+"Hunger is the best sauce in the world.",
+"Cervantes"
+],
+[
+"Discipline is remembering what you want.",
+"David Campbell"
+],
+[
+"If it doesn't challenge you, it won't change you.",
+"Fred DeVito"
+],
+[
+"Your body hears everything your mind says.",
+"Naomi Judd"
+],
+[
+"Success isn't always about greatness. It's about consistency.",
+"Dwayne Johnson"
+],
+[
+"Strength does not come from physical capacity. It comes from an indomitable will.",
+"Mahatma Gandhi"
+],
+[
+"Motivation is garbage.",
+"Mel Robbins"
+],
+[
+"Be far more concerned with your current trajectory than with your current results.",
+"James Clear"
+],
+[
+"Professionals stick to the schedule. Amateurs let life get in the way.",
+"James Clear"
+],
+[
+"The chains of habit are too weak to be felt until they are too strong to be broken.",
+"Samuel Johnson"
+],
+[
+"Habit is a cable. We weave a thread of it each day, and at last we cannot break it.",
+"Horace Mann"
+],
+[
+"First we make our habits, then our habits make us.",
+"Charles C. Noble"
+],
+[
+"No choice.",
+"Judith Beck"
+],
+[
+"Cravings always go away.",
+"Judith Beck"
+],
+[
+"There's no emergency here. I'll be eating again in a few hours.",
+"Judith Beck"
+],
+[
+"Hunger isn't an emergency. At worst, it's mildly uncomfortable.",
+"Judith Beck"
+],
+[
+"Most urges don't last longer than 30 minutes.",
+"Urge surfing"
+],
+[
+"Urges are like ocean waves.",
+"Urge surfing"
+],
+[
+"Urges pass by themselves.",
+"Urge surfing"
+],
+[
+"Hunger is not a fire to put out.",
+""
+],
+[
+"Hunger is a notification, nothing more.",
+""
+],
+[
+"If I put it away now, I get to enjoy it again tomorrow.",
+"Heather Beardsley"
+],
+[
+"Food can't make me feel better. Only my thoughts can do that.",
+"Heather Beardsley"
+],
+[
+"Food doesn't always have to be a party in your mouth.",
+"Courtney Gray"
+],
+[
+"\"I'll get back on track tomorrow\" isn't a strategy.",
+"Outsmart Overeating Podcast"
+],
+[
+"Have you tried suffering?",
+"An addiction specialist"
 ]
 ];
 
-const todayQuote = () => QUOTES[Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5) % QUOTES.length];
+const todayQuote = () => QUOTES[Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 288e5) % QUOTES.length]; // changes 3 times a day: 00:00, 08:00, 16:00
 function showSplash(force) {
   const k = todayKey(); daily[k] = daily[k] || {};
   if (!force && daily[k].splashSeen) return;
