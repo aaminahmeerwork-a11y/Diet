@@ -18,14 +18,14 @@
 :root{
   --bg:#F3F7FC; --card:#FFFFFF; --soft:#F3F7FD; --ink:#0F2342; --muted:#5B6B85; --line:#E1E9F4;
   --lilac:#DDE5FB; --rose:#D2E5F8; --butter:#E3F1FA; --sky:#CFDDF6; --mint:#D6EDF3; --apricot:#E6EDFB;
-  --pri:#DDE5FB; --okc:#1F5FA8; --red:#A14A2B; --deep:#1F5FA8; --track:rgba(255,255,255,.85);
+  --pri:#DDE5FB; --okc:#1F5FA8; --red:#C2306A; --over:#F5A9C6; --deep:#1F5FA8; --track:rgba(255,255,255,.85);
   --glow1:#DCEAFB; --glow2:#C9DEF6; --sun:#A9C9EE;
   --sans:'Manrope',-apple-system,system-ui,sans-serif; --serif:'Dancing Script',cursive; --script:'Dancing Script',cursive;
 }
 body.dark{
   --bg:#0D1626; --card:#15213A; --soft:#1B2945; --ink:#EAF1FB; --muted:#A9B8D0; --line:#263656;
   --lilac:#26345A; --rose:#1F3956; --butter:#1C3747; --sky:#233A62; --mint:#1C3D47; --apricot:#22304F;
-  --pri:#26345A; --okc:#8CC0F5; --red:#F0B07A; --deep:#8CC0F5; --track:rgba(255,255,255,.14);
+  --pri:#26345A; --okc:#8CC0F5; --red:#F7A8C8; --over:#F5A9C6; --deep:#8CC0F5; --track:rgba(255,255,255,.14);
   --glow1:#101C30; --glow2:#13223A; --sun:#1C3152;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -64,6 +64,13 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .btile .bar{height:7px;background:var(--track);border-radius:7px;margin-top:10px;overflow:hidden}
 .btile .bar i{display:block;height:100%;background:var(--ink);border-radius:7px}
 .btile .sub{font-size:12.5px;color:var(--muted);margin-top:6px;font-weight:600}
+.strow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.btile.steps b{font-size:30px}
+.btile.steps .bar{height:10px}
+.addst{display:flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border-radius:22px;padding:10px 16px;font-weight:800;font-size:14px;white-space:nowrap}
+.addst svg.i{width:16px;height:16px}
+.actlink{display:block;text-align:center;font-size:13.5px;font-weight:700;color:var(--muted);margin:-6px 0 14px}
+.mgroup{margin-bottom:6px}.mgh{display:flex;justify-content:space-between;align-items:baseline;margin:10px 4px 8px}.mgh b{font-size:16px;font-weight:800}.mgh span{font-size:13px;font-weight:700;color:var(--muted)}
 .calrow{display:flex;align-items:center;gap:16px}
 .mini{position:relative;width:86px;height:86px;flex:none}
 .mini svg{transform:rotate(-90deg)}
@@ -234,6 +241,14 @@ body.dark .splash{background:rgba(13,22,38,.82)}
 .mph{display:flex;justify-content:space-between;font-size:14px;font-weight:600}.mph b{font-weight:800}
 .mp .bar{height:7px;background:var(--soft);border-radius:7px;margin-top:5px;overflow:hidden}.mp .bar i{display:block;height:100%;background:var(--ink);border-radius:7px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.wcal{display:grid;grid-template-columns:repeat(7,1fr) 1.35fr;gap:5px}
+.wcal .cd{min-height:40px;display:flex;flex-direction:column;justify-content:center}
+.wcal .cd small{font-size:12px;color:var(--ink);font-weight:700}
+.wg{display:flex;align-items:center;justify-content:center;background:var(--sky);border-radius:10px}.wg b{font-size:14px;font-weight:800}
+.wg.cur{outline:1.5px solid var(--ink)}.wg.fin{background:var(--ink)}.wg.fin b{color:var(--bg)}
+.monbar .arrow{width:40px;height:40px;border:0;background:var(--soft);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.monbar{display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}.monbar b{font-size:16px;font-weight:800}.monbar .arrow:disabled{opacity:.3}
+.stat small{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
 .dow{text-align:center;font-size:11.5px;color:var(--muted);font-weight:700;padding-bottom:2px}
 .cd{background:var(--soft);border-radius:10px;padding:4px 1px 5px;text-align:center;line-height:1.15}
 .cd small{display:block;font-size:9.5px;color:var(--muted);font-weight:600;white-space:nowrap}
@@ -250,8 +265,8 @@ body.dark .splash{background:rgba(13,22,38,.82)}
 
 <!-- HOME -->
 <section class="view on" id="v-home">
-  <div class="brand"><div class="logo"><span><svg class="i"><use href="#i-apple"/></svg></span>Diet</div><button class="nightbtn" onclick="toggleDark()"><svg class="i"><use href="#i-moon"/></svg><span id="nightLbl">Night mode</span></button></div>
-  <div class="top"><div><h1 id="hello">Today</h1><span class="chip" id="sub"></span></div></div>
+  <div class="brand"><div class="logo"><span><svg class="i"><use href="#i-apple"/></svg></span>Diet</div></div>
+  <div class="top"><div><h1 id="hello">Today</h1></div></div>
   <div class="quote" id="homeQuote"></div>
   <div class="bento">
     <button class="btile wide" style="background:var(--lilac)" onclick="go('food')"><div class="calrow">
@@ -259,22 +274,18 @@ body.dark .splash{background:rgba(13,22,38,.82)}
       <div><div class="lbl">Calories today</div><b id="calBig">0 / 0</b><div class="sub" id="calLeft"></div></div></div></button>
     <button class="btile" style="background:var(--mint)" onclick="go('food')"><div class="lbl">Protein</div><b id="protBig">0g</b><div class="bar"><i id="protBar"></i></div><div class="sub" id="protSub"></div></button>
     <button class="btile" style="background:var(--butter)" onclick="go('progress')"><div class="lbl">Weight</div><b id="wBig">–</b><div class="sub" id="wSub"></div></button>
-    <button class="btile" style="background:var(--sky)" id="stepTile" onclick="openSteps()"></button>
-    <div id="homeLock"></div>
+    <button class="btile wide steps" style="background:var(--sky)" id="stepTile" onclick="openSteps()"></button>
   </div>
   <div id="homeQuick"></div>
   <div class="tiles">
     <button class="tile" onclick="openLog('food')"><svg class="i"><use href="#i-plus"/></svg>Food</button>
-    <button class="tile" onclick="openLog('activity')"><svg class="i"><use href="#i-shoe"/></svg>Activity</button>
+    <button class="tile" onclick="openSteps()"><svg class="i"><use href="#i-shoe"/></svg>Steps</button>
     <button class="tile" onclick="openWeight()"><svg class="i"><use href="#i-scale"/></svg>Weight</button>
   </div>
+  <a class="actlink" href="#" onclick="openLog('activity');return false">Log activity</a>
   <div class="card sky" id="weekCard"></div>
   <div class="card" id="mealPlan"></div>
   <div id="homeTip"></div>
-  <div class="card"><div class="sec" style="margin-top:0"><h2>Today's food</h2><a href="#" onclick="go('food');return false">See all <svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></a></div><div id="homeMeals"></div>
-    <button class="pill" style="margin:6px 0 0" onclick="openLog('food')">Log food</button></div>
-  <div class="card sky" id="homeAct"></div>
-  <div class="card chart"><div class="sec" style="margin-top:0"><h2>Weight trend</h2><a href="#" onclick="go('progress');return false">See all <svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></a></div><div id="homeChart"></div></div>
 </section>
 
 <!-- NUTRITION -->
@@ -290,7 +301,6 @@ body.dark .splash{background:rgba(13,22,38,.82)}
       <div class="mid"><b id="ringNum">0</b><span>kcal</span><span id="ringOf">of 0</span></div></div>
     <div class="legend" id="legend"></div>
   </div>
-  <button class="pill" onclick="openLog('food')"><svg class="i"><use href="#i-plus"/></svg>Add Food</button>
   <div class="sec"><h2 id="mealsTitle">Today's Meals</h2></div>
   <div id="meals"></div>
   <div class="sec" style="margin-top:14px"><h2>Activity</h2><a href="#" onclick="openLog('activity');return false">Add <svg class="i" style="width:16px;height:16px"><use href="#i-plus"/></svg></a></div>
@@ -937,7 +947,7 @@ function showSplash(force) {
   if (!force && daily[k].splashSeen) return;
   const q = todayQuote(); const h = new Date().getHours(); $('spHi').textContent = (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') + ' · ' + new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
   const t = totals(todayKey()), left = kcalTarget() + addBack(t) - t.eaten, l = activeLock();
-  $('spCards').innerHTML = `<div style="background:var(--lilac)"><small>Today</small><b>${fmt(Math.max(0, left))} kcal left</b></div>` + (planGoal(todayKey()) != null ? `<div style="background:var(--butter)"><small>Today's goal</small><b>${planGoal(todayKey()).toFixed(1)} kg</b></div>` : l ? `<div style="background:var(--butter)"><small>${esc(l.name)}</small><b>${lockStats(l).left} days left</b></div>` : `<div style="background:var(--butter)"><small>Protein goal</small><b>${protTarget()}g</b></div>`);
+  $('spCards').innerHTML = `<div style="background:var(--lilac)"><small>Today</small><b>${fmt(Math.max(0, left))} kcal left</b></div>` + (planGoal(todayKey()) != null ? `<div style="background:var(--butter)"><small>This week's goal</small><b>${planGoal(todayKey()).toFixed(1)} kg</b></div>` : l ? `<div style="background:var(--butter)"><small>${esc(l.name)}</small><b>${lockStats(l).left} days left</b></div>` : `<div style="background:var(--butter)"><small>Protein goal</small><b>${protTarget()}g</b></div>`);
   $('spQ').textContent = '“' + q[0] + '”'; $('spQ').classList.toggle('long', q[0].length > 60); $('spBy').textContent = q[1] || '';
   $('splash').classList.add('on'); history.pushState({ splash: 1 }, '');
 }
@@ -989,35 +999,24 @@ function chart(days, opts = {}) {
 function renderHome() {
   const h = new Date().getHours(), s = settings || {};
   $('hello').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-  $('sub').textContent = (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') + (s.name ? ', ' + s.name : '');
   const t = totals(todayKey()), allow = kcalTarget() + addBack(t), left = allow - t.eaten, pc = allow ? t.eaten / allow : 0;
   $('calBig').innerHTML = `${fmt(t.eaten)} <small>/ ${fmt(allow)}</small>`;
-  $('calArc').style.strokeDashoffset = 226.2 * (1 - Math.min(1, pc)); $('calArc').style.stroke = left < 0 ? 'var(--red)' : 'var(--ink)';
+  $('calArc').style.strokeDashoffset = 226.2 * (1 - Math.min(1, pc)); $('calArc').style.stroke = left < 0 ? 'var(--over)' : 'var(--ink)';
   $('calPc').textContent = Math.round(pc * 100) + '%';
   const me = mealEaten(todayKey()), mt = mealTargets(), preBudget = allow - mt.Dinner, preLeft = preBudget - (t.eaten - me.Dinner);
   if ((new Date().getHours() * 60 + new Date().getMinutes()) < toMin(luEnd()) && me.Dinner === 0) $('calLeft').innerHTML = preLeft >= 0 ? `${fmt(preLeft)} kcal left before dinner<br>${fmt(mt.Dinner)} kept for dinner` : `<span class="bad">${fmt(-preLeft)} into your dinner calories</span>`;
   else $('calLeft').innerHTML = left >= 0 ? `${fmt(left)} kcal left` : `<span class="bad">${fmt(-left)} kcal over</span>`;
-  $('mealPlan').innerHTML = `<div class="sec" style="margin-top:0"><h2>Today's plan</h2><span class="note" style="margin:0">${fmt(baseKcal())} + ${fmt(daily[todayKey()]?.steps || 0)} steps = ${fmt(kcalTarget())}</span></div>` + Object.keys(mt).map(m => { const e = Math.round(me[m]), tg = mt[m], over = e > tg; return `<div class="mp"><div class="mph"><b>${m}</b><span class="${over ? 'bad' : ''}">${fmt(e)} / ${fmt(tg)}</span></div><div class="bar"><i style="width:${Math.min(100, e / tg * 100)}%;${over ? 'background:var(--red)' : ''}"></i></div></div>`; }).join('');
+  $('mealPlan').innerHTML = `<div class="sec" style="margin-top:0"><h2>Today's plan</h2><span class="note" style="margin:0">${fmt(baseKcal())} + ${fmt(daily[todayKey()]?.steps || 0)} steps = ${fmt(kcalTarget())}</span></div>` + Object.keys(mt).map(m => { const e = Math.round(me[m]), tg = mt[m], over = e > tg; return `<div class="mp"><div class="mph"><b>${m}</b><span class="${over ? 'bad' : ''}">${fmt(e)} / ${fmt(tg)}</span></div><div class="bar"><i style="width:${Math.min(100, e / tg * 100)}%;${over ? 'background:var(--over)' : ''}"></i></div></div>`; }).join('');
   const st = daily[todayKey()]?.steps || 0, sg = stepGoal();
-  $('stepTile').innerHTML = `<div class="lbl">Steps</div><b>${st ? fmt(st) : '0'}</b><div class="bar"><i style="width:${Math.min(100, st / sg * 100)}%"></i></div><div class="sub">${st >= sg ? 'Goal hit ✓' : 'of ' + fmt(sg)}</div>`;
+  $('stepTile').innerHTML = `<div class="strow"><div><div class="lbl">Steps today</div><b>${fmt(st)} <small>/ ${fmt(sg)}</small></b></div><span class="addst">${ico('plus')}Add steps</span></div><div class="bar"><i style="width:${Math.min(100, st / sg * 100)}%"></i></div><div class="sub">${st >= sg ? 'Goal hit ✓ · ' : fmt(Math.max(0, sg - st)) + ' to go · '}+${fmt(Math.round(st * STEP_K))} kcal added to today</div>`;
   const pt = protTarget(); $('protBig').innerHTML = `${Math.round(t.protein)}<small>g</small>`; $('protBar').style.width = Math.min(100, t.protein / pt * 100) + '%'; $('protSub').textContent = `of ${pt}g`;
   const cw = curWeight(); $('wBig').innerHTML = cw ? `${r1(cw)}<small>kg</small>` : '–'; $('wSub').textContent = cw && s.start ? (s.start > cw ? `${r1(s.start - cw)} kg down` : 'Log your weight') : 'Tap to log';
-  const l = activeLock();
-  const tg = planGoal(todayKey());
-  if (tg != null) { const p = plan(); $('homeLock').innerHTML = `<button class="btile" style="background:var(--rose)" onclick="go('progress')"><div class="lbl">Today's goal</div><b>${tg.toFixed(1)}<small>kg</small></b><div class="sub">${p.kg[p.kg.length - 1].toFixed(1)} kg by ${fmtDay(addDays(p.start, p.kg.length - 1)).slice(4)}</div></button>`; }
-  else if (!plan()) { $('homeLock').innerHTML = `<button class="btile" style="background:var(--rose)" onclick="openWeight()"><div class="lbl">Goal plan</div><b style="font-size:17px">Log today's weight</b><div class="sub">to set your plan to Ramadan</div></button>`; }
-  else if (l) { const st = lockStats(l); $('homeLock').innerHTML = `<button class="btile" style="background:var(--rose)" onclick="go('lockin')"><div class="lbl">${esc(l.name)} lock-in</div><b>${st.left} <small>days left</small></b><div class="bar"><i style="width:${st.elapsed / st.total * 100}%"></i></div><div class="sub">Day ${st.elapsed} of ${st.total} · ${st.lost > 0 ? st.lost + ' kg down' : 'every day counts'}</div></button>`; }
-  else $('homeLock').innerHTML = '';
   const n = daily[todayKey()]?.nudge; $('homeTip').innerHTML = n ? `<div class="tip">${ico('bulb')}<span>${esc(n)}</span></div>` : '';
-  const es = dayEntries(todayKey()).sort((a, b) => a.ts - b.ts), f = es.filter(e => e.type === 'food'), a = es.filter(e => e.type !== 'food');
-  $('homeMeals').innerHTML = f.length ? f.map(entryCard).join('') : '<div class="empty">Nothing logged yet today.</div>';
-  $('homeAct').innerHTML = `<div class="sec" style="margin-top:0"><h2>Activity</h2><a href="#" onclick="openLog('activity');return false">Add ${ico('plus', 'width:16px;height:16px')}</a></div>${a.length ? `<div style="font-size:26px;font-weight:800;letter-spacing:-.6px">${fmt(t.burned)} <small style="font-size:14px;color:var(--muted)">kcal burned</small></div><div class="note" style="color:var(--ink);opacity:.75">${esc(a.map(e => e.items.map(i => i.name).join(', ')).join(' · '))}</div>` : '<div class="note" style="margin:0">No activity yet today.</div>'}`;
-  $('homeChart').innerHTML = chart(14);
   const hr = new Date().getHours(); $('homeQuick').innerHTML = hr >= 21 || hr < 4 ? `<div class="row" style="margin-bottom:14px"><button class="pill dark" style="margin:0" onclick="openLog('food')">${ico('plus')}Quick log</button><button class="pill" style="margin:0" onclick="openSteps()">${ico('shoe')}Today's steps</button></div>` : '';
   const q = todayQuote(); $('homeQuote').innerHTML = `<p>“${esc(q[0])}”</p>${q[1] ? `<small>${esc(q[1])}</small>` : ''}`;
 }
 window.toggleDark = () => { settings = { ...(settings || {}), dark: !settings?.dark }; save(); applyDark(); };
-function applyDark() { $('navLift').style.display = settings?.showLift ? '' : 'none'; if ($('pLift')) $('pLift').textContent = settings?.showLift ? 'On' : 'Off'; const d = !!settings?.dark; document.body.classList.toggle('dark', d); const l = $('nightLbl'); if (l) l.textContent = d ? 'Day mode' : 'Night mode'; document.querySelector('meta[name=theme-color]').content = d ? '#0D1626' : '#DCEAFB'; }
+function applyDark() { $('navLift').style.display = settings?.showLift ? '' : 'none'; if ($('pLift')) $('pLift').textContent = settings?.showLift ? 'On' : 'Off'; const d = false; document.body.classList.toggle('dark', d); const l = $('nightLbl'); if (l) l.textContent = d ? 'Day mode' : 'Night mode'; document.querySelector('meta[name=theme-color]').content = d ? '#0D1626' : '#DCEAFB'; }
 
 /* ---------- NUTRITION ---------- */
 let viewDay = null;
@@ -1031,7 +1030,7 @@ function renderFood() {
   $('dayLbl').textContent = isToday ? 'Today, ' + fmtDay(k).slice(4) : fmtDay(k);
   $('ringNum').textContent = fmt(t.eaten); $('ringOf').textContent = 'of ' + fmt(allow);
   $('ringArc').style.strokeDashoffset = 389.6 * (1 - Math.min(1, allow ? t.eaten / allow : 0));
-  $('ringArc').style.stroke = t.eaten > allow ? 'var(--red)' : 'var(--ink)';
+  $('ringArc').style.stroke = t.eaten > allow ? 'var(--over)' : 'var(--ink)';
   const left = allow - t.eaten;
   $('legend').innerHTML = `<div><i style="background:#8EC9D6"></i><span>Protein<small>${t.protein} g / ${protTarget()} g</small></span></div>
     <div><i style="background:#7FA8DE"></i><span>Burned<small>${fmt(t.burned)} kcal</small></span></div>
@@ -1039,7 +1038,7 @@ function renderFood() {
   $('mealsTitle').textContent = isToday ? "Today's Meals" : 'Meals';
   const es = dayEntries(k).sort((a, b) => a.ts - b.ts);
   const f = es.filter(e => e.type === 'food'), a = es.filter(e => e.type !== 'food');
-  $('meals').innerHTML = f.length ? f.map(entryCard).join('') : '<div class="empty">No food logged.</div>';
+  $('meals').innerHTML = f.length ? ['Breakfast', 'Lunch', 'Dinner', 'Snack'].map(m => { const g = f.filter(e => mealOf(e) === m); if (!g.length) return ''; const kc = g.reduce((x, e) => x + e.items.reduce((y, i) => y + (+i.kcal || 0), 0), 0); return `<div class="mgroup"><div class="mgh"><b>${m === 'Snack' ? 'Snacks' : m}</b><span>${fmt(kc)} kcal</span></div>${g.map(entryCard).join('')}</div>`; }).join('') : '<div class="empty">No food logged.</div>';
   $('acts').innerHTML = a.length ? a.map(entryCard).join('') : '<div class="empty">No activity logged.</div>';
 }
 window.openEntry = id => {
@@ -1359,24 +1358,38 @@ window.logLift = () => {
   st.logged = true; save(); renderAll(); toast('Logged ' + each * 3 + ' kcal burned');
 };
 
-/* ---------- GOAL PLAN ---------- */
-const PLAN_END = '2027-02-08', PLAN_RATE = 0.36;
-function makePlan(kg) { const start = todayKey(), n = daysBetween(start, PLAN_END) + 1, kgs = []; for (let i = 0; i < n; i++) kgs.push(Math.round((kg - PLAN_RATE / 7 * i - Math.min(i, 14) / 14) * 10) / 10); return { start, kg: kgs, rate: PLAN_RATE }; }
-const plan = () => settings?.plan?.rate ? settings.plan : null;
-window.restartPlan = () => { const w = dayWeight(todayKey()); if (!w) { toast("Log today's weight first"); openWeight(); return; } if (plan() && !confirm('Start a new plan from today\'s weight?')) return; settings = { ...(settings || {}), plan: makePlan(w) }; save(); renderAll(); toast('Plan set to Ramadan'); };
-const planGoal = k => { const p = plan(); if (!p) return null; const i = daysBetween(p.start, k); return i >= 0 && i < p.kg.length ? p.kg[i] : null; };
+/* ---------- GOAL PLAN (weekly, 0.5 kg a week, weeks Sat to Fri) ---------- */
+const PLAN_RATE = 0.5;
+const satOf = k => addDays(k, -((new Date(k + 'T12:00').getDay() + 1) % 7));
+function makePlan(kg) { return { start: satOf(todayKey()), kg: Math.round(kg * 10) / 10, rate: PLAN_RATE, weekly: true }; }
+const plan = () => settings?.plan?.weekly ? settings.plan : null;
+const planWeeks = () => { const p = plan(), g = settings?.goal; if (!p || !g || p.kg <= g) return 0; return Math.ceil((p.kg - g) / PLAN_RATE - 1e-9); };
+const weekGoal = k => { const p = plan(); if (!p) return null; const i = Math.floor(daysBetween(p.start, k) / 7), n = planWeeks(); return i >= 0 && i < n ? Math.max(settings.goal, Math.round((p.kg - PLAN_RATE * (i + 1)) * 10) / 10) : null; };
+const planGoal = weekGoal;
+const planEnd = () => addDays(plan().start, planWeeks() * 7 - 1);
+window.restartPlan = () => { const w = dayWeight(todayKey()); if (!w) { toast("Log today's weight first"); openWeight(); return; } if (plan() && !confirm('Start a new plan from today\'s weight?')) return; settings = { ...(settings || {}), plan: makePlan(w) }; save(); renderAll(); toast('Plan set'); };
 function dayWeight(k) { const w = sortedW().filter(p => keyOf(p.ts) === k); return w.length ? w[w.length - 1].kg : null; }
+let planMon = null;
+window.shiftMon = n => { planMon.setMonth(planMon.getMonth() + n); renderPlan(); };
 function renderPlan() {
-  if (!plan()) { const hasW = !!dayWeight(todayKey()); $('planCard').innerHTML = `<div class="sec" style="margin-top:0"><h2>Goal plan</h2></div><div class="note" style="margin:0 0 12px">Log today's weight and your plan to Ramadan (8 Feb) is set from it: about ${PLAN_RATE} kg a week, plus the early water weight.</div><button class="btn" onclick="${hasW ? 'restartPlan()' : 'openWeight()'}">${hasW ? 'Set my plan' : "Log today's weight"}</button>`; return; }
-  const p = plan(), t = todayKey(), end = addDays(p.start, p.kg.length - 1), tg = planGoal(t);
-  let h = `<div class="sec" style="margin-top:0"><h2>Goal plan</h2><span class="note" style="margin:0">to ${fmtDay(end).slice(4)}</span></div>
-    <div class="row" style="margin-bottom:12px"><div class="stat" style="background:var(--sky)"><span>Today's goal</span><b>${tg != null ? tg.toFixed(1) + ' kg' : '–'}</b></div><div class="stat" style="background:var(--mint)"><span>Final goal</span><b>${p.kg[p.kg.length - 1].toFixed(1)} kg</b></div></div>
-    <div class="cal">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(d => `<div class="dow">${d}</div>`).join('')}`;
-  const lead = (new Date(p.start + 'T12:00').getDay() + 6) % 7; for (let i = 0; i < lead; i++) h += '<div></div>';
-  p.kg.forEach((kg, i) => { const k = addDays(p.start, i), d = new Date(k + 'T12:00'), w = dayWeight(k), met = w != null && w <= kg;
-    const lbl = i === 0 || d.getDate() === 1 ? d.getDate() + ' ' + d.toLocaleDateString('en-GB', { month: 'short' }) : d.getDate();
-    h += `<div class="cd ${k === t ? 'today' : ''} ${i === p.kg.length - 1 ? 'last' : ''} ${k < t ? 'past' : ''}"><small>${lbl}</small><b>${kg.toFixed(1)}</b>${w != null ? `<em>${met ? '✓ ' : ''}${r1(w).toFixed(1)}</em>` : ''}</div>`; });
-  $('planCard').innerHTML = h + '</div><div class="note">Your weigh-in shows under that day\'s goal, with a ✓ when you hit it.</div><button class="btn link" onclick="restartPlan()">Restart plan from today\'s weight</button>';
+  if (!settings?.goal) { $('planCard').innerHTML = `<div class="sec" style="margin-top:0"><h2>Goal plan</h2></div><div class="note" style="margin:0 0 12px">Set your goal weight in Profile to see your weekly plan.</div><button class="btn" onclick="go('profile')">Go to Profile</button>`; return; }
+  if (!plan() && curWeight()) { settings = { ...settings, plan: makePlan(curWeight()) }; save(); }
+  if (!plan()) { $('planCard').innerHTML = `<div class="sec" style="margin-top:0"><h2>Goal plan</h2></div><div class="note" style="margin:0 0 12px">Log your weight and your weekly plan is set from it: ${PLAN_RATE} kg a week.</div><button class="btn" onclick="openWeight()">Log today's weight</button>`; return; }
+  const p = plan(), t = todayKey(), n = planWeeks(), end = n ? planEnd() : t, tg = weekGoal(t);
+  if (!planMon) { const d = new Date(t + 'T12:00'); planMon = new Date(d.getFullYear(), d.getMonth(), 1, 12); }
+  const y = planMon.getFullYear(), m = planMon.getMonth(), first = keyOf(new Date(y, m, 1, 12)), last = keyOf(new Date(y, m + 1, 0, 12));
+  const minMon = new Date(p.start + 'T12:00'), maxMon = new Date(end + 'T12:00'), canBack = y * 12 + m > minMon.getFullYear() * 12 + minMon.getMonth(), canFwd = y * 12 + m < maxMon.getFullYear() * 12 + maxMon.getMonth();
+  let h = `<div class="sec" style="margin-top:0"><h2>Goal plan</h2><span class="note" style="margin:0">${PLAN_RATE} kg a week</span></div>
+    <div class="row" style="margin-bottom:12px"><div class="stat" style="background:var(--sky)"><span>This week's goal</span><b>${tg != null ? tg.toFixed(1) + ' kg' : '–'}</b></div><div class="stat" style="background:var(--mint)"><span>Final goal</span><b>${(+settings.goal).toFixed(1)} kg</b><small>${n ? 'by ' + fmtDay(end).slice(4) + ' ' + end.slice(0, 4) : 'reached'}</small></div></div>
+    <div class="monbar"><button class="arrow" ${canBack ? '' : 'disabled'} onclick="shiftMon(-1)">${ico('left')}</button><b>${planMon.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</b><button class="arrow" ${canFwd ? '' : 'disabled'} onclick="shiftMon(1)">${ico('right')}</button></div>
+    <div class="wcal">${['S', 'S', 'M', 'T', 'W', 'T', 'F'].map(d => `<div class="dow">${d}</div>`).join('')}<div class="dow">Goal</div>`;
+  for (let ws = satOf(first); ws <= last; ws = addDays(ws, 7)) {
+    const g = weekGoal(ws), cur = ws <= t && t <= addDays(ws, 6), fin = n && ws === addDays(end, -6);
+    for (let i = 0; i < 7; i++) { const k = addDays(ws, i); if (k < first || k > last) { h += '<div></div>'; continue; } const w = dayWeight(k), met = w != null && g != null && w <= g;
+      h += `<div class="cd ${k === t ? 'today' : ''} ${k < t ? 'past' : ''}"><small>${+k.slice(8)}</small>${w != null ? `<em>${met ? '✓' : ''}${r1(w).toFixed(1)}</em>` : '<em>&nbsp;</em>'}</div>`; }
+    h += g != null ? `<div class="wg ${cur ? 'cur' : ''} ${fin ? 'fin' : ''}"><b>${g.toFixed(1)}</b></div>` : '<div></div>';
+  }
+  $('planCard').innerHTML = h + '</div><div class="note">Each week (Saturday to Friday) has one goal at the end of its row. Your weigh-ins show on their days, with a ✓ when you\'re at or under that week\'s goal.</div><button class="btn link" onclick="restartPlan()">Restart plan from today\'s weight</button>';
 }
 
 function renderAll() { renderWeek(); renderLift(); renderPlan(); renderHome(); renderFood(); renderProgress(); renderLockin(); renderProfile(); }
@@ -1384,7 +1397,7 @@ function renderAll() { renderWeek(); renderLift(); renderPlan(); renderHome(); r
 /* ---------- demo data (preview only) ---------- */
 function seedDemo() {
   const now = new Date(); const at = (dAgo, h, m) => { const d = new Date(now); d.setDate(d.getDate() - dAgo); d.setHours(h, m, 0, 0); return d.getTime(); };
-  settings = { name: 'Aaminah', start: 84.5, goal: 74.1, plan: { start: keyOf(Date.now() - 6 * 864e5), kg: Array.from({ length: 61 }, (_, i) => Math.round((82.6 - 0.36 / 7 * i - Math.min(i, 14) / 14) * 10) / 10), rate: 0.36 }, rate: 0.5, life: 1.3, height: 163, age: 27, sex: 'f', key: '' };
+  settings = { name: 'Aaminah', start: 84.5, goal: 74.1, plan: { start: satOf(keyOf(Date.now() - 6 * 864e5)), kg: 82.6, rate: 0.5, weekly: true }, rate: 0.5, life: 1.3, height: 163, age: 27, sex: 'f', key: '' };
   weights = [[21, 84.5], [18, 84.1], [15, 83.8], [12, 83.4], [9, 83.1], [6, 82.7], [3, 82.3], [0, 81.9]].map(([d, kg]) => ({ ts: at(d, 7, 30), kg }));
   entries = [
     { id: 'a', ts: at(0, 8, 12), type: 'food', text: 'Around 100ml whole milk\n2 slices of white bread, each 78kcal', items: [{ name: 'Whole milk', amount: '100ml', kcal: 64, protein: 3.4, fibre: 0, emoji: '🥛' }, { name: 'White bread', amount: '2 slices', kcal: 156, protein: 5.6, fibre: 1.6, emoji: '🍞' }] },
