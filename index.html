@@ -93,9 +93,11 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 #meals,#acts{background:var(--card);border-radius:24px;padding:10px 10px 2px;margin-bottom:14px}
 .empty{color:var(--muted);font-size:14px;text-align:center;padding:14px}
 
-.quote{background:var(--apricot);border-radius:24px;padding:20px;margin-bottom:14px}
-.quote p{font-size:17px;font-weight:700;line-height:1.35}
-.quote small{display:block;font-size:13px;color:var(--muted);margin-top:8px}
+.quote{position:relative;background:#1F5FA8;color:#fff;border-radius:24px;padding:20px 20px 20px 64px;margin-bottom:14px}
+.quote::before{content:"\201C";position:absolute;left:16px;top:6px;font-size:64px;font-weight:800;line-height:1;color:#9CC8F7}
+.quote p{font-size:17px;font-weight:700;line-height:1.35;color:#fff}
+.quote small{display:block;font-size:13px;color:#CFE3FA;margin-top:8px;font-weight:600}
+body.dark .quote{background:#2B6CC4}
 .tip{display:flex;gap:12px;align-items:center;background:var(--mint);border-radius:20px;padding:14px 16px;margin-bottom:14px;font-size:14px;font-weight:600}
 .tip svg.i{width:22px;height:22px}
 
@@ -250,6 +252,7 @@ body.dark .splash{background:rgba(13,22,38,.82)}
 <section class="view on" id="v-home">
   <div class="brand"><div class="logo"><span><svg class="i"><use href="#i-apple"/></svg></span>Diet</div><button class="nightbtn" onclick="toggleDark()"><svg class="i"><use href="#i-moon"/></svg><span id="nightLbl">Night mode</span></button></div>
   <div class="top"><div><h1 id="hello">Today</h1><span class="chip" id="sub"></span></div></div>
+  <div class="quote" id="homeQuote"></div>
   <div class="bento">
     <button class="btile wide" style="background:var(--lilac)" onclick="go('food')"><div class="calrow">
       <div class="mini"><svg width="86" height="86"><circle cx="43" cy="43" r="36" stroke="var(--track)" stroke-width="9" fill="none"/><circle id="calArc" cx="43" cy="43" r="36" stroke="var(--ink)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2"/></svg><div class="pc" id="calPc">0%</div></div>
@@ -271,7 +274,6 @@ body.dark .splash{background:rgba(13,22,38,.82)}
   <div class="card"><div class="sec" style="margin-top:0"><h2>Today's food</h2><a href="#" onclick="go('food');return false">See all <svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></a></div><div id="homeMeals"></div>
     <button class="pill" style="margin:6px 0 0" onclick="openLog('food')">Log food</button></div>
   <div class="card sky" id="homeAct"></div>
-  <div class="quote" id="homeQuote"></div>
   <div class="card chart"><div class="sec" style="margin-top:0"><h2>Weight trend</h2><a href="#" onclick="go('progress');return false">See all <svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></a></div><div id="homeChart"></div></div>
 </section>
 
