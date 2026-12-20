@@ -18,7 +18,7 @@
 :root{
   --bg:#F3F7FC; --card:#FFFFFF; --soft:#F3F7FD; --ink:#0F2342; --muted:#5B6B85; --line:#E1E9F4;
   --lilac:#DDE5FB; --rose:#D2E5F8; --butter:#E3F1FA; --sky:#CFDDF6; --mint:#D6EDF3; --apricot:#E6EDFB;
-  --pri:#DDE5FB; --okc:#1F5FA8; --red:#C2306A; --over:#F5A9C6; --deep:#1F5FA8; --track:rgba(255,255,255,.85);
+  --peach:#FFE3D4; --yel:#FFF1BF; --grey:#E9EBF1; --lav:#E6DEFA; --sage:#DAF1E3; --pri:#DDE5FB; --okc:#1F5FA8; --red:#C2306A; --over:#F5A9C6; --deep:#1F5FA8; --track:rgba(255,255,255,.85);
   --glow1:#DCEAFB; --glow2:#C9DEF6; --sun:#A9C9EE;
   --sans:'Manrope',-apple-system,system-ui,sans-serif; --serif:'Dancing Script',cursive; --script:'Dancing Script',cursive;
 }
@@ -105,7 +105,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .quote p{font-size:17px;font-weight:700;line-height:1.35;color:#fff}
 .quote small{display:block;font-size:13px;color:#CFE3FA;margin-top:8px;font-weight:600}
 body.dark .quote{background:#2B6CC4}
-.tip{display:flex;gap:12px;align-items:center;background:var(--mint);border-radius:20px;padding:14px 16px;margin-bottom:14px;font-size:14px;font-weight:600}
+.tip{display:flex;gap:12px;align-items:center;background:var(--yel);border-radius:20px;padding:14px 16px;margin-bottom:14px;font-size:14px;font-weight:600}
 .tip svg.i{width:22px;height:22px}
 
 /* lock-in hero */
@@ -274,12 +274,12 @@ body.dark .splash{background:rgba(13,22,38,.82)}
   <div class="top"><div><h1 id="hello">Today</h1></div></div>
   <div class="quote" id="homeQuote"></div>
   <div class="bento">
-    <button class="btile wide" style="background:var(--lilac)" onclick="go('food')"><div class="calrow">
+    <button class="btile wide" style="background:var(--peach)" onclick="go('food')"><div class="calrow">
       <div class="mini"><svg width="86" height="86"><circle cx="43" cy="43" r="36" stroke="var(--track)" stroke-width="9" fill="none"/><circle id="calArc" cx="43" cy="43" r="36" stroke="var(--ink)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2"/></svg><div class="pc" id="calPc">0%</div></div>
       <div><div class="lbl">Calories today</div><b id="calBig">0 / 0</b><div class="sub" id="calLeft"></div></div></div></button>
-    <button class="btile" style="background:var(--mint)" onclick="go('food')"><div class="lbl">Protein</div><b id="protBig">0g</b><div class="bar"><i id="protBar"></i></div><div class="sub" id="protSub"></div></button>
-    <button class="btile" style="background:var(--butter)" onclick="go('progress')"><div class="lbl">Weight</div><b id="wBig">–</b><div class="sub" id="wSub"></div></button>
-    <button class="btile wide steps" style="background:var(--sky)" id="stepTile" onclick="openSteps()"></button>
+    <button class="btile" style="background:var(--yel)" onclick="go('food')"><div class="lbl">Protein</div><b id="protBig">0g</b><div class="bar"><i id="protBar"></i></div><div class="sub" id="protSub"></div></button>
+    <button class="btile" style="background:var(--grey)" onclick="go('progress')"><div class="lbl">Weight</div><b id="wBig">–</b><div class="sub" id="wSub"></div></button>
+    <button class="btile wide steps" style="background:var(--lav)" id="stepTile" onclick="openSteps()"></button>
   </div>
   <div id="homeQuick"></div>
   <div class="tiles">
@@ -288,8 +288,8 @@ body.dark .splash{background:rgba(13,22,38,.82)}
     <button class="tile" onclick="openWeight()"><svg class="i"><use href="#i-scale"/></svg>Weight</button>
   </div>
   <a class="actlink" href="#" onclick="openLog('activity');return false">Log activity</a>
-  <div class="card sky" id="weekCard"></div>
-  <div class="card" id="mealPlan"></div>
+  <div class="card" id="weekCard" style="background:var(--lav)"></div>
+  <div class="card" id="mealPlan" style="background:var(--grey)"></div>
   <div id="homeTip"></div>
 </section>
 
@@ -1381,7 +1381,7 @@ function renderPlan() {
   const y = planMon.getFullYear(), m = planMon.getMonth(), first = keyOf(new Date(y, m, 1, 12)), last = keyOf(new Date(y, m + 1, 0, 12));
   const minMon = new Date(p.start + 'T12:00'), maxMon = new Date(end + 'T12:00'), canBack = y * 12 + m > minMon.getFullYear() * 12 + minMon.getMonth(), canFwd = y * 12 + m < maxMon.getFullYear() * 12 + maxMon.getMonth();
   let h = `<div class="sec" style="margin-top:0"><h2>Goal plan</h2><span class="note" style="margin:0">${PLAN_RATE} kg a week</span></div>
-    <div class="row" style="margin-bottom:12px"><div class="stat" style="background:var(--sky)"><span>Today's goal</span><b>${tg != null ? tg.toFixed(2) + ' kg' : '–'}</b></div><div class="stat" style="background:var(--mint)"><span>Final goal</span><b>${(+settings.goal).toFixed(1)} kg</b><small>${n ? 'by ' + fmtDay(end).slice(4) + ' ' + end.slice(0, 4) : 'reached'}</small></div></div>
+    <div class="row" style="margin-bottom:12px"><div class="stat" style="background:var(--sky)"><span>Today's goal</span><b>${tg != null ? tg.toFixed(2) + ' kg' : '–'}</b></div><div class="stat" style="background:var(--sage)"><span>Final goal</span><b>${(+settings.goal).toFixed(1)} kg</b><small>${n ? 'by ' + fmtDay(end).slice(4) + ' ' + end.slice(0, 4) : 'reached'}</small></div></div>
     <div class="monbar"><button class="arrow" ${canBack ? '' : 'disabled'} onclick="shiftMon(-1)">${ico('left')}</button><b>${planMon.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</b><button class="arrow" ${canFwd ? '' : 'disabled'} onclick="shiftMon(1)">${ico('right')}</button></div>
     <div class="cal dcal">${['S', 'S', 'M', 'T', 'W', 'T', 'F'].map(d => `<div class="dow">${d}</div>`).join('')}`;
   for (let i = 0, lead = (new Date(first + 'T12:00').getDay() + 1) % 7; i < lead; i++) h += '<div></div>';
