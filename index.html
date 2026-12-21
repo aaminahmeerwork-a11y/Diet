@@ -315,11 +315,11 @@ body.dark .splash{background:rgba(13,22,38,.82)}
 <!-- PROGRESS -->
 <section class="view" id="v-progress">
   <div class="top"><h1>Progress</h1><svg class="i" style="width:28px;height:28px"><use href="#i-chart"/></svg></div>
+  <div class="card" id="planCard"></div>
   <div class="card chart"><div id="bigChart"></div>
     <div class="chips" id="range"><button data-r="7">1W</button><button data-r="30" class="on">1M</button><button data-r="90">3M</button><button data-r="180">6M</button><button data-r="9999">All</button></div></div>
   <button class="pill dark" onclick="openWeight()"><svg class="i"><use href="#i-plus"/></svg>Log weight</button>
   <div class="card chart" id="weekChart"></div>
-  <div class="card" id="planCard"></div>
   <div class="sec"><h2>Stats</h2></div>
   <div class="stats3" id="stats"></div>
   <div class="card sky" id="goalCard"></div>
@@ -1499,7 +1499,7 @@ window.sheetAllowance = () => {
     <div class="row"><div class="field"><label>Breakfast ends</label><input id="aBf" type="time" value="${bfEnd()}"></div><div class="field"><label>Lunch ends</label><input id="aLu" type="time" value="${luEnd()}"></div></div>
     <label style="display:flex;gap:10px;align-items:center;margin:14px 0 4px;font-weight:700;font-size:14px"><input type="checkbox" id="aB" ${settings?.addBack ? 'checked' : ''}> Add other exercise calories back</label>
     <div style="margin-top:12px"><div class="irow"><span>Protein <small>healthy minimum, 0.75g per kg</small></span><b>${protTarget()} g</b></div></div>
-    <button class="btn" onclick="saveAllowance()">Save</button>`);
+    <button class="btn" onclick="saveAllowance()">Save</button><button class="btn link" onclick="restartPlan()">Restart goal plan from today's weight</button>`);
 };
 window.saveAllowance = () => { const shares = {}; Object.keys(SHARE_DEF).forEach(m => shares[m] = +$('aM' + m).value || 0); settings = { ...(settings || {}), baseKcal: +$('aK').value || 1000, stepGoal: +$('aS').value || 10000, shares, addBack: $('aB').checked, bfEnd: $('aBf').value || '12:00', luEnd: $('aLu').value || '18:00', bmrManual: +$('aBmr').value || 1300 }; save(); renderAll(); closeSheet(); toast('Saved'); };
 window.useAuto = () => { delete settings.manualKcal; save(); renderAll(); sheetAllowance(); };
@@ -1567,32 +1567,39 @@ window.logLift = () => {
 /* ---------- GOAL PLAN (weekly, 0.5 kg a week, weeks Sat to Fri) ---------- */
 const PLAN_RATE = 0.5;
 const satOf = k => addDays(k, -((new Date(k + 'T12:00').getDay() + 1) % 7));
-function makePlan(kg) { return { start: todayKey(), kg: Math.round(kg * 100) / 100, rate: PLAN_RATE, daily: true }; }
-const plan = () => settings?.plan?.daily ? settings.plan : null;
-const planDays = () => { const p = plan(), g = settings?.goal; if (!p || !g || p.kg <= g) return 0; return Math.ceil((p.kg - g) / (PLAN_RATE / 7) - 1e-9) + 1; };
-const dayGoal = k => { const p = plan(); if (!p) return null; const i = daysBetween(p.start, k); return i >= 0 && i < planDays() ? Math.max(settings.goal, Math.round((p.kg - PLAN_RATE / 7 * i) * 100) / 100) : null; };
+const BUF = 0.2, r2 = x => Math.round(x * 100) / 100;
+function makePlan(kg, start = todayKey()) { return { start, kg: r2(kg), rate: PLAN_RATE, daily: true, v3: true, rebases: [] }; }
+function firstPlan() { const w = sortedW(); return w.length ? makePlan(w[0].kg, keyOf(w[0].ts)) : null; }
+const plan = () => settings?.plan?.v3 ? settings.plan : null;
+const segOf = k => { const p = plan(); let seg = { from: p.start, kg: p.kg }; (p.rebases || []).forEach(r => { if (r.from <= k) seg = r; }); return seg; };
+const lineAt = k => { const sg = segOf(k); return sg.kg - PLAN_RATE / 7 * daysBetween(sg.from, k); };
+const planEnd = () => { const p = plan(), sg = (p.rebases || []).length ? p.rebases[p.rebases.length - 1] : { from: p.start, kg: p.kg }; return addDays(sg.from, Math.max(0, Math.ceil((sg.kg - settings.goal) / (PLAN_RATE / 7) - 1e-9))); };
+const planDays = () => { const p = plan(), g = settings?.goal; if (!p || !g || p.kg <= g) return 0; return daysBetween(p.start, planEnd()) + 1; };
+const dayGoal = k => { const p = plan(); if (!p || !settings?.goal || k < p.start || k > planEnd()) return null; return Math.max(+settings.goal, r2(lineAt(k))); };
 const planGoal = dayGoal;
-const planEnd = () => addDays(plan().start, planDays() - 1);
-window.restartPlan = () => { const w = dayWeight(todayKey()); if (!w) { toast("Log today's weight first"); openWeight(); return; } if (plan() && !confirm('Start a new plan from today\'s weight?')) return; settings = { ...(settings || {}), plan: makePlan(w) }; save(); renderAll(); toast('Plan set'); };
+// If today's weigh-in is more than BUF under the line, the line from tomorrow starts BUF above it. It never moves up.
+function catchUp() { const p = plan(), t = todayKey(); if (!p) return; const w = dayWeight(t), g = dayGoal(t); if (w == null || g == null || w >= g - BUF) return; const from = addDays(t, 1), kg = r2(w + BUF - PLAN_RATE / 7); if (kg >= lineAt(from)) return; p.rebases = [...(p.rebases || []).filter(r => r.from < from), { from, kg }]; save(); }
+window.restartPlan = () => { const w = dayWeight(todayKey()); if (!w) { toast("Log today's weight first"); closeSheet(); openWeight(); return; } if (!confirm('Start a new plan from today\'s weight?')) return; settings = { ...(settings || {}), plan: makePlan(w) }; save(); renderAll(); closeSheet(); toast('Plan set'); };
 function dayWeight(k) { const w = sortedW().filter(p => keyOf(p.ts) === k); return w.length ? w[w.length - 1].kg : null; }
 let planMon = null;
 window.shiftMon = n => { planMon.setMonth(planMon.getMonth() + n); renderPlan(); };
 function renderPlan() {
   if (!settings?.goal) { $('planCard').innerHTML = `<div class="sec" style="margin-top:0"><h2>Goal plan</h2></div><div class="note" style="margin:0 0 12px">Set your goal weight in Profile to see your weekly plan.</div><button class="btn" onclick="go('profile')">Go to Profile</button>`; return; }
-  if (!plan() && curWeight()) { settings = { ...settings, plan: makePlan(curWeight()) }; save(); }
+  if (!plan() && sortedW().length) { settings = { ...settings, plan: firstPlan() }; save(); }
+  catchUp();
   if (!plan()) { $('planCard').innerHTML = `<div class="sec" style="margin-top:0"><h2>Goal plan</h2></div><div class="note" style="margin:0 0 12px">Log your weight and your weekly plan is set from it: ${PLAN_RATE} kg a week.</div><button class="btn" onclick="openWeight()">Log today's weight</button>`; return; }
   const p = plan(), t = todayKey(), n = planDays(), end = n ? planEnd() : t, tg = dayGoal(t);
   if (!planMon) { const d = new Date(t + 'T12:00'); planMon = new Date(d.getFullYear(), d.getMonth(), 1, 12); }
   const y = planMon.getFullYear(), m = planMon.getMonth(), first = keyOf(new Date(y, m, 1, 12)), last = keyOf(new Date(y, m + 1, 0, 12));
   const minMon = new Date(p.start + 'T12:00'), maxMon = new Date(end + 'T12:00'), canBack = y * 12 + m > minMon.getFullYear() * 12 + minMon.getMonth(), canFwd = y * 12 + m < maxMon.getFullYear() * 12 + maxMon.getMonth();
   let h = `<div class="sec" style="margin-top:0"><h2>Goal plan</h2><span class="note" style="margin:0">${PLAN_RATE} kg a week</span></div>
-    <div class="row" style="margin-bottom:12px"><div class="stat" style="background:var(--sky)"><span>Today's goal</span><b>${tg != null ? tg.toFixed(2) + ' kg' : '–'}</b>${tg != null && curWeight() ? (() => { const d = tg - curWeight(), days = Math.floor(d / (PLAN_RATE / 7)); return `<small style="color:${d >= 0 ? 'var(--okc)' : 'var(--red)'};font-weight:700">${d >= 0 ? d.toFixed(2) + ' kg ahead' + (days >= 1 ? ' · ' + days + ' day' + (days > 1 ? 's' : '') + ' in hand' : '') : (-d).toFixed(2) + ' kg behind'}</small>`; })() : ''}</div><div class="stat" style="background:var(--sage)"><span>Final goal</span><b>${(+settings.goal).toFixed(1)} kg</b><small>${n ? 'by ' + fmtDay(end).slice(4) + ' ' + end.slice(0, 4) : 'reached'}</small></div></div>
+    <div class="row" style="margin-bottom:12px"><div class="stat" style="background:var(--sky)"><span>Today's goal</span><b>${tg != null ? tg.toFixed(2) + ' kg' : '–'}</b></div><div class="stat" style="background:var(--sage)"><span>Final goal</span><b>${(+settings.goal).toFixed(1)} kg</b><small>${n ? 'by ' + fmtDay(end).slice(4) + ' ' + end.slice(0, 4) : 'reached'}</small></div></div>
     <div class="monbar"><button class="arrow" ${canBack ? '' : 'disabled'} onclick="shiftMon(-1)">${ico('left')}</button><b>${planMon.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</b><button class="arrow" ${canFwd ? '' : 'disabled'} onclick="shiftMon(1)">${ico('right')}</button></div>
     <div class="cal dcal">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(d => `<div class="dow">${d}</div>`).join('')}`;
   for (let i = 0, lead = (new Date(first + 'T12:00').getDay() + 6) % 7; i < lead; i++) h += '<div></div>';
   for (let k = first; k <= last; k = addDays(k, 1)) { const g = dayGoal(k), w = dayWeight(k), met = w != null && g != null && w <= g;
     h += `<div class="cd ${k === t ? 'today' : ''} ${k < t ? 'past' : ''} ${n && k === end ? 'last' : ''}"><small>${+k.slice(8)}</small>${w != null ? `<b>${met ? '✓' : ''}${(+w).toFixed(1)}</b>` : ''}${g != null ? `<i>${g.toFixed(2)}</i>` : ''}</div>`; }
-  $('planCard').innerHTML = h + '</div><button class="btn link" onclick="restartPlan()">Restart plan from today\'s weight</button>';
+  $('planCard').innerHTML = h + '</div>';
 }
 
 function renderAll() { renderWeek(); renderLift(); renderPlan(); renderHome(); renderFood(); renderProgress(); renderLockin(); renderProfile(); }
@@ -1600,7 +1607,7 @@ function renderAll() { renderWeek(); renderLift(); renderPlan(); renderHome(); r
 /* ---------- demo data (preview only) ---------- */
 function seedDemo() {
   const now = new Date(); const at = (dAgo, h, m) => { const d = new Date(now); d.setDate(d.getDate() - dAgo); d.setHours(h, m, 0, 0); return d.getTime(); };
-  settings = { name: 'Aaminah', start: 84.5, goal: 74.1, plan: { start: keyOf(Date.now() - 6 * 864e5), kg: 82.6, rate: 0.5, daily: true }, rate: 0.5, life: 1.3, height: 163, age: 27, sex: 'f', key: '' };
+  settings = { name: 'Aaminah', start: 84.5, goal: 74.1, rate: 0.5, life: 1.3, height: 163, age: 27, sex: 'f', key: '' };
   weights = [[21, 84.5], [18, 84.1], [15, 83.8], [12, 83.4], [9, 83.1], [6, 82.7], [3, 82.3], [0, 81.9]].map(([d, kg]) => ({ ts: at(d, 7, 30), kg }));
   entries = [
     { id: 'a', ts: at(0, 8, 12), type: 'food', text: 'Around 100ml whole milk\n2 slices of white bread, each 78kcal', items: [{ name: 'Whole milk', amount: '100ml', kcal: 64, protein: 3.4, fibre: 0, emoji: '🥛' }, { name: 'White bread', amount: '2 slices', kcal: 156, protein: 5.6, fibre: 1.6, emoji: '🍞' }] },

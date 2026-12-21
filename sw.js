@@ -1,4 +1,4 @@
-const CACHE = 'diet-v19';
+const CACHE = 'diet-v20';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
