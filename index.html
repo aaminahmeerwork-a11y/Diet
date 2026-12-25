@@ -252,8 +252,10 @@ body.dark .splash{background:rgba(13,22,38,.82)}
 .monbar{display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}.monbar b{font-size:16px;font-weight:800}.monbar .arrow:disabled{opacity:.3}
 .dcal .cd{min-height:52px;display:flex;flex-direction:column;justify-content:flex-start;padding:5px 1px}
 .dcal .cd small{font-size:11px;color:var(--ink);font-weight:700}
-.dcal .cd b{font-size:12.5px;margin-top:1px}
-.dcal .cd i{display:block;font-style:normal;font-size:9.5px;font-weight:700;color:#C2306A;margin-top:auto}
+.dcal .cd b{font-size:12.5px;margin-top:3px}
+.dcal .cd.hit{background:#D3F0DF}.dcal .cd.miss{background:#FBDCE7}
+.dcal .cd.hit.past,.dcal .cd.miss.past{opacity:1}
+.dcal .cd i{display:block;font-style:normal;font-size:9.5px;font-weight:700;color:#C2306A;margin-top:auto;padding-top:4px}
 .dcal .cd.last i{color:#F5A9C6}
 .stat small{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
 .dow{text-align:center;font-size:11.5px;color:var(--muted);font-weight:700;padding-bottom:2px}
@@ -265,6 +267,53 @@ body.dark .splash{background:rgba(13,22,38,.82)}
 .cd.today{background:var(--sky);opacity:1;outline:1.5px solid var(--ink)}
 .cd.last{background:var(--ink)}.cd.last b,.cd.last small{color:var(--bg)}
 .toast{position:fixed;left:20px;right:20px;bottom:100px;background:var(--ink);color:var(--bg);padding:13px 16px;border-radius:16px;font-size:14px;font-weight:600;display:none;z-index:50;text-align:center}
+
+/* charts */
+.spark{width:100%;height:34px;display:block;margin-top:6px}
+.mbars{width:100%;height:34px;display:block;margin-top:10px}
+.donut{position:relative;flex:none}.donut svg{display:block}
+.dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15}
+.dc b{font-size:22px;font-weight:800;letter-spacing:-.5px}.dc span{font-size:11px;color:var(--muted);font-weight:700}
+.lg{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:700}
+.lg div{display:flex;align-items:center;gap:7px}.lg i{width:10px;height:10px;border-radius:3px;flex:none}.lg span{flex:1;color:var(--muted)}
+.lg.row3{flex-direction:row;justify-content:center;gap:14px;margin-top:6px;font-size:11.5px}.lg.row3 span{flex:none}
+.jrow{display:flex;gap:14px;align-items:center}
+.kn{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kn div{background:var(--soft);border-radius:14px;padding:9px 10px;line-height:1.15}
+.kn span{display:block;font-size:11px;font-weight:700;color:var(--muted)}.kn b{display:block;font-size:18px;font-weight:800;letter-spacing:-.4px;margin-top:3px}.kn small{font-size:10.5px;color:var(--muted);font-weight:600}
+.kn4{grid-template-columns:1fr 1fr 1fr 1fr;gap:6px}.kn4 b{font-size:15px}
+.ok{color:#1E8A5A}.bad{color:var(--red)}
+.pies{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pies>div{display:flex;flex-direction:column;align-items:center;gap:10px}.pies .lg{width:100%}
+.pies.one{grid-template-columns:1fr}.pies.one>div{flex-direction:row;gap:18px}.pies.one .lg{flex:1}
+.hb>div{display:grid;grid-template-columns:96px 1fr 44px;gap:8px;align-items:center;font-size:12.5px;font-weight:700;margin-bottom:8px}
+.hb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb>div>div{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}.hb i{display:block;height:100%;border-radius:6px}.hb b{text-align:right}
+.clk{display:flex;align-items:center;justify-content:center;gap:18px}.clkn{text-align:center}.clkn b{display:block;font-size:30px;font-weight:800}.clkn span{font-size:12px;color:var(--muted);font-weight:700}
+.rings{display:flex;justify-content:space-around}.rm{position:relative;display:flex;flex-direction:column;align-items:center}.rm b{position:absolute;top:22px;font-size:13px;font-weight:800}.rm span{font-size:11.5px;font-weight:700;color:var(--muted);margin-top:4px}
+.wt{width:100%;border-collapse:collapse;font-size:13px}.wt th{font-size:11px;color:var(--muted);text-align:left;font-weight:700;padding:0 4px 6px}.wt td{padding:7px 4px;border-top:1px solid var(--line)}
+.wt button{border:0;background:none;color:var(--muted);font-size:17px}
+.plat{background:#FFF1BF}.pl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.pl div{background:rgba(255,255,255,.7);border-radius:12px;padding:8px;line-height:1.2}.pl span{display:block;font-size:11px;font-weight:700;color:var(--muted)}.pl b{display:block;font-size:16px}.pl em{font-style:normal;font-size:11.5px;font-weight:800}
+.rep{background:#DAF1E3}.x{border:0;background:none;font-size:22px;color:var(--muted);line-height:1}
+.actrow{display:flex;justify-content:space-between;align-items:center;margin:-4px 2px 14px}.actrow a{font-size:13.5px;font-weight:700;color:var(--muted)}
+.sosbtn{border:0;background:#FBDCE7;color:#A3285A;font-weight:800;font-size:13px;border-radius:20px;padding:9px 14px}
+.sosT{font-size:64px;font-weight:800;text-align:center;letter-spacing:-2px;font-variant-numeric:tabular-nums;margin:4px 0}
+.scanbox{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/3}.scanbox video{width:100%;height:100%;object-fit:cover;display:block}
+.scanline{position:absolute;left:10%;right:10%;top:50%;height:2px;background:#F5A9C6;box-shadow:0 0 12px #F5A9C6}
+.pbtns.three{grid-template-columns:1fr 1fr 1fr}.pbtns.three button{padding:14px 6px;font-size:13.5px}
+.addw{border:0;background:var(--ink);color:var(--bg);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.bmrrow{display:flex;align-items:baseline;gap:6px}.bmrrow b{font-size:26px;font-weight:800}.bmrrow span{color:var(--muted);font-weight:700;margin-right:auto}.bmrrow .spark{width:160px;height:40px;margin:0}
+/* backgrounds */
+body.bg-waves,body.bg-time{background:none}
+body.bg-waves::before,body.bg-time::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+body.bg-waves::before{background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cpath d='M0 120 C80 70 160 160 240 110 S360 60 400 100 V300 H0Z' fill='%23E6DEFA'/%3E%3Cpath d='M0 170 C90 130 170 210 260 160 S370 130 400 160 V300 H0Z' fill='%23FBDCE7'/%3E%3Cpath d='M0 220 C100 190 180 250 280 215 S370 200 400 215 V300 H0Z' fill='%23FFF1BF'/%3E%3Cpath d='M0 265 C110 245 200 285 300 262 S380 255 400 262 V300 H0Z' fill='%23DAF1E3'/%3E%3C/svg%3E") bottom/100% 38% no-repeat,
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H400 V90 C320 130 240 60 160 100 S40 120 0 90Z' fill='%23CFE0F7'/%3E%3Cpath d='M0 0 H400 V50 C330 80 250 30 170 60 S50 70 0 50Z' fill='%23DCE8FA'/%3E%3C/svg%3E") top/100% 30% no-repeat,#EEF3FB}
+body.bg-time::before{background:var(--todbg)}
+body.tod-morning{--todbg:linear-gradient(180deg,#FFD9C2 0%,#FFEBD6 30%,#FFF6EA 55%,#F3F7FC 85%)}
+body.tod-day{--todbg:linear-gradient(180deg,#BFD8F7 0%,#D9E7FA 35%,#EDF3FC 65%,#F3F7FC 90%)}
+body.tod-evening{--todbg:linear-gradient(180deg,#D9CCF7 0%,#F3D3E2 35%,#FBE7EE 60%,#F3F7FC 90%)}
+body.tod-night{--todbg:linear-gradient(180deg,#0F2342 0%,#1D3A66 22%,#5C7BA8 38%,#C9D8EE 55%,#EEF3FB 75%)}
+body.tod-night .view>.top h1,body.tod-night .view>.top svg.i,body.tod-night .view>.top{color:#EAF1FB}
+body.tod-night .fastbtn:not(.on){background:rgba(255,255,255,.18);color:#EAF1FB}
 </style>
 
 </head>
@@ -273,13 +322,14 @@ body.dark .splash{background:rgba(13,22,38,.82)}
 <!-- HOME -->
 <section class="view on" id="v-home">
   <div class="top" style="align-items:center"><h1 id="hello" style="font-size:21px;letter-spacing:-.3px">Today</h1><button class="fastbtn" id="fastBtn" onclick="toggleFast()"></button></div>
+  <div id="homeReport"></div>
   <div class="quote" id="homeQuote"></div>
   <div class="bento">
     <button class="btile wide" style="background:var(--peach)" onclick="go('food')"><div class="calrow">
-      <div class="mini"><svg width="86" height="86"><circle cx="43" cy="43" r="36" stroke="var(--track)" stroke-width="9" fill="none"/><circle id="calArc" cx="43" cy="43" r="36" stroke="var(--ink)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2"/></svg><div class="pc" id="calPc">0%</div></div>
-      <div><div class="lbl">Calories today</div><b id="calBig">0 / 0</b><div class="sub" id="calLeft"></div></div></div></button>
-    <button class="btile" style="background:var(--yel)" onclick="go('food')"><div class="lbl">Protein</div><b id="protBig">0g</b><div class="bar"><i id="protBar"></i></div><div class="sub" id="protSub"></div></button>
-    <button class="btile" style="background:var(--grey)" onclick="go('progress')"><div class="lbl">Weight</div><b id="wBig">–</b><div class="sub" id="wSub"></div></button>
+      <div class="mini"><svg width="86" height="86"><circle cx="43" cy="43" r="36" stroke="var(--track)" stroke-width="9" fill="none"/><circle id="calArc" cx="43" cy="43" r="36" stroke="var(--ink)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 43 43)"/><circle cx="43" cy="43" r="25" stroke="var(--track)" stroke-width="6" fill="none"/><circle id="protArc" cx="43" cy="43" r="25" stroke="#F2C94C" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="157.1" transform="rotate(-90 43 43)"/></svg><div class="pc" id="calPc">0%</div></div>
+      <div><b id="calBig">0 / 0</b><div class="sub" id="calLeft"></div></div></div></button>
+    <button class="btile" style="background:var(--yel)" onclick="go('food')"><b id="protBig">0g</b><div class="bar"><i id="protBar"></i></div></button>
+    <button class="btile" style="background:var(--grey)" onclick="go('progress')"><b id="wBig">–</b><div id="wSpark"></div></button>
     <button class="btile wide steps" style="background:var(--lav)" id="stepTile" onclick="openSteps()"></button>
   </div>
   <div id="homeQuick"></div>
@@ -287,7 +337,7 @@ body.dark .splash{background:rgba(13,22,38,.82)}
     <button class="tile" onclick="openLog('food')"><svg class="i"><use href="#i-plus"/></svg>Food</button>
     <button class="tile" onclick="openWeight()"><svg class="i"><use href="#i-scale"/></svg>Weight</button>
   </div>
-  <a class="actlink" href="#" onclick="openLog('activity');return false">Log activity</a>
+  <div class="actrow"><a href="#" onclick="openLog('activity');return false">Log activity</a><button class="sosbtn" onclick="openSOS()">Craving SOS</button></div>
   <div class="card" id="weekCard" style="background:var(--lav)"></div>
   <div class="card" id="mealPlan" style="background:var(--grey)"></div>
   <div id="homeTip"></div>
@@ -306,6 +356,7 @@ body.dark .splash{background:rgba(13,22,38,.82)}
       <div class="mid"><b id="ringNum">0</b><span>kcal</span><span id="ringOf">of 0</span></div></div>
     <div class="legend" id="legend"></div>
   </div>
+  <div class="card" id="mealPie"></div>
   <div class="sec"><h2 id="mealsTitle">Today's Meals</h2></div>
   <div id="meals"></div>
   <div class="sec" style="margin-top:14px"><h2>Activity</h2><a href="#" onclick="openLog('activity');return false">Add <svg class="i" style="width:16px;height:16px"><use href="#i-plus"/></svg></a></div>
@@ -316,16 +367,18 @@ body.dark .splash{background:rgba(13,22,38,.82)}
 <section class="view" id="v-progress">
   <div class="top"><h1>Progress</h1><svg class="i" style="width:28px;height:28px"><use href="#i-chart"/></svg></div>
   <div class="card" id="planCard"></div>
-  <div class="card chart"><div id="bigChart"></div>
-    <div class="chips" id="range"><button data-r="7">1W</button><button data-r="30" class="on">1M</button><button data-r="90">3M</button><button data-r="180">6M</button><button data-r="9999">All</button></div></div>
-  <button class="pill dark" onclick="openWeight()"><svg class="i"><use href="#i-plus"/></svg>Log weight</button>
-  <div class="card chart" id="weekChart"></div>
-  <div class="sec"><h2>Stats</h2></div>
-  <div class="stats3" id="stats"></div>
-  <div class="card sky" id="goalCard"></div>
-  
-  <div class="sec"><h2>Weigh-ins</h2></div>
-  <div class="card" id="wList" style="padding:4px 18px"></div>
+  <div id="plateau"></div>
+  <div class="card" id="journey"></div>
+  <div class="card chart"><div class="sec" style="margin-top:0"><h2>Weight</h2><button class="addw" onclick="openWeight()"><svg class="i"><use href="#i-plus"/></svg></button></div><div id="bigChart"></div>
+    <div class="chips" id="range"><button data-r="14">2W</button><button data-r="30" class="on">1M</button><button data-r="90">3M</button><button data-r="9999">All</button></div></div>
+  <div class="card" id="defBars"></div>
+  <div class="card" id="expAct"></div>
+  <div class="card" id="pies"></div>
+  <div class="card" id="topFoods"></div>
+  <div class="card" id="clock"></div>
+  <div class="card" id="stepBars"></div>
+  <div class="card" id="rings"></div>
+  <div class="card" id="wList" style="padding:16px 14px"></div>
 </section>
 
 <!-- LOCK-IN -->
@@ -354,9 +407,10 @@ body.dark .splash{background:rgba(13,22,38,.82)}
     <button class="li" onclick="sheetLabels()"><svg class="i"><use href="#i-camera"/></svg><span>Saved Labels</span><small id="pLabels"></small><svg class="i"><use href="#i-right"/></svg></button>
     <button class="li" onclick="sheetBackup()"><svg class="i"><use href="#i-save"/></svg><span>Backup & Restore</span><svg class="i"><use href="#i-right"/></svg></button>
     <button class="li" onclick="settings={...(settings||{}),showLift:!settings?.showLift};save();applyDark();renderAll()"><svg class="i"><use href="#i-dumbbell"/></svg><span>Lift tab</span><small id="pLift"></small><svg class="i"><use href="#i-right"/></svg></button>
-    <button class="li" onclick="toggleDark()"><svg class="i"><use href="#i-moon"/></svg><span>Night mode</span><svg class="i"><use href="#i-right"/></svg></button>
     <button class="li" onclick="showSplash(true)"><svg class="i"><use href="#i-heart"/></svg><span>Today's Quote</span><svg class="i"><use href="#i-right"/></svg></button>
   </div>
+  <div class="card" id="bmrCard"></div>
+  <div class="card" id="bgCard"></div>
   <input type="file" id="impFile" accept="application/json" style="display:none">
 </section>
 
@@ -469,18 +523,11 @@ function weekDays() { const t = todayKey(), dow = (new Date(t + 'T12:00').getDay
 function weekDeficit() { return weekDays().map(k => { const eaten = totals(k).eaten, b = burned(k), logged = dayEntries(k).some(e => e.type === 'food'); return { k, eaten, burned: b.total, def: logged ? b.total - eaten : 0, logged, stepsLogged: b.stepsLogged }; }); }
 function renderWeek() {
   const days = weekDeficit(), tot = days.reduce((a, d) => a + d.def, 0), kg = Math.abs(tot) / 7700, noSteps = days.filter(d => d.logged && !d.stepsLogged).length;
-  $('weekCard').innerHTML = `<div class="sec" style="margin-top:0"><h2>This week</h2></div>
-    <div class="bigline ${tot < 0 ? 'bad' : ''}">${tot >= 0 ? '' : '+'}${fmt(Math.abs(tot))} <small>/ ${fmt(weekTarget())} kcal ${tot >= 0 ? 'deficit' : 'surplus'}</small></div>
+  $('weekCard').innerHTML = `<div class="sec" style="margin-top:0"><h2>This week</h2><span class="note" style="margin:0">deficit</span></div>
+    <div class="bigline ${tot < 0 ? 'bad' : ''}">${tot >= 0 ? '' : '+'}${fmt(Math.abs(tot))} <small>/ ${fmt(weekTarget())} kcal</small></div>
     <div class="track" style="margin-top:10px"><i style="width:${Math.max(0, Math.min(100, tot / weekTarget() * 100))}%"></i></div>
-    <div class="note" style="color:var(--ink);font-weight:700">${tot >= weekTarget() ? 'Weekly target hit ✓' : fmt(Math.max(0, weekTarget() - tot)) + ' kcal to go this week'}</div>
-    <div class="note">≈ ${kg.toFixed(2)} kg ${tot >= 0 ? 'lost' : 'gained'} so far</div>
+    <div class="note">≈ ${kg.toFixed(2)} kg</div>
 `;
-  const W = 330, H = 150, mx = Math.max(300, ...days.map(d => Math.abs(d.def))), mid = 70, bw = 30, names = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
-  let g = `<svg viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="currentColor" stroke-opacity=".2"/>`;
-  names.forEach((n, i) => { const x = 12 + i * 46, d = days[i];
-    if (d && d.logged) { const h = Math.abs(d.def) / mx * 58, up = d.def >= 0; g += `<rect x="${x}" y="${up ? mid - h : mid}" width="${bw}" height="${Math.max(2, h)}" rx="6" style="fill:${up ? 'var(--ink)' : 'var(--red)'}"/><text x="${x + bw / 2}" y="${up ? mid - h - 5 : mid + h + 13}" font-size="10" font-weight="700" text-anchor="middle" fill="currentColor">${up ? '−' : '+'}${fmt(Math.abs(d.def))}</text>`; }
-    g += `<text x="${x + bw / 2}" y="${H - 4}" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">${n}</text>`; });
-  $('weekChart').innerHTML = `<div class="sec" style="margin-top:0"><h2>Deficit by day</h2></div>${g}</svg>`;
 }
 const stepGoal = () => settings?.stepGoal || 10000;
 const addBack = t => settings?.addBack ? burned(todayKey()).act : 0;
@@ -1166,13 +1213,13 @@ function showSplash(force) {
 }
 function needCheckin() { const k = todayKey(), h = new Date().getHours(); return h >= 4 && h < 21 && !daily[k]?.checked && entries.length > 0; }
 const monOf = k => addDays(k, -((new Date(k + 'T12:00').getDay() + 6) % 7));
-const needBmr = () => !settings?.bmrAt || settings.bmrAt < monOf(todayKey());
+const needBmr = () => !settings?.bmrAt || settings.bmrAt < todayKey().slice(0, 8) + '01';
 function showCheckin() {
   const y = addDays(todayKey(), -1);
-  sheet(`<h2>Morning check-in</h2>${!daily[y]?.steps ? `<div style="font-size:17px;font-weight:700;margin-bottom:6px">How many steps did you do yesterday?</div><div class="field"><input id="ckSteps" type="number" inputmode="numeric" placeholder="From your watch"></div>` : ''}${needBmr() ? `<div style="font-size:17px;font-weight:700;margin-bottom:6px">BMR</div><div class="field"><input id="ckBmr" type="number" inputmode="numeric" placeholder="${bmrSet()}"></div>` : ''}<div style="font-size:17px;font-weight:700;margin-bottom:6px">Did you eat anything after dinner last night?</div>
+  sheet(`<h2>Morning check-in</h2>${!daily[y]?.steps ? `<div style="font-size:17px;font-weight:700;margin-bottom:6px">Yesterday's steps</div><div class="field"><input id="ckSteps" type="number" inputmode="numeric" placeholder="Steps"></div>` : ''}${needBmr() ? `<div style="font-size:17px;font-weight:700;margin-bottom:6px">BMR</div><div class="field"><input id="ckBmr" type="number" inputmode="numeric" placeholder="${bmrSet()}"></div>` : ''}<div style="font-size:17px;font-weight:700;margin-bottom:6px">Anything after dinner last night?</div>
     <button class="btn light" onclick="checkinNo()">No, nothing</button><button class="btn" onclick="checkinYes()">Yes, log it</button>`);
 }
-function saveCkSteps() { const b = $('ckBmr'); if (b && +b.value) { settings = { ...(settings || {}), bmrAt: todayKey(), bmrManual: +b.value, bmrAt: todayKey() }; save(); renderAll(); } const el = $('ckSteps'); if (el && +el.value) { const y = addDays(todayKey(), -1); daily[y] = daily[y] || {}; daily[y].steps = +el.value; save(); renderAll(); } }
+function saveCkSteps() { const b = $('ckBmr'); if (b && +b.value) { settings = { ...(settings || {}), bmrManual: +b.value, bmrAt: todayKey(), bmrHist: [...(settings?.bmrHist || []).filter(x => x.k !== todayKey()), { k: todayKey(), v: +b.value }] }; save(); renderAll(); } const el = $('ckSteps'); if (el && +el.value) { const y = addDays(todayKey(), -1); daily[y] = daily[y] || {}; daily[y].steps = +el.value; save(); renderAll(); } }
 window.checkinNo = () => { saveCkSteps(); const k = todayKey(); daily[k] = daily[k] || {}; daily[k].checked = true; save(); closeSheet(); setTimeout(() => showSplash(), 350); };
 window.checkinYes = () => { saveCkSteps(); $('modal').classList.remove('on'); history.replaceState({ v: curView }, ''); openLog('food', { lastNight: true }); };
 window.hideSplash = () => { const k = todayKey(); daily[k] = daily[k] || {}; daily[k].splashSeen = true; save(); if (!$('splash').classList.contains('on')) return; $('splash').classList.remove('on'); if (history.state?.splash) history.back(); };
@@ -1180,35 +1227,225 @@ window.hideSplash = () => { const k = todayKey(); daily[k] = daily[k] || {}; dai
 /* ---------- UI helpers ---------- */
 function toast(m) { const t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 2800); }
 function sheet(html, cls = '') { if (!$('modal').classList.contains('on')) history.pushState({ sheet: 1 }, ''); $('sheet').className = 'sheet ' + cls; $('sheet').innerHTML = '<div class="grab"></div>' + html; $('modal').classList.add('on'); }
-window.closeSheet = () => { if (!$('modal').classList.contains('on')) return; $('modal').classList.remove('on'); if (history.state?.sheet) history.back(); };
+window.closeSheet = () => { stopScan(); clearInterval(sosTimer); if (!$('modal').classList.contains('on')) return; $('modal').classList.remove('on'); if (history.state?.sheet) history.back(); };
 $('modal').onclick = e => { if (e.target.id === 'modal') closeSheet(); };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 let curView = 'home';
 function go(v, fromBack) { if (!fromBack && v !== curView) history.pushState({ v }, ''); curView = v; document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x.dataset.v === v)); document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v)); window.scrollTo(0, 0); }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.v));
 
-/* ---------- chart ---------- */
-function chart(days, opts = {}) {
-  const cut = Date.now() - days * 864e5; const pts = sortedW().filter(p => p.ts >= cut);
-  if (pts.length < 2) return '<div class="empty">Log at least two weigh-ins to see your progress.</div>';
-  const W = 330, H = 190, L = 34, R = 12, T = 30, B = 26;
-  const vals = pts.map(p => p.kg); let lo = Math.floor(Math.min(...vals) - .5), hi = Math.ceil(Math.max(...vals) + .5);
-  const t0 = pts[0].ts, t1 = pts[pts.length - 1].ts;
-  const x = t => L + (W - L - R) * (t - t0) / Math.max(1, t1 - t0), y = v => T + (H - T - B) * (hi - v) / (hi - lo);
-  const ticks = [hi, (hi + lo) / 2, lo];
-  let g = `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="fillg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FC1EE" stop-opacity=".6"/><stop offset="1" stop-color="#9FC1EE" stop-opacity="0"/></linearGradient></defs>`;
-  ticks.forEach(v => g += `<text x="0" y="${y(v) + 4}" font-size="11" fill="currentColor" opacity=".8">${r1(v)}kg</text><line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".1"/>`);
-  const line = pts.map(p => `${x(p.ts)},${y(p.kg)}`).join(' ');
-  g += `<polygon points="${x(t0)},${H - B} ${line} ${x(t1)},${H - B}" fill="url(#fillg)"/>`;
-  g += `<polyline points="${line}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>`;
-  g += pts.map((p, i) => `<circle cx="${x(p.ts)}" cy="${y(p.kg)}" r="${i === pts.length - 1 ? 4.5 : 3.5}" fill="${i % 2 && i !== pts.length - 1 ? '#7FA8DE' : 'currentColor'}"/>`).join('');
-  const lx = x(t1), ly = y(pts[pts.length - 1].kg), tag = r1(pts[pts.length - 1].kg) + ' kg';
-  g += `<line x1="${lx}" x2="${lx}" y1="${ly}" y2="${H - B}" stroke="currentColor" stroke-dasharray="2 3"/>`;
-  g += `<rect x="${Math.min(lx - 30, W - 64)}" y="${ly - 32}" width="58" height="22" rx="7" fill="currentColor"/><text x="${Math.min(lx - 30, W - 64) + 29}" y="${ly - 17}" font-size="12" font-weight="700" style="fill:var(--bg)" text-anchor="middle">${tag}</text>`;
-  const labels = pts.length <= 7 ? pts.map(p => [x(p.ts), new Date(p.ts).toLocaleDateString('en-GB', { weekday: 'short' })]) : [[x(t0), fmtDay(keyOf(t0)).slice(4)], [x((t0 + t1) / 2), fmtDay(keyOf((t0 + t1) / 2)).slice(4)], [x(t1), fmtDay(keyOf(t1)).slice(4)]];
-  labels.forEach(([lxx, t], i) => g += `<text x="${lxx}" y="${H - 6}" font-size="11" fill="currentColor" opacity=".8" text-anchor="${pts.length > 7 && i === 0 ? 'start' : pts.length > 7 && i === 2 ? 'end' : 'middle'}">${t}</text>`);
-  return g + '</svg>';
+/* ---------- small charts ---------- */
+const PAL = ['#1F5FA8', '#F5A9C6', '#F2C94C', '#9DDCB8', '#B9A7F0', '#FFB892', '#8EC0F0'];
+const svgOpen = (w, h, extra = '') => `<svg viewBox="0 0 ${w} ${h}" ${extra}>`;
+function spark(vals, w = 120, h = 34) {
+  if (vals.length < 2) return '';
+  const lo = Math.min(...vals), hi = Math.max(...vals), sp = hi - lo || 1, x = i => 2 + (w - 4) * i / (vals.length - 1), y = v => 4 + (h - 8) * (hi - v) / sp;
+  const pts = vals.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="var(--deep)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(vals.length - 1)}" cy="${y(vals[vals.length - 1])}" r="3" fill="var(--deep)"/></svg>`;
 }
+function miniBars(vals, goal, w = 300, h = 34) {
+  const mx = Math.max(goal, ...vals) || 1, bw = w / vals.length - 6, gy = h - 2 - (h - 4) * goal / mx;
+  return `<svg class="mbars" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><line x1="0" x2="${w}" y1="${gy}" y2="${gy}" stroke="var(--ink)" stroke-opacity=".25" stroke-dasharray="3 3"/>${vals.map((v, i) => { const bh = Math.max(2, (h - 4) * v / mx); return `<rect x="${i * (bw + 6) + 3}" y="${h - 2 - bh}" width="${bw}" height="${bh}" rx="3" fill="${i === vals.length - 1 ? 'var(--ink)' : v >= goal ? '#7BC9A0' : 'rgba(15,35,66,.28)'}"/>`; }).join('')}</svg>`;
+}
+// Donut: segs [{v, c, label}], centre html
+function donut(segs, size = 132, thick = 18, centre = '') {
+  const r = (size - thick) / 2, C = 2 * Math.PI * r, tot = segs.reduce((a, s) => a + s.v, 0) || 1; let off = 0;
+  const arcs = segs.filter(s => s.v > 0).map(s => { const len = C * s.v / tot, el = `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${s.c}" stroke-width="${thick}" stroke-dasharray="${Math.max(0, len - 2)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 ${size / 2} ${size / 2})"/>`; off += len; return el; }).join('');
+  return `<div class="donut" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="rgba(15,35,66,.07)" stroke-width="${thick}"/>${arcs}</svg><div class="dc">${centre}</div></div>`;
+}
+const legendOf = (segs, unit = '') => { const tot = segs.reduce((a, s) => a + s.v, 0) || 1; return `<div class="lg">${segs.map(s => `<div><i style="background:${s.c}"></i><span>${s.label}</span><b>${Math.round(s.v / tot * 100)}%</b></div>`).join('')}</div>`; };
+function ringMini(frac, label, val, c) {
+  const r = 26, C = 2 * Math.PI * r;
+  return `<div class="rm"><svg width="64" height="64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="rgba(15,35,66,.08)" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C * Math.min(1, frac)} ${C}" transform="rotate(-90 32 32)"/></svg><b>${val}</b><span>${label}</span></div>`;
+}
+const card = (title, body, right = '') => `<div class="sec" style="margin-top:0"><h2>${title}</h2>${right ? `<span class="note" style="margin:0">${right}</span>` : ''}</div>${body}`;
+
+/* ---------- data helpers ---------- */
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const dayLogged = k => dayEntries(k).some(e => e.type === 'food');
+function maAt(ts) { const w = sortedW().filter(p => p.ts <= ts && p.ts > ts - 7 * 864e5).map(p => p.kg); return mean(w); }
+function weekStats(n = 8) {
+  const out = [], mon0 = monOf(todayKey());
+  for (let i = n - 1; i >= 0; i--) {
+    const mon = addDays(mon0, -7 * i), days = Array.from({ length: 7 }, (_, j) => addDays(mon, j)).filter(k => k <= todayKey());
+    const def = days.reduce((a, k) => a + (dayLogged(k) ? burned(k).total - totals(k).eaten : 0), 0);
+    const wk = sortedW().filter(p => keyOf(p.ts) >= mon && keyOf(p.ts) <= addDays(mon, 6)).map(p => p.kg);
+    out.push({ mon, def, exp: def / 7700, avgW: mean(wk), label: fmtDay(mon).slice(4) });
+  }
+  out.forEach((w, i) => { const prev = out.slice(0, i).reverse().find(x => x.avgW != null); w.act = w.avgW != null && prev ? prev.avgW - w.avgW : null; });
+  return out;
+}
+function rangeDays(n) { return Array.from({ length: n }, (_, i) => addDays(todayKey(), i - n + 1)); }
+
+/* ---------- weight chart ---------- */
+function chart(days) {
+  const all = sortedW(), cut = Date.now() - days * 864e5, pts = all.filter(p => p.ts >= cut);
+  if (pts.length < 2) return '<div class="empty">Two weigh-ins needed.</div>';
+  const sl = trend(), last = pts[pts.length - 1], g = settings?.goal, fEnd = Date.now() + Math.min(42, Math.max(14, days / 3)) * 864e5;
+  const ma = pts.map(p => ({ ts: p.ts, v: maAt(p.ts) }));
+  const planPts = []; if (plan()) for (let t = Math.max(cut, +new Date(plan().start + 'T12:00')); t <= fEnd; t += 864e5) { const v = dayGoal(keyOf(t)); if (v != null) planPts.push({ ts: t, v }); }
+  const fc = sl != null ? [0, 1].map(j => ({ ts: [last.ts, fEnd][j] })) : [];
+  const fdays = (fEnd - last.ts) / 864e5, lastMA = ma[ma.length - 1].v;
+  const fLo = sl != null ? lastMA + sl * 1.35 * fdays : null, fHi = sl != null ? lastMA + sl * 0.65 * fdays : null, fMid = sl != null ? lastMA + sl * fdays : null;
+  const vals = [...pts.map(p => p.kg), ...planPts.map(p => p.v), ...(sl != null ? [fLo, fHi] : [])];
+  const lo = Math.floor(Math.min(...vals) - .3), hi = Math.ceil(Math.max(...vals) + .3);
+  const W = 340, H = 210, L = 34, R = 8, T = 12, B = 24, t0 = pts[0].ts, t1 = fEnd;
+  const x = t => L + (W - L - R) * (t - t0) / (t1 - t0), y = v => T + (H - T - B) * (hi - v) / (hi - lo);
+  let s = svgOpen(W, H);
+  const step = Math.max(1, Math.round((hi - lo) / 4));
+  for (let v = lo; v <= hi; v += step) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".08"/><text x="0" y="${y(v) + 4}" font-size="10" fill="currentColor" opacity=".6">${v}</text>`;
+  s += `<line x1="${x(Date.now())}" x2="${x(Date.now())}" y1="${T}" y2="${H - B}" stroke="currentColor" stroke-opacity=".15"/>`;
+  if (sl != null) s += `<polygon points="${x(last.ts)},${y(lastMA)} ${x(fEnd)},${y(fHi)} ${x(fEnd)},${y(fLo)}" fill="#B9A7F0" fill-opacity=".28"/><line x1="${x(last.ts)}" y1="${y(lastMA)}" x2="${x(fEnd)}" y2="${y(fMid)}" stroke="#8B73E0" stroke-width="1.5" stroke-dasharray="2 3"/>`;
+  if (planPts.length > 1) s += `<polyline points="${planPts.map(p => `${x(p.ts)},${y(p.v)}`).join(' ')}" fill="none" stroke="#E0709B" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+  s += `<polyline points="${ma.map(p => `${x(p.ts)},${y(p.v)}`).join(' ')}" fill="none" stroke="var(--deep)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+  s += pts.map(p => `<circle cx="${x(p.ts)}" cy="${y(p.kg)}" r="2.6" fill="var(--ink)" fill-opacity=".45"/>`).join('');
+  [[t0, 'start'], [Date.now(), 'middle'], [t1, 'end']].forEach(([t, a]) => s += `<text x="${x(t)}" y="${H - 6}" font-size="10" fill="currentColor" opacity=".6" text-anchor="${a}">${t > Date.now() + 864e5 ? fmtDay(keyOf(t)).slice(4) : t === t0 ? fmtDay(keyOf(t)).slice(4) : 'Today'}</text>`);
+  s += '</svg>';
+  return s + `<div class="lg row3"><div><i style="background:var(--deep)"></i><span>7-day avg</span></div><div><i style="background:#E0709B"></i><span>Plan</span></div><div><i style="background:#B9A7F0"></i><span>Forecast</span></div></div>`;
+}
+
+/* ---------- bar charts ---------- */
+function barChart(items, { target = null, fmtV = v => fmt(Math.round(v)), colour = () => 'var(--deep)', h = 150 } = {}) {
+  const W = 340, L = 6, B = 22, T = 16, mx = Math.max(target || 0, ...items.map(i => Math.abs(i.v))) || 1, bw = (W - L) / items.length - 8;
+  const y = v => T + (h - T - B) * (1 - v / mx);
+  let s = svgOpen(W, h);
+  if (target) s += `<line x1="0" x2="${W}" y1="${y(target)}" y2="${y(target)}" stroke="var(--ink)" stroke-opacity=".35" stroke-dasharray="4 4"/>`;
+  items.forEach((it, i) => { const xx = L + i * (bw + 8), v = Math.max(0, it.v), top = y(v); s += `<rect x="${xx}" y="${top}" width="${bw}" height="${Math.max(2, h - B - top)}" rx="5" fill="${colour(it)}"/><text x="${xx + bw / 2}" y="${h - 7}" font-size="9.5" text-anchor="middle" fill="currentColor" opacity=".6">${it.label}</text>${it.v ? `<text x="${xx + bw / 2}" y="${top - 4}" font-size="9" font-weight="700" text-anchor="middle" fill="currentColor">${fmtV(it.v)}</text>` : ''}`; });
+  return s + '</svg>';
+}
+function pairBars(items, h = 150) {
+  const W = 340, B = 22, T = 16, vals = items.flatMap(i => [i.a ?? 0, i.b ?? 0]), mx = Math.max(.3, ...vals.map(Math.abs)), mn = Math.min(0, ...vals), bw = (W / items.length - 10) / 2;
+  const y = v => T + (h - T - B) * (mx - v) / (mx - mn); let s = svgOpen(W, h) + `<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-opacity=".2"/>`;
+  items.forEach((it, i) => { const x0 = i * (W / items.length) + 5; [[it.a, '#8EC0F0', 0], [it.b, 'var(--deep)', 1]].forEach(([v, c, j]) => { if (v == null) return; const y1 = y(Math.max(0, v)), y2 = y(Math.min(0, v)); s += `<rect x="${x0 + j * bw}" y="${y1}" width="${bw - 2}" height="${Math.max(2, y2 - y1)}" rx="3" fill="${v < 0 ? '#F5A9C6' : c}"/>`; }); s += `<text x="${x0 + bw}" y="${h - 7}" font-size="9.5" text-anchor="middle" fill="currentColor" opacity=".6">${it.label}</text>`; });
+  return s + '</svg>';
+}
+function hbars(items) { const mx = Math.max(...items.map(i => i.v)) || 1; return `<div class="hb">${items.map((it, n) => `<div><span>${esc(it.label)}</span><div><i style="width:${it.v / mx * 100}%;background:${PAL[n % PAL.length]}"></i></div><b>${fmt(Math.round(it.v))}</b></div>`).join('')}</div>`; }
+function clockChart(byHour) {
+  const S = 220, c = S / 2, r0 = 22, r1x = 88, mx = Math.max(...byHour) || 1; let s = svgOpen(S, S, 'width="200" height="200"');
+  for (let hr = 0; hr < 24; hr++) { const a0 = (hr / 24) * 2 * Math.PI - Math.PI / 2, a1 = ((hr + 1) / 24) * 2 * Math.PI - Math.PI / 2 - .03, rr = r0 + (r1x - r0) * Math.sqrt(byHour[hr] / mx);
+    const p = (a, r) => `${c + r * Math.cos(a)},${c + r * Math.sin(a)}`, late = hr >= 21 || hr < 5;
+    s += `<path d="M${p(a0, r0)} L${p(a0, r1x)} A${r1x} ${r1x} 0 0 1 ${p(a1, r1x)} L${p(a1, r0)} Z" fill="rgba(15,35,66,.05)"/>`;
+    if (byHour[hr]) s += `<path d="M${p(a0, r0)} L${p(a0, rr)} A${rr} ${rr} 0 0 1 ${p(a1, rr)} L${p(a1, r0)} Z" fill="${late ? '#E0709B' : '#1F5FA8'}" fill-opacity="${late ? .85 : .75}"/>`; }
+  [[0, '12am'], [6, '6am'], [12, '12pm'], [18, '6pm']].forEach(([hr, t]) => { const a = (hr / 24) * 2 * Math.PI - Math.PI / 2; s += `<text x="${c + 101 * Math.cos(a)}" y="${c + 101 * Math.sin(a) + 3}" font-size="9" text-anchor="middle" fill="currentColor" opacity=".6">${t}</text>`; });
+  return s + '</svg>';
+}
+
+/* ---------- PROGRESS ---------- */
+let range = 30;
+document.querySelectorAll('#range button').forEach(b => b.onclick = () => { range = +b.dataset.r; document.querySelectorAll('#range button').forEach(x => x.classList.toggle('on', x === b)); renderProgress(); });
+function renderProgress() {
+  const s = settings || {}, cw = curWeight(), w = sortedW(), start = w.length ? w[0].kg : s.start, goal = s.goal;
+  // plateau
+  $('plateau').innerHTML = plateauCard();
+  // journey
+  const lost = start && cw ? Math.max(0, start - cw) : 0, total = start && goal ? start - goal : 0, frac = total > 0 ? lost / total : 0, sl = trend();
+  const tg = dayGoal(todayKey()), vs = tg != null && cw ? tg - cw : null, maNow = w.length ? maAt(Date.now()) : null;
+  const proj = sl != null && sl < 0 && goal && maNow ? addDays(todayKey(), Math.ceil((maNow - goal) / -sl)) : null;
+  $('journey').innerHTML = `<div class="jrow">${donut([{ v: lost, c: '#1F5FA8' }, { v: Math.max(0, total - lost), c: 'transparent' }], 138, 16, `<b>${Math.round(frac * 100)}%</b><span>${r1(lost)} kg lost</span><span>${goal && cw ? r1(Math.max(0, cw - goal)) : '–'} kg to go</span>`)}
+    <div class="kn"><div><span>Rate</span><b>${sl != null ? (sl * 7 > 0 ? '+' : '') + (sl * 7).toFixed(2) : '–'}</b><small>kg/week</small></div><div><span>vs plan</span><b class="${vs != null && vs < 0 ? 'bad' : 'ok'}">${vs != null ? (vs >= 0 ? '−' : '+') + Math.abs(vs).toFixed(2) : '–'}</b><small>kg</small></div><div><span>Projected</span><b>${proj ? fmtDay(proj).slice(4) : '–'}</b><small>${proj ? proj.slice(0, 4) : 'at your pace'}</small></div><div><span>Lowest</span><b>${w.length ? r1(Math.min(...w.map(p => p.kg))) : '–'}</b><small>kg</small></div></div></div>`;
+  $('bigChart').innerHTML = chart(range);
+  // weekly deficit + expected vs actual
+  const ws = weekStats(8), wt = weekTarget();
+  $('defBars').innerHTML = card('Weekly deficit', barChart(ws.map(x => ({ v: x.def, label: x.label })), { target: wt, colour: it => it.v >= wt ? '#7BC9A0' : it.v > 0 ? '#8EC0F0' : '#F5A9C6' }), 'target ' + fmt(wt));
+  $('expAct').innerHTML = card('Expected vs actual', pairBars(ws.map(x => ({ a: x.def ? x.exp : null, b: x.act, label: x.label }))) + `<div class="lg row3"><div><i style="background:#8EC0F0"></i><span>From deficit</span></div><div><i style="background:var(--deep)"></i><span>Scale</span></div><div><i style="background:#F5A9C6"></i><span>Gain</span></div></div>`, 'kg');
+  // pies
+  const wd = weekDays(), mealSum = {}; let prot = 0, kc = 0;
+  wd.forEach(k => { const me = mealEaten(k); Object.entries(me).forEach(([m, v]) => { const key = ({ Sehri: 'Breakfast', Iftar: 'Dinner' })[m] || m; mealSum[key] = (mealSum[key] || 0) + v; }); const t = totals(k); prot += t.protein; kc += t.eaten; });
+  const mSegs = ['Breakfast', 'Lunch', 'Snack', 'Dinner'].map((m, i) => ({ v: mealSum[m] || 0, c: PAL[[0, 3, 2, 1][i]], label: m }));
+  const pSegs = [{ v: prot * 4, c: '#F2C94C', label: 'Protein' }, { v: Math.max(0, kc - prot * 4), c: '#B9A7F0', label: 'Other' }];
+  $('pies').innerHTML = card('This week', `<div class="pies"><div>${donut(mSegs, 112, 22, `<b>${fmt(kc)}</b><span>kcal</span>`)}${legendOf(mSegs)}</div><div>${donut(pSegs, 112, 22, `<b>${Math.round(prot)}g</b><span>protein</span>`)}${legendOf(pSegs)}</div></div>`);
+  // top foods
+  const ff = {}; rangeDays(30).forEach(k => dayEntries(k).filter(e => e.type === 'food').forEach(e => e.items.forEach(i => { const n = (i.name || '').trim(), key = n.toLowerCase(); if (!key) return; ff[key] = ff[key] || { label: n, v: 0 }; ff[key].v += +i.kcal || 0; })));
+  const top = Object.values(ff).sort((a, b) => b.v - a.v).slice(0, 5);
+  $('topFoods').innerHTML = card('Top foods', top.length ? hbars(top) : '<div class="empty">No food yet.</div>', '30 days · kcal');
+  // eating clock
+  const byH = Array(24).fill(0); rangeDays(14).forEach(k => dayEntries(k).filter(e => e.type === 'food').forEach(e => byH[new Date(e.ts).getHours()] += e.items.reduce((a, i) => a + (+i.kcal || 0), 0)));
+  const late = byH.filter((_, h) => h >= 21 || h < 5).reduce((a, b) => a + b, 0), all = byH.reduce((a, b) => a + b, 0);
+  $('clock').innerHTML = card('Eating clock', `<div class="clk">${clockChart(byH)}<div class="clkn"><b class="${late / (all || 1) > .2 ? 'bad' : ''}">${all ? Math.round(late / all * 100) : 0}%</b><span>after 9pm</span></div></div>`, '14 days');
+  // steps
+  const d14 = rangeDays(14), st = d14.map(k => daily[k]?.steps || 0), sg = stepGoal(), stAvg = mean(st.filter(Boolean)) || 0;
+  $('stepBars').innerHTML = card('Steps', barChart(d14.map((k, i) => ({ v: st[i], label: 'MTWTFSS'[(new Date(k + 'T12:00').getDay() + 6) % 7] })), { target: sg, fmtV: v => (v / 1000).toFixed(1) + 'k', colour: it => it.v >= sg ? '#7BC9A0' : '#B9A7F0', h: 140 }), 'avg ' + fmt(Math.round(stAvg)));
+  // consistency
+  const past = rangeDays(15).slice(0, 14), lg = past.filter(dayLogged);
+  const under = lg.filter(k => totals(k).eaten <= kcalTarget(k)).length, hit = past.filter(k => (daily[k]?.steps || 0) >= sg).length, wi = past.filter(k => w.some(p => keyOf(p.ts) === k)).length;
+  $('rings').innerHTML = card('Last 14 days', `<div class="rings">${ringMini(under / 14, 'under kcal', under + '/14', '#1F5FA8')}${ringMini(hit / 14, '10k steps', hit + '/14', '#7BC9A0')}${ringMini(wi / 14, 'weighed', wi + '/14', '#E0709B')}</div>`);
+  // table
+  $('wList').innerHTML = w.length ? `<table class="wt"><tr><th>Date</th><th>kg</th><th>±</th><th>7d avg</th><th></th></tr>${[...w].reverse().slice(0, 30).map((p, i, arr) => { const prev = arr[i + 1], d = prev ? p.kg - prev.kg : null; return `<tr><td>${fmtDay(keyOf(p.ts)).slice(0, 10)}</td><td><b>${r1(p.kg)}</b></td><td class="${d == null ? '' : d > 0 ? 'bad' : 'ok'}">${d == null ? '' : (d > 0 ? '+' : '') + d.toFixed(1)}</td><td>${maAt(p.ts).toFixed(2)}</td><td><button onclick="delW(${p.ts})">×</button></td></tr>`; }).join('')}</table>` : '<div class="empty">No weigh-ins yet.</div>';
+}
+
+/* ---------- plateau check ---------- */
+function plateauCard() {
+  const w = sortedW(); if (w.length < 6 || Date.now() - w[0].ts < 17 * 864e5) return '';
+  const now = maAt(Date.now()), then = maAt(Date.now() - 10 * 864e5); if (now == null || then == null || Math.abs(now - then) >= 0.15) return '';
+  const a = rangeDays(10), b = rangeDays(20).slice(0, 10), avgK = ds => mean(ds.filter(dayLogged).map(k => totals(k).eaten)) || 0, avgS = ds => mean(ds.map(k => daily[k]?.steps || 0)) || 0;
+  const lateK = ds => { let l = 0, t = 0; ds.forEach(k => dayEntries(k).filter(e => e.type === 'food').forEach(e => { const kc = e.items.reduce((x, i) => x + (+i.kcal || 0), 0), h = new Date(e.ts).getHours(); t += kc; if (h >= 21 || h < 5) l += kc; })); return t ? l / t * 100 : 0; };
+  const row = (n, x, y, u, better) => { const d = x - y, good = better === 'down' ? d <= 0 : d >= 0; return `<div><span>${n}</span><b>${fmt(Math.round(x))}${u}</b><em class="${good ? 'ok' : 'bad'}">${d >= 0 ? '+' : '−'}${fmt(Math.abs(Math.round(d)))}</em></div>`; };
+  return `<div class="card plat">${card('Plateau', `<div class="pl">${row('kcal/day', avgK(a), avgK(b), '', 'down')}${row('steps/day', avgS(a), avgS(b), '', 'up')}${row('after 9pm', lateK(a), lateK(b), '%', 'down')}</div>`, '10 days flat')}</div>`;
+}
+
+/* ---------- Monday report ---------- */
+function reportCard() {
+  const t = todayKey(); if ((new Date(t + 'T12:00').getDay()) !== 1 || daily[t]?.repSeen) return '';
+  const mon = addDays(t, -7), days = Array.from({ length: 7 }, (_, i) => addDays(mon, i)), lg = days.filter(dayLogged); if (!lg.length) return '';
+  const defs = lg.map(k => ({ k, d: burned(k).total - totals(k).eaten })), tot = defs.reduce((a, x) => a + x.d, 0), best = defs.sort((a, b) => b.d - a.d)[0];
+  const wk = sortedW().filter(p => keyOf(p.ts) >= mon && keyOf(p.ts) <= addDays(mon, 6)).map(p => p.kg), pw = sortedW().filter(p => keyOf(p.ts) >= addDays(mon, -7) && keyOf(p.ts) < mon).map(p => p.kg), ch = wk.length && pw.length ? mean(wk) - mean(pw) : null;
+  const ff = {}; days.forEach(k => dayEntries(k).filter(e => e.type === 'food').forEach(e => e.items.forEach(i => { const n = i.name || ''; ff[n] = (ff[n] || 0) + (+i.kcal || 0); }))); const topF = Object.entries(ff).sort((a, b) => b[1] - a[1])[0];
+  const under = lg.filter(k => totals(k).eaten <= kcalTarget(k)).length;
+  return `<div class="card rep"><div class="sec" style="margin-top:0"><h2>Last week</h2><button class="x" onclick="daily[todayKey()]={...(daily[todayKey()]||{}),repSeen:true};save();renderHome()">×</button></div>
+    <div class="kn kn4"><div><span>Deficit</span><b class="${tot >= weekTarget() ? 'ok' : ''}">${fmt(tot)}</b><small>/ ${fmt(weekTarget())}</small></div><div><span>Weight</span><b class="${ch != null && ch > 0 ? 'bad' : 'ok'}">${ch == null ? '–' : (ch > 0 ? '+' : '−') + Math.abs(ch).toFixed(2)}</b><small>kg (avg)</small></div><div><span>Best day</span><b>${fmtDay(best.k).slice(0, 3)}</b><small>${fmt(best.d)}</small></div><div><span>Under kcal</span><b>${under}/7</b><small>days</small></div></div>
+    ${topF ? `<div class="note" style="margin-top:8px">Top food: <b>${esc(topF[0])}</b> · ${fmt(Math.round(topF[1]))} kcal</div>` : ''}</div>`;
+}
+
+/* ---------- Craving SOS ---------- */
+let sosTimer = null;
+const SOS_Q = () => QUOTES.filter(q => /hunger|hungry|crav|urge|emergency|put it away|fire to put out|notification|suffering|no choice/i.test(q[0]));
+window.openSOS = () => {
+  const qs = SOS_Q(), q = qs[Math.floor(Math.random() * qs.length)] || ['Hunger is not an emergency.', 'Judith Beck'];
+  let end = Date.now() + 15 * 60e3;
+  sheet(`<h2>Craving</h2><div class="quote" style="margin:4px 0 16px"><p>“${esc(q[0])}”</p>${q[1] ? `<small>${esc(q[1])}</small>` : ''}</div>
+    <div class="sosT" id="sosT">15:00</div><div id="sosQ" style="display:none"><div style="font-size:17px;font-weight:800;text-align:center;margin:8px 0 12px">Still hungry?</div><div class="row"><button class="btn light" style="margin:0" onclick="sosDone(false)">No</button><button class="btn" style="margin:0" onclick="sosDone(true)">Yes</button></div></div>
+    <button class="btn link" id="sosOk" onclick="sosDone(false)">It's passed</button>`);
+  clearInterval(sosTimer); sosTimer = setInterval(() => { const el = $('sosT'); if (!el) return clearInterval(sosTimer); const ms = end - Date.now(); if (ms <= 0) { clearInterval(sosTimer); el.textContent = '0:00'; $('sosQ').style.display = ''; $('sosOk').style.display = 'none'; return; } el.textContent = Math.floor(ms / 60e3) + ':' + pad(Math.floor(ms / 1000) % 60); }, 500);
+};
+window.sosDone = still => { clearInterval(sosTimer); const k = todayKey(); daily[k] = daily[k] || {}; daily[k].sos = (daily[k].sos || 0) + 1; if (!still) daily[k].sosWon = (daily[k].sosWon || 0) + 1; save(); closeSheet(); if (still) setTimeout(() => openLog('food'), 300); else toast('Passed ✓'); };
+
+/* ---------- barcode ---------- */
+let scanStream = null, scanLoop = null;
+function stopScan() { clearInterval(scanLoop); scanLoop = null; if (scanStream) scanStream.getTracks().forEach(t => t.stop()); scanStream = null; }
+window.openScan = async () => {
+  const meal = logOpts?.meal; closeSheet();
+  setTimeout(async () => {
+    sheet(`<h2>Barcode</h2><div class="scanbox"><video id="scanV" playsinline muted></video><div class="scanline"></div></div>
+      <div class="field" style="margin-top:12px"><input id="bcIn" type="text" inputmode="numeric" placeholder="Or type the number"></div><button class="btn" onclick="lookupCode($('bcIn').value)">Look up</button>`);
+    logOpts = { ...(logOpts || {}), meal };
+    if (!('BarcodeDetector' in window) || !navigator.mediaDevices) { $('scanV').parentNode.style.display = 'none'; return; }
+    try {
+      const det = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e'] });
+      scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      const v = $('scanV'); v.srcObject = scanStream; await v.play();
+      scanLoop = setInterval(async () => { if (!$('scanV')) return stopScan(); try { const r = await det.detect(v); if (r.length) { stopScan(); lookupCode(r[0].rawValue); } } catch (e) {} }, 350);
+    } catch (e) { $('scanV').parentNode.style.display = 'none'; }
+  }, 300);
+};
+window.lookupCode = async code => {
+  code = String(code || '').replace(/\D/g, ''); if (!code) return; stopScan();
+  sheet(`<h2>Barcode</h2><div class="empty">Looking up ${code}…</div>`);
+  try {
+    const r = await (await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,brands,nutriments,serving_size,serving_quantity`)).json();
+    const p = r.product; if (!r.status || !p) throw new Error('Not found');
+    const n = p.nutriments || {}, k100 = n['energy-kcal_100g'] ?? (n.energy_100g ? n.energy_100g / 4.184 : null); if (k100 == null) throw new Error('No calories listed');
+    const item = { name: [p.brands?.split(',')[0], p.product_name].filter(Boolean).join(' '), k100, p100: n.proteins_100g || 0, f100: n.fiber_100g || 0, serv: +p.serving_quantity || null, servTxt: p.serving_size || '' };
+    window._bc = item;
+    sheet(`<h2>${esc(item.name || 'Product')}</h2><div class="note" style="margin:0 0 12px">${fmt(Math.round(k100))} kcal · ${r1(item.p100)} g protein per 100 g</div>
+      <div class="row">${item.serv ? `<button class="btn light" style="margin:0" onclick="logBC(${item.serv},'1 serving (${esc(item.servTxt)})')">1 serving<br><small>${fmt(Math.round(k100 * item.serv / 100))} kcal</small></button>` : ''}<button class="btn light" style="margin:0" onclick="logBC(100,'100 g')">100 g<br><small>${fmt(Math.round(k100))} kcal</small></button></div>
+      <div class="field" style="margin-top:12px"><input id="bcG" type="number" inputmode="decimal" placeholder="Grams"></div><button class="btn" onclick="+$('bcG').value && logBC(+$('bcG').value, $('bcG').value + ' g')">Add</button>`);
+  } catch (e) { sheet(`<h2>Barcode</h2><div class="empty">Couldn't find that one. Type it in instead.</div><button class="btn" onclick="closeSheet();setTimeout(()=>openLog('food'),300)">Log food</button>`); }
+};
+window.logBC = (g, amt) => {
+  const it = window._bc, f = g / 100, pred = mealOf({ id: '_new', ts: Date.now(), type: 'food' });
+  entries.push({ id: uid(), ts: Date.now(), type: 'food', text: it.name, meal: logOpts?.meal && logOpts.meal !== pred ? logOpts.meal : undefined, items: [{ name: it.name, amount: amt, kcal: Math.round(it.k100 * f), protein: r1(it.p100 * f), fibre: r1(it.f100 * f), emoji: '🏷️' }] });
+  save(); viewDay = todayKey(); renderAll(); closeSheet(); toast(fmt(Math.round(it.k100 * f)) + ' kcal added');
+};
 
 /* ---------- HOME ---------- */
 function renderHome() {
@@ -1216,23 +1453,26 @@ function renderHome() {
   $('hello').textContent = new Date(todayKey() + 'T12:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
   $('fastBtn').textContent = isFast() ? '☾ Fasting' : '☾ Fast today?'; $('fastBtn').classList.toggle('on', isFast());
   const t = totals(todayKey()), allow = kcalTarget() + addBack(t), left = allow - t.eaten, pc = allow ? t.eaten / allow : 0;
-  $('calBig').innerHTML = `${fmt(t.eaten)} <small>/ ${fmt(allow)}</small>`;
+  $('calBig').innerHTML = `${fmt(t.eaten)} <small>/ ${fmt(allow)} kcal</small>`;
   $('calArc').style.strokeDashoffset = 226.2 * (1 - Math.min(1, pc)); $('calArc').style.stroke = left < 0 ? 'var(--over)' : 'var(--ink)';
   $('calPc').textContent = Math.round(pc * 100) + '%';
-  const me = mealEaten(todayKey()), mt = mealTargets(), preBudget = allow - mt.Dinner, preLeft = preBudget - (t.eaten - me.Dinner);
-  if ((new Date().getHours() * 60 + new Date().getMinutes()) < toMin(luEnd()) && me.Dinner === 0) $('calLeft').innerHTML = preLeft >= 0 ? `${fmt(preLeft)} kcal left before dinner<br>${fmt(mt.Dinner)} kept for dinner` : `<span class="bad">${fmt(-preLeft)} into your dinner calories</span>`;
-  else $('calLeft').innerHTML = left >= 0 ? `${fmt(left)} kcal left` : `<span class="bad">${fmt(-left)} kcal over</span>`;
-  $('mealPlan').innerHTML = `<div class="sec" style="margin-top:0"><h2>Today's plan</h2><span class="note" style="margin:0">${fmt(baseKcal())} + ${fmt(daily[todayKey()]?.steps || 0)} steps = ${fmt(kcalTarget())}</span></div>` + Object.keys(mt).map(m => { const e = Math.round(me[m]), tg = mt[m], over = e > tg; return `<div class="mp"><div class="mph"><b>${m}</b><span class="${over ? 'bad' : ''}">${fmt(e)} / ${fmt(tg)}</span></div><div class="bar"><i style="width:${Math.min(100, e / tg * 100)}%;${over ? 'background:var(--over)' : ''}"></i></div></div>`; }).join('');
+  const me = mealEaten(todayKey()), mt = mealTargets();
+  $('calLeft').innerHTML = left >= 0 ? `${fmt(left)} left` : `<span class="bad">${fmt(-left)} over</span>`;
+  $('mealPlan').innerHTML = `<div class="sec" style="margin-top:0"><h2>Meals</h2></div>` + Object.keys(mt).map(m => { const e = Math.round(me[m]), tg = mt[m], over = e > tg; return `<div class="mp"><div class="mph"><b>${m}</b><span class="${over ? 'bad' : ''}">${fmt(e)} / ${fmt(tg)}</span></div><div class="bar"><i style="width:${Math.min(100, e / tg * 100)}%;${over ? 'background:var(--over)' : ''}"></i></div></div>`; }).join('');
   const st = daily[todayKey()]?.steps || 0, sg = stepGoal();
-  $('stepTile').innerHTML = `<div class="strow"><div><div class="lbl">Steps today</div><b>${fmt(st)} <small>/ ${fmt(sg)}</small></b></div><span class="addst">${ico('plus')}Add steps</span></div><div class="bar"><i style="width:${Math.min(100, st / sg * 100)}%"></i></div><div class="sub">${st >= sg ? 'Goal hit ✓ · ' : fmt(Math.max(0, sg - st)) + ' to go · '}+${fmt(Math.round(st * STEP_K))} kcal added to today</div>`;
-  const pt = protTarget(); $('protBig').innerHTML = `${Math.round(t.protein)}<small>g</small>`; $('protBar').style.width = Math.min(100, t.protein / pt * 100) + '%'; $('protSub').textContent = `of ${pt}g`;
-  const cw = curWeight(); $('wBig').innerHTML = cw ? `${r1(cw)}<small>kg</small>` : '–'; $('wSub').textContent = cw && s.start ? (s.start > cw ? `${r1(s.start - cw)} kg down` : 'Log your weight') : 'Tap to log';
+  const s7 = Array.from({ length: 7 }, (_, i) => daily[addDays(todayKey(), i - 6)]?.steps || 0);
+  $('stepTile').innerHTML = `<div class="strow"><div><b>${fmt(st)} <small>/ ${sg % 1000 ? fmt(sg) : sg / 1000 + 'k'} steps</small></b></div><span class="addst">${ico('plus')}Add steps</span></div><div class="bar"><i style="width:${Math.min(100, st / sg * 100)}%"></i></div>${miniBars(s7, sg)}`;
+  const pt = protTarget(); $('protBig').innerHTML = `${Math.round(t.protein)} <small>/ ${pt} g protein</small>`; $('protBar').style.width = Math.min(100, t.protein / pt * 100) + '%'; $('protArc').style.strokeDashoffset = 157.1 * (1 - Math.min(1, t.protein / pt));
+  const cw = curWeight(); $('wBig').innerHTML = cw ? `${r1(cw)}<small>kg</small>` : '–'; $('wSpark').innerHTML = spark(sortedW().slice(-14).map(p => p.kg));
   const n = daily[todayKey()]?.nudge; $('homeTip').innerHTML = n ? `<div class="tip">${ico('bulb')}<span>${esc(n)}</span></div>` : '';
   const hr = new Date().getHours(); $('homeQuick').innerHTML = hr >= 21 || hr < 4 ? `<div class="row" style="margin-bottom:14px"><button class="pill dark" style="margin:0" onclick="openLog('food')">${ico('plus')}Quick log</button><button class="pill" style="margin:0" onclick="openSteps()">${ico('shoe')}Today's steps</button></div>` : '';
+  $('homeReport').innerHTML = reportCard();
   const q = todayQuote(); $('homeQuote').innerHTML = `<p>“${esc(q[0])}”</p>${q[1] ? `<small>${esc(q[1])}</small>` : ''}`;
 }
 window.toggleDark = () => { settings = { ...(settings || {}), dark: !settings?.dark }; save(); applyDark(); };
-function applyDark() { $('navLift').style.display = settings?.showLift ? '' : 'none'; if ($('pLift')) $('pLift').textContent = settings?.showLift ? 'On' : 'Off'; const d = false; document.body.classList.toggle('dark', d); const l = $('nightLbl'); if (l) l.textContent = d ? 'Day mode' : 'Night mode'; document.querySelector('meta[name=theme-color]').content = d ? '#0D1626' : '#DCEAFB'; }
+function applyBg() { const b = document.body, h = new Date().getHours(), mode = settings?.bg || 'waves'; b.classList.remove('bg-waves', 'bg-time', 'tod-morning', 'tod-day', 'tod-evening', 'tod-night'); b.classList.add('bg-' + mode); if (mode === 'time') b.classList.add('tod-' + (h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'evening' : 'night')); }
+setInterval(() => applyBg(), 10 * 60e3);
+function applyDark() { applyBg(); $('navLift').style.display = settings?.showLift ? '' : 'none'; if ($('pLift')) $('pLift').textContent = settings?.showLift ? 'On' : 'Off'; const d = false; document.body.classList.toggle('dark', d); const l = $('nightLbl'); if (l) l.textContent = d ? 'Day mode' : 'Night mode'; document.querySelector('meta[name=theme-color]').content = d ? '#0D1626' : '#DCEAFB'; }
 
 /* ---------- NUTRITION ---------- */
 let viewDay = null;
@@ -1251,6 +1491,7 @@ function renderFood() {
   $('legend').innerHTML = `<div><i style="background:#8EC9D6"></i><span>Protein<small>${t.protein} g / ${protTarget()} g</small></span></div>
     <div><i style="background:#7FA8DE"></i><span>Burned<small>${fmt(t.burned)} kcal</small></span></div>
     <div><i style="background:var(--ink)"></i><span>${left >= 0 ? 'Left' : 'Over'}<small>${fmt(Math.abs(left))} kcal</small></span></div>`;
+  { const me = mealEaten(k), segs = Object.entries(me).map(([m, v], i) => ({ v, c: PAL[[0, 3, 2, 1][i] ?? i], label: m })); $('mealPie').style.display = t.eaten ? '' : 'none'; $('mealPie').innerHTML = `<div class="pies one"><div>${donut(segs, 96, 18, `<b>${fmt(t.eaten)}</b>`)}${legendOf(segs)}</div></div>`; }
   $('mealsTitle').textContent = isToday ? "Today's Meals" : 'Meals';
   const es = dayEntries(k).sort((a, b) => a.ts - b.ts);
   const f = es.filter(e => e.type === 'food'), a = es.filter(e => e.type !== 'food');
@@ -1360,11 +1601,10 @@ let logOpts = {};
 window.openLog = (mode, opts = {}) => {
   photos = []; logOpts = { ...opts, meal: mode === 'food' && !opts.lastNight ? mealOf({ id: '_new', ts: Date.now(), type: 'food' }) : undefined };
   sheet(`<h2>${opts.lastNight ? 'Log last night' : mode === 'food' ? 'Log food' : 'Track activity'}</h2>
-    ${mode === 'food' ? `<div class="pbtns"><button onclick="pickPhoto('label')">${ico('camera')}Photo of label</button><button onclick="pickPhoto('meal')">${ico('plate')}Photo of meal</button></div><div id="photoBox"></div><input type="file" id="photoIn" accept="image/*" multiple style="display:none" onchange="gotPhoto(this)">` : ''}
+    ${mode === 'food' ? `<div class="pbtns three"><button onclick="pickPhoto('label')">${ico('camera')}Label</button><button onclick="pickPhoto('meal')">${ico('plate')}Meal</button><button onclick="openScan()">${ico('bars')}Barcode</button></div><div id="photoBox"></div><input type="file" id="photoIn" accept="image/*" multiple style="display:none" onchange="gotPhoto(this)">` : ''}
     ${mode === 'food' && !opts.lastNight ? `<div class="chips mealpick" id="mealPick">${mealNames().map(m => `<button class="${m === logOpts.meal ? 'on' : ''}" onclick="logOpts.meal='${m}';document.querySelectorAll('#mealPick button').forEach(b=>b.classList.toggle('on',b.textContent==='${m}'))">${m}</button>`).join('')}</div>` : ''}
     <div class="rchips" id="sugg" style="margin:0 0 8px"></div>
-    <textarea id="logIn" oninput="suggest()" onclick="suggest()" placeholder="${mode === 'food' ? 'Around 100ml whole milk\n2 slices white bread, each 78kcal\n2 boiled eggs' : '30 min brisk walk\n45 min gym, weights'}"></textarea>
-    ${mode === 'food' ? `<div class="note" style="font-weight:700;color:var(--ink);margin:10px 0 6px">No idea how much?</div><div class="rchips" style="flex-wrap:wrap">${['a few bites', 'a handful', 'a few handfuls', 'about half the pack', 'most of the pack', 'the whole pack'].map(a => `<button onmousedown="event.preventDefault()" onclick="addAmt('${a}')">${a}</button>`).join('')}</div>` : ''}
+    <textarea id="logIn" oninput="suggest()" onclick="suggest()" placeholder="${mode === 'food' ? 'What did you eat?' : 'What did you do?'}"></textarea>
     <button class="btn" id="logBtn" onclick="submitLog('${mode}')">Add</button>`);
   setTimeout(() => $('logIn')?.focus(), 250);
 };
@@ -1403,29 +1643,12 @@ window.openWeight = () => {
 };
 window.openSteps = () => {
   const k = todayKey();
-  sheet(`<h2>Today's steps</h2><div class="field"><input id="stIn" type="number" inputmode="numeric" placeholder="From your watch" value="${daily[k]?.steps || ''}"></div><button class="btn" onclick="saveSteps()">Save</button>`);
+  sheet(`<h2>Steps</h2><div class="field"><input id="stIn" type="number" inputmode="numeric" placeholder="${daily[k]?.steps ? fmt(daily[k].steps) : 'Steps'}"></div><button class="btn" onclick="saveSteps()">Save</button>`);
   setTimeout(() => $('stIn')?.focus(), 250);
 };
-window.saveSteps = () => { const k = todayKey(), v = parseInt($('stIn').value) || 0; daily[k] = daily[k] || {}; daily[k].steps = v; save(); renderAll(); closeSheet(); toast(v >= stepGoal() ? 'Step goal hit ✓' : fmt(stepGoal() - v) + ' steps to go'); };
+window.saveSteps = () => { const k = todayKey(), v = parseInt($('stIn').value); if (!v && v !== 0) return closeSheet(); daily[k] = daily[k] || {}; daily[k].steps = v; save(); renderAll(); closeSheet(); toast(fmt(v) + ' steps'); };
 window.saveWeight = () => { const kg = parseFloat($('wIn').value); if (!kg) return; weights.push({ ts: Date.now(), kg }); if (!plan()) settings = { ...(settings || {}), plan: makePlan(kg) }; save(); renderAll(); closeSheet(); toast('Weight saved'); };
 window.delW = ts => { if (!confirm('Delete this weigh-in?')) return; weights = weights.filter(w => w.ts !== ts); save(); renderAll(); };
-
-/* ---------- PROGRESS ---------- */
-let range = 30;
-document.querySelectorAll('#range button').forEach(b => b.onclick = () => { range = +b.dataset.r; document.querySelectorAll('#range button').forEach(x => x.classList.toggle('on', x === b)); renderProgress(); });
-function renderProgress() {
-  const s = settings || {}, cw = curWeight(), w = sortedW();
-  $('bigChart').innerHTML = chart(range);
-  const lost = cw && s.start ? r1(s.start - cw) : 0;
-  $('stats').innerHTML = `<div class="stat">${ico('down')}<b>${lost} kg</b><span>since start</span></div>
-    <div class="stat">${ico('flag')}<b>${cw && s.goal ? r1(Math.max(0, cw - s.goal)) : '–'} kg</b><span>to goal</span></div>
-    <div class="stat">${ico('pct')}<b>${s.start ? r1(lost / s.start * 100) : 0}%</b><span>total loss</span></div>`;
-  let gd = '<div class="note" style="margin:0">Set your goal weight in Profile and log your weight to see your plan date.</div>';
-  if (s.goal && cw <= s.goal) gd = `<div class="bigline">Goal reached ♡</div><div class="note">Set a new goal in Profile.</div>`;
-  else if (plan() && s.goal && planDays()) { const e = planEnd(); gd = `<div class="bigline">${new Date(e + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</div>`; }
-  $('goalCard').innerHTML = `<div style="font-size:14px;font-weight:600;margin-bottom:6px">Plan date</div>${gd}`;
-  $('wList').innerHTML = w.length ? [...w].reverse().slice(0, 30).map(p => `<div class="irow"><span>${fmtDay(keyOf(p.ts))} <small>${fmtTime(p.ts)}</small></span><span><b>${r1(p.kg)} kg</b> <button style="border:0;background:none;font-size:18px;color:var(--muted);margin-left:8px" onclick="delW(${p.ts})">×</button></span></div>`).join('') : '<div class="empty">No weigh-ins yet.</div>';
-}
 
 /* ---------- LOCK-IN ---------- */
 function renderLockin() {
@@ -1466,6 +1689,8 @@ window.useSuggest = n => { settings.dailyKcal = n; save(); renderAll(); toast('D
 /* ---------- PROFILE ---------- */
 function renderProfile() {
   const s = settings || {};
+  const bh = s.bmrHist || []; $('bmrCard').innerHTML = card('BMR', `<div class="bmrrow"><b>${fmt(bmrSet())}</b><span>kcal</span>${bh.length > 1 ? spark(bh.map(x => x.v), 160, 40) : ''}</div>`, bh.length ? fmtDay(bh[bh.length - 1].k).slice(4) : '');
+  $('bgCard').innerHTML = card('Background', `<div class="chips" style="justify-content:flex-start;margin:0">${[['waves', 'Waves'], ['time', 'Time of day']].map(([v, l]) => `<button class="${(s.bg || 'waves') === v ? 'on' : ''}" onclick="settings={...(settings||{}),bg:'${v}'};save();applyBg();renderProfile()">${l}</button>`).join('')}</div>`);
   $('pName').textContent = (s.name || 'You') + ' ♡';
   $('pGoal').textContent = s.goal && curWeight() ? 'Lose ' + r1(Math.max(0, curWeight() - s.goal)) + ' kg' : '';
   $('pKcal').textContent = kcalTarget() ? fmt(kcalTarget()) + ' kcal' : '';
@@ -1502,7 +1727,7 @@ window.sheetAllowance = () => {
     <div style="margin-top:12px"><div class="irow"><span>Protein <small>healthy minimum, 0.75g per kg</small></span><b>${protTarget()} g</b></div></div>
     <button class="btn" onclick="saveAllowance()">Save</button><button class="btn link" onclick="restartPlan()">Restart goal plan from today's weight</button>`);
 };
-window.saveAllowance = () => { const shares = {}; Object.keys(SHARE_DEF).forEach(m => shares[m] = +$('aM' + m).value || 0); settings = { ...(settings || {}), baseKcal: +$('aK').value || 1000, stepGoal: +$('aS').value || 10000, shares, addBack: $('aB').checked, bfEnd: $('aBf').value || '12:00', luEnd: $('aLu').value || '18:00', bmrManual: +$('aBmr').value || 1300 }; save(); renderAll(); closeSheet(); toast('Saved'); };
+window.saveAllowance = () => { const shares = {}; Object.keys(SHARE_DEF).forEach(m => shares[m] = +$('aM' + m).value || 0); settings = { ...(settings || {}), baseKcal: +$('aK').value || 1000, stepGoal: +$('aS').value || 10000, shares, addBack: $('aB').checked, bfEnd: $('aBf').value || '12:00', luEnd: $('aLu').value || '18:00', bmrManual: +$('aBmr').value || 1300 }; if (+$('aBmr').value) settings.bmrHist = [...(settings.bmrHist || []).filter(x => x.k !== todayKey()), { k: todayKey(), v: +$('aBmr').value }]; save(); renderAll(); closeSheet(); toast('Saved'); };
 window.useAuto = () => { delete settings.manualKcal; save(); renderAll(); sheetAllowance(); };
 window.sheetKey = () => sheet(`<h2>AI key</h2><div class="field"><input id="sKey" type="password" placeholder="sk-ant-..." autocomplete="off" value="${esc(settings?.key || '')}"></div><div class="note">From platform.claude.com. It's saved only on this phone and only sent to Anthropic.</div><button class="btn" onclick="settings={...(settings||{}),key:$('sKey').value.trim()};save();renderAll();closeSheet();toast('Saved')">Save</button>`);
 window.sheetLabels = () => sheet(`<h2>Saved labels</h2>${products.length ? products.map((p, n) => `<div class="irow"><span>${esc(p.name)}<br><small>${p.serving?.size ? esc(p.serving.size) + ': ' + fmt(p.serving.kcal) + ' kcal · ' : ''}${fmt(p.per100?.kcal || 0)} kcal per 100g</small></span><button style="border:0;background:none;font-size:18px;color:var(--muted)" onclick="products.splice(${n},1);save();renderAll();sheetLabels()">×</button></div>`).join('') : '<div class="empty">Labels you photograph are saved here, so next time you can just type the name.</div>'}`);
@@ -1599,7 +1824,7 @@ function renderPlan() {
     <div class="cal dcal">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(d => `<div class="dow">${d}</div>`).join('')}`;
   for (let i = 0, lead = (new Date(first + 'T12:00').getDay() + 6) % 7; i < lead; i++) h += '<div></div>';
   for (let k = first; k <= last; k = addDays(k, 1)) { const g = dayGoal(k), w = dayWeight(k), met = w != null && g != null && w <= g;
-    h += `<div class="cd ${k === t ? 'today' : ''} ${k < t ? 'past' : ''} ${n && k === end ? 'last' : ''}"><small>${+k.slice(8)}</small>${w != null ? `<b>${met ? '✓' : ''}${(+w).toFixed(1)}</b>` : ''}${g != null ? `<i>${g.toFixed(2)}</i>` : ''}</div>`; }
+    h += `<div class="cd ${k === t ? 'today' : ''} ${k < t ? 'past' : ''} ${n && k === end ? 'last' : ''} ${w != null && g != null ? (met ? 'hit' : 'miss') : ''}"><small>${+k.slice(8)}</small>${w != null ? `<b>${(+w).toFixed(1)}</b>` : ''}${g != null ? `<i>${g.toFixed(2)}</i>` : ''}</div>`; }
   $('planCard').innerHTML = h + '</div>';
 }
 
