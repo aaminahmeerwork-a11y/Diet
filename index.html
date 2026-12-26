@@ -314,6 +314,16 @@ body.tod-evening{--todbg:linear-gradient(180deg,#D9CCF7 0%,#F3D3E2 35%,#FBE7EE 6
 body.tod-night{--todbg:linear-gradient(180deg,#0F2342 0%,#1D3A66 22%,#5C7BA8 38%,#C9D8EE 55%,#EEF3FB 75%)}
 body.tod-night .view>.top h1,body.tod-night .view>.top svg.i,body.tod-night .view>.top{color:#EAF1FB}
 body.tod-night .fastbtn:not(.on){background:rgba(255,255,255,.18);color:#EAF1FB}
+
+.profcard{background:linear-gradient(135deg,#D6E4FA,#E6DEFA 55%,#FBDCE7);border-radius:26px;padding:22px 18px 18px;text-align:center;margin-bottom:16px}
+.profcard .avatar{margin:0 auto 10px;background:rgba(255,255,255,.7)}
+.profcard h2{font-size:22px;font-weight:800;margin-bottom:14px}
+.pchips{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.pchips div{background:rgba(255,255,255,.75);border-radius:16px;padding:10px 4px}
+.pchips b{display:block;font-size:20px;font-weight:800;letter-spacing:-.4px}.pchips span{font-size:11.5px;font-weight:700;color:var(--muted)}
+.lhead{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:4px 6px 8px}
+.ic{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none;font-style:normal}.ic svg.i{width:18px;height:18px}
+.li:last-child{border-bottom:0}
+.wneed{text-align:right;line-height:1.1}.wneed b{display:block;font-size:20px;font-weight:800}.wneed span{font-size:11.5px;font-weight:700;color:var(--muted)}
 </style>
 
 </head>
@@ -328,6 +338,7 @@ body.tod-night .fastbtn:not(.on){background:rgba(255,255,255,.18);color:#EAF1FB}
     <button class="btile wide" style="background:var(--peach)" onclick="go('food')"><div class="calrow">
       <div class="mini"><svg width="86" height="86"><circle cx="43" cy="43" r="36" stroke="var(--track)" stroke-width="9" fill="none"/><circle id="calArc" cx="43" cy="43" r="36" stroke="var(--ink)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 43 43)"/><circle cx="43" cy="43" r="25" stroke="var(--track)" stroke-width="6" fill="none"/><circle id="protArc" cx="43" cy="43" r="25" stroke="#F2C94C" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="157.1" transform="rotate(-90 43 43)"/></svg><div class="pc" id="calPc">0%</div></div>
       <div><b id="calBig">0 / 0</b><div class="sub" id="calLeft"></div></div></div></button>
+    <button class="btile wide" id="weekCard" style="background:var(--lav)" onclick="go('progress')"></button>
     <button class="btile" style="background:var(--yel)" onclick="go('food')"><b id="protBig">0g</b><div class="bar"><i id="protBar"></i></div></button>
     <button class="btile" style="background:var(--grey)" onclick="go('progress')"><b id="wBig">–</b><div id="wSpark"></div></button>
     <button class="btile wide steps" style="background:var(--lav)" id="stepTile" onclick="openSteps()"></button>
@@ -338,7 +349,6 @@ body.tod-night .fastbtn:not(.on){background:rgba(255,255,255,.18);color:#EAF1FB}
     <button class="tile" onclick="openWeight()"><svg class="i"><use href="#i-scale"/></svg>Weight</button>
   </div>
   <div class="actrow"><a href="#" onclick="openLog('activity');return false">Log activity</a><button class="sosbtn" onclick="openSOS()">Craving SOS</button></div>
-  <div class="card" id="weekCard" style="background:var(--lav)"></div>
   <div class="card" id="mealPlan" style="background:var(--grey)"></div>
   <div id="homeTip"></div>
 </section>
@@ -395,19 +405,27 @@ body.tod-night .fastbtn:not(.on){background:rgba(255,255,255,.18);color:#EAF1FB}
 <!-- PROFILE -->
 <section class="view" id="v-profile">
   <div class="top"><h1>Profile</h1><svg class="i" style="width:28px;height:28px"><use href="#i-gear"/></svg></div>
-  <div class="prof">
+  <div class="profcard">
     <div class="avatar"><svg viewBox="10 14 44 40"><path d="M32 30c-6-8-18-12-20-6s10 10 20 6zM32 30c6-8 18-12 20-6s-10 10-20 6z"/><circle cx="32" cy="30" r="3"/><path d="M30 33l-8 18M34 33l8 18"/></svg></div>
-    <h2 id="pName">You ♡</h2><p>On your glow up journey ✨</p>
+    <h2 id="pName">You ♡</h2>
+    <div class="pchips" id="pChips"></div>
   </div>
+  <div class="lhead">Plan</div>
   <div class="list">
-    <button class="li" onclick="sheetNumbers()"><svg class="i"><use href="#i-target"/></svg><span>My Goals</span><small id="pGoal"></small><svg class="i"><use href="#i-right"/></svg></button>
-    <button class="li" onclick="sheetAllowance()"><svg class="i"><use href="#i-flame"/></svg><span>Daily Plan & Meal Times</span><small id="pKcal"></small><svg class="i"><use href="#i-right"/></svg></button>
-    <button class="li" onclick="sheetKey()"><svg class="i"><use href="#i-key"/></svg><span>AI Key</span><small id="pKey"></small><svg class="i"><use href="#i-right"/></svg></button>
-    <button class="li" onclick="go('food')"><svg class="i"><use href="#i-clock"/></svg><span>Past Days</span><svg class="i"><use href="#i-right"/></svg></button>
-    <button class="li" onclick="sheetLabels()"><svg class="i"><use href="#i-camera"/></svg><span>Saved Labels</span><small id="pLabels"></small><svg class="i"><use href="#i-right"/></svg></button>
-    <button class="li" onclick="sheetBackup()"><svg class="i"><use href="#i-save"/></svg><span>Backup & Restore</span><svg class="i"><use href="#i-right"/></svg></button>
-    <button class="li" onclick="settings={...(settings||{}),showLift:!settings?.showLift};save();applyDark();renderAll()"><svg class="i"><use href="#i-dumbbell"/></svg><span>Lift tab</span><small id="pLift"></small><svg class="i"><use href="#i-right"/></svg></button>
-    <button class="li" onclick="showSplash(true)"><svg class="i"><use href="#i-heart"/></svg><span>Today's Quote</span><svg class="i"><use href="#i-right"/></svg></button>
+    <button class="li" onclick="sheetNumbers()"><i class="ic" style="background:#D6E4FA"><svg class="i"><use href="#i-target"/></svg></i><span>My Goals</span><small id="pGoal"></small><svg class="i"><use href="#i-right"/></svg></button>
+    <button class="li" onclick="sheetAllowance()"><i class="ic" style="background:#FFE3D4"><svg class="i"><use href="#i-flame"/></svg></i><span>Daily Plan & Meal Times</span><small id="pKcal"></small><svg class="i"><use href="#i-right"/></svg></button>
+    <button class="li" onclick="settings={...(settings||{}),showLift:!settings?.showLift};save();applyDark();renderAll()"><i class="ic" style="background:#DAF1E3"><svg class="i"><use href="#i-dumbbell"/></svg></i><span>Lift tab</span><small id="pLift"></small><svg class="i"><use href="#i-right"/></svg></button>
+  </div>
+  <div class="lhead">App</div>
+  <div class="list">
+    <button class="li" onclick="sheetKey()"><i class="ic" style="background:#FFF1BF"><svg class="i"><use href="#i-key"/></svg></i><span>AI Key</span><small id="pKey"></small><svg class="i"><use href="#i-right"/></svg></button>
+    <button class="li" onclick="sheetLabels()"><i class="ic" style="background:#E6DEFA"><svg class="i"><use href="#i-camera"/></svg></i><span>Saved Labels</span><small id="pLabels"></small><svg class="i"><use href="#i-right"/></svg></button>
+    <button class="li" onclick="showSplash(true)"><i class="ic" style="background:#FBDCE7"><svg class="i"><use href="#i-heart"/></svg></i><span>Today's Quote</span><svg class="i"><use href="#i-right"/></svg></button>
+  </div>
+  <div class="lhead">Data</div>
+  <div class="list">
+    <button class="li" onclick="go('food')"><i class="ic" style="background:#E9EBF1"><svg class="i"><use href="#i-clock"/></svg></i><span>Past Days</span><svg class="i"><use href="#i-right"/></svg></button>
+    <button class="li" onclick="sheetBackup()"><i class="ic" style="background:#D6E4FA"><svg class="i"><use href="#i-save"/></svg></i><span>Backup & Restore</span><svg class="i"><use href="#i-right"/></svg></button>
   </div>
   <div class="card" id="bmrCard"></div>
   <div class="card" id="bgCard"></div>
@@ -522,12 +540,8 @@ function burned(k) { const steps = daily[k]?.steps || 0, act = dayEntries(k).fil
 function weekDays() { const t = todayKey(), dow = (new Date(t + 'T12:00').getDay() + 6) % 7, out = []; for (let i = 0; i <= dow; i++) out.push(addDays(t, i - dow)); return out; }
 function weekDeficit() { return weekDays().map(k => { const eaten = totals(k).eaten, b = burned(k), logged = dayEntries(k).some(e => e.type === 'food'); return { k, eaten, burned: b.total, def: logged ? b.total - eaten : 0, logged, stepsLogged: b.stepsLogged }; }); }
 function renderWeek() {
-  const days = weekDeficit(), tot = days.reduce((a, d) => a + d.def, 0), kg = Math.abs(tot) / 7700, noSteps = days.filter(d => d.logged && !d.stepsLogged).length;
-  $('weekCard').innerHTML = `<div class="sec" style="margin-top:0"><h2>This week</h2><span class="note" style="margin:0">deficit</span></div>
-    <div class="bigline ${tot < 0 ? 'bad' : ''}">${tot >= 0 ? '' : '+'}${fmt(Math.abs(tot))} <small>/ ${fmt(weekTarget())} kcal</small></div>
-    <div class="track" style="margin-top:10px"><i style="width:${Math.max(0, Math.min(100, tot / weekTarget() * 100))}%"></i></div>
-    <div class="note">≈ ${kg.toFixed(2)} kg</div>
-`;
+  const days = weekDeficit(), tot = days.reduce((a, d) => a + d.def, 0), tg = weekTarget(), left = 7 - ((new Date(todayKey() + 'T12:00').getDay() + 6) % 7), need = Math.max(0, tg - tot);
+  $('weekCard').innerHTML = `<div class="strow"><div><div class="lbl">Week deficit</div><b class="${tot < 0 ? 'bad' : ''}">${tot < 0 ? '−' : ''}${fmt(Math.abs(tot))} <small>/ ${fmt(tg)} kcal</small></b></div><div class="wneed">${need ? `<b>${fmt(Math.ceil(need / left))}</b><span>/day needed</span>` : `<b class="ok">✓</b><span>target hit</span>`}</div></div><div class="bar"><i style="width:${Math.max(0, Math.min(100, tot / tg * 100))}%"></i></div>`;
 }
 const stepGoal = () => settings?.stepGoal || 10000;
 const addBack = t => settings?.addBack ? burned(todayKey()).act : 0;
@@ -1689,6 +1703,8 @@ window.useSuggest = n => { settings.dailyKcal = n; save(); renderAll(); toast('D
 /* ---------- PROFILE ---------- */
 function renderProfile() {
   const s = settings || {};
+  { const w = sortedW(), cw = curWeight(), st = w.length ? w[0].kg : s.start, days = new Set(entries.filter(e => e.type === 'food').map(e => keyOf(e.ts))).size;
+    $('pChips').innerHTML = `<div><b>${cw ? r1(cw) : '–'}</b><span>kg now</span></div><div><b>${st && cw ? r1(Math.max(0, st - cw)) : '–'}</b><span>kg lost</span></div><div><b>${days}</b><span>days logged</span></div>`; }
   const bh = s.bmrHist || []; $('bmrCard').innerHTML = card('BMR', `<div class="bmrrow"><b>${fmt(bmrSet())}</b><span>kcal</span>${bh.length > 1 ? spark(bh.map(x => x.v), 160, 40) : ''}</div>`, bh.length ? fmtDay(bh[bh.length - 1].k).slice(4) : '');
   $('bgCard').innerHTML = card('Background', `<div class="chips" style="justify-content:flex-start;margin:0">${[['waves', 'Waves'], ['time', 'Time of day']].map(([v, l]) => `<button class="${(s.bg || 'waves') === v ? 'on' : ''}" onclick="settings={...(settings||{}),bg:'${v}'};save();applyBg();renderProfile()">${l}</button>`).join('')}</div>`);
   $('pName').textContent = (s.name || 'You') + ' ♡';
@@ -1731,7 +1747,17 @@ window.saveAllowance = () => { const shares = {}; Object.keys(SHARE_DEF).forEach
 window.useAuto = () => { delete settings.manualKcal; save(); renderAll(); sheetAllowance(); };
 window.sheetKey = () => sheet(`<h2>AI key</h2><div class="field"><input id="sKey" type="password" placeholder="sk-ant-..." autocomplete="off" value="${esc(settings?.key || '')}"></div><div class="note">From platform.claude.com. It's saved only on this phone and only sent to Anthropic.</div><button class="btn" onclick="settings={...(settings||{}),key:$('sKey').value.trim()};save();renderAll();closeSheet();toast('Saved')">Save</button>`);
 window.sheetLabels = () => sheet(`<h2>Saved labels</h2>${products.length ? products.map((p, n) => `<div class="irow"><span>${esc(p.name)}<br><small>${p.serving?.size ? esc(p.serving.size) + ': ' + fmt(p.serving.kcal) + ' kcal · ' : ''}${fmt(p.per100?.kcal || 0)} kcal per 100g</small></span><button style="border:0;background:none;font-size:18px;color:var(--muted)" onclick="products.splice(${n},1);save();renderAll();sheetLabels()">×</button></div>`).join('') : '<div class="empty">Labels you photograph are saved here, so next time you can just type the name.</div>'}`);
-window.sheetBackup = () => sheet(`<h2>Backup & restore</h2><button class="btn" onclick="exportData()">Save backup file</button><button class="btn light" onclick="$('impFile').click()">Restore from file</button><div class="note">Restore replaces everything on this phone. Your AI key isn't included in backups.</div>`);
+window.sheetBackup = () => sheet(`<h2>Backup & restore</h2><button class="btn" onclick="exportData()">Save backup file</button><button class="btn light" onclick="$('impFile').click()">Restore from file</button>${entries.some(e => keyOf(e.ts) < CUT) || weights.some(w => keyOf(w.ts) < CUT) ? `<button class="btn link" style="color:var(--red)" onclick="cutOld()">Delete everything before 14 Dec</button>` : ''}`);
+const CUT = '2026-12-14';
+window.cutOld = () => {
+  const nE = entries.filter(e => keyOf(e.ts) < CUT).length, nW = weights.filter(w => keyOf(w.ts) < CUT).length;
+  if (!confirm(`Delete ${nE} food/activity entries and ${nW} weigh-ins from before 14 Dec? A backup file is saved first. This can't be undone.`)) return;
+  exportData();
+  entries = entries.filter(e => keyOf(e.ts) >= CUT); weights = weights.filter(w => keyOf(w.ts) >= CUT);
+  Object.keys(daily).forEach(k => { if (k < CUT) delete daily[k]; });
+  const w = sortedW(); settings = { ...(settings || {}), plan: null, start: w.length ? w[0].kg : settings?.start };
+  save(); renderAll(); closeSheet(); toast('Deleted');
+};
 window.exportData = () => { const blob = new Blob([JSON.stringify({ settings: { ...settings, key: undefined }, entries, weights, lockins, daily, products }, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'diet-backup-' + todayKey() + '.json'; a.click(); };
 $('impFile').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
