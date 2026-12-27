@@ -338,7 +338,6 @@ body.tod-night .fastbtn:not(.on){background:rgba(255,255,255,.18);color:#EAF1FB}
     <button class="btile wide" style="background:var(--peach)" onclick="go('food')"><div class="calrow">
       <div class="mini"><svg width="86" height="86"><circle cx="43" cy="43" r="36" stroke="var(--track)" stroke-width="9" fill="none"/><circle id="calArc" cx="43" cy="43" r="36" stroke="var(--ink)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 43 43)"/><circle cx="43" cy="43" r="25" stroke="var(--track)" stroke-width="6" fill="none"/><circle id="protArc" cx="43" cy="43" r="25" stroke="#F2C94C" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="157.1" transform="rotate(-90 43 43)"/></svg><div class="pc" id="calPc">0%</div></div>
       <div><b id="calBig">0 / 0</b><div class="sub" id="calLeft"></div></div></div></button>
-    <button class="btile wide" id="weekCard" style="background:var(--lav)" onclick="go('progress')"></button>
     <button class="btile" style="background:var(--yel)" onclick="go('food')"><b id="protBig">0g</b><div class="bar"><i id="protBar"></i></div></button>
     <button class="btile" style="background:var(--grey)" onclick="go('progress')"><b id="wBig">–</b><div id="wSpark"></div></button>
     <button class="btile wide steps" style="background:var(--lav)" id="stepTile" onclick="openSteps()"></button>
@@ -542,6 +541,7 @@ function burned(k) { const steps = daily[k]?.steps || 0, act = dayEntries(k).fil
 function weekDays() { const t = todayKey(), dow = (new Date(t + 'T12:00').getDay() + 6) % 7, out = []; for (let i = 0; i <= dow; i++) out.push(addDays(t, i - dow)); return out; }
 function weekDeficit() { return weekDays().map(k => { const eaten = totals(k).eaten, b = burned(k), logged = dayEntries(k).some(e => e.type === 'food'); return { k, eaten, burned: b.total, def: logged ? b.total - eaten : 0, logged, stepsLogged: b.stepsLogged }; }); }
 function renderWeek() {
+  if (!$('weekCard')) return;
   const days = weekDeficit(), tot = days.reduce((a, d) => a + d.def, 0), tg = weekTarget(), left = 7 - ((new Date(todayKey() + 'T12:00').getDay() + 6) % 7), need = Math.max(0, tg - tot);
   $('weekCard').innerHTML = `<div class="strow"><div><div class="lbl">Week deficit</div><b class="${tot < 0 ? 'bad' : ''}">${tot < 0 ? '−' : ''}${fmt(Math.abs(tot))} <small>/ ${fmt(tg)} kcal</small></b></div><div class="wneed">${need ? `<b>${fmt(Math.ceil(need / left))}</b><span>/day needed</span>` : `<b class="ok">✓</b><span>target hit</span>`}</div></div><div class="bar"><i style="width:${Math.max(0, Math.min(100, tot / tg * 100))}%"></i></div>`;
 }
