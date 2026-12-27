@@ -521,9 +521,11 @@ function bmr() { const s = settings, w = curWeight(); if (!s || !w || !s.height 
 function maintenance() { const b = bmr(); return b ? Math.round(b * (+settings.life || 1.2)) : null; }
 const minKcal = () => settings?.sex === 'm' ? 1500 : 1200;
 function autoKcal() { const m = maintenance(); if (!m) return null; return Math.max(minKcal(), Math.round(m - (settings.rate || 0.5) * 7700 / 7)); }
-const STEP_K = 0.045;
+const STEP_K = 0.04, STEP_FROM = '2026-12-27'; // 0.045 before 27 Dec
+const stepK = k => k < STEP_FROM ? 0.045 : STEP_K;
+const WEIGH_FROM = '2026-12-27', isWeighDay = k => (((daysBetween(WEIGH_FROM, k)) % 3) + 3) % 3 === 0;
 const baseKcal = () => settings?.baseKcal || 1000;
-const kcalTarget = (k = todayKey()) => Math.round(baseKcal() + (daily[k]?.steps || 0) * STEP_K);
+const kcalTarget = (k = todayKey()) => Math.round(baseKcal() + (daily[k]?.steps || 0) * stepK(k));
 const MEAL_DEF = { Breakfast: 350, Lunch: 400, Snack: 100, Dinner: 550 };
 const RAMADAN = ['2027-02-08', '2027-03-09'];
 const isFast = (k = todayKey()) => daily[k]?.fast ?? (k >= RAMADAN[0] && k <= RAMADAN[1]);
@@ -536,7 +538,7 @@ const mealTargets = (k = todayKey()) => { if (isFast(k)) { const t = kcalTarget(
 const weekTarget = () => Math.round((bmrSet() * 1.15 - baseKcal()) * 7);
 const bmrSet = () => settings?.bmrManual || 1300;
 const isWalk = i => i.walk === true || /walk|stroll|steps/i.test(i.name || '');
-function burned(k) { const steps = daily[k]?.steps || 0, act = dayEntries(k).filter(e => e.type !== 'food').reduce((a, e) => a + e.items.filter(i => !isWalk(i)).reduce((b, i) => b + (+i.kcal || 0), 0), 0); return { base: Math.round(bmrSet() * 1.15), steps: Math.round(steps * STEP_K), act: Math.round(act), total: Math.round(bmrSet() * 1.15 + steps * STEP_K + act), stepsLogged: !!daily[k]?.steps }; }
+function burned(k) { const steps = daily[k]?.steps || 0, act = dayEntries(k).filter(e => e.type !== 'food').reduce((a, e) => a + e.items.filter(i => !isWalk(i)).reduce((b, i) => b + (+i.kcal || 0), 0), 0); return { base: Math.round(bmrSet() * 1.15), steps: Math.round(steps * stepK(k)), act: Math.round(act), total: Math.round(bmrSet() * 1.15 + steps * stepK(k) + act), stepsLogged: !!daily[k]?.steps }; }
 function weekDays() { const t = todayKey(), dow = (new Date(t + 'T12:00').getDay() + 6) % 7, out = []; for (let i = 0; i <= dow; i++) out.push(addDays(t, i - dow)); return out; }
 function weekDeficit() { return weekDays().map(k => { const eaten = totals(k).eaten, b = burned(k), logged = dayEntries(k).some(e => e.type === 'food'); return { k, eaten, burned: b.total, def: logged ? b.total - eaten : 0, logged, stepsLogged: b.stepsLogged }; }); }
 function renderWeek() {
@@ -1381,8 +1383,8 @@ function renderProgress() {
   $('stepBars').innerHTML = card('Steps', barChart(d14.map((k, i) => ({ v: st[i], label: 'MTWTFSS'[(new Date(k + 'T12:00').getDay() + 6) % 7] })), { target: sg, fmtV: v => (v / 1000).toFixed(1) + 'k', colour: it => it.v >= sg ? '#7BC9A0' : '#B9A7F0', h: 140 }), 'avg ' + fmt(Math.round(stAvg)));
   // consistency
   const past = rangeDays(15).slice(0, 14), lg = past.filter(dayLogged);
-  const under = lg.filter(k => totals(k).eaten <= kcalTarget(k)).length, hit = past.filter(k => (daily[k]?.steps || 0) >= sg).length, wi = past.filter(k => w.some(p => keyOf(p.ts) === k)).length;
-  $('rings').innerHTML = card('Last 14 days', `<div class="rings">${ringMini(under / 14, 'under kcal', under + '/14', '#1F5FA8')}${ringMini(hit / 14, '10k steps', hit + '/14', '#7BC9A0')}${ringMini(wi / 14, 'weighed', wi + '/14', '#E0709B')}</div>`);
+  const under = lg.filter(k => totals(k).eaten <= kcalTarget(k)).length, hit = past.filter(k => (daily[k]?.steps || 0) >= sg).length, wi = past.filter(k => w.some(p => keyOf(p.ts) === k)).length, wExp = Math.max(1, past.filter(isWeighDay).length);
+  $('rings').innerHTML = card('Last 14 days', `<div class="rings">${ringMini(under / 14, 'under kcal', under + '/14', '#1F5FA8')}${ringMini(hit / 14, '10k steps', hit + '/14', '#7BC9A0')}${ringMini(Math.min(wi, wExp) / wExp, 'weighed', Math.min(wi, wExp) + '/' + wExp, '#E0709B')}</div>`);
   // table
   $('wList').innerHTML = w.length ? `<table class="wt"><tr><th>Date</th><th>kg</th><th>±</th><th>7d avg</th><th></th></tr>${[...w].reverse().slice(0, 30).map((p, i, arr) => { const prev = arr[i + 1], d = prev ? p.kg - prev.kg : null; return `<tr><td>${fmtDay(keyOf(p.ts)).slice(0, 10)}</td><td><b>${r1(p.kg)}</b></td><td class="${d == null ? '' : d > 0 ? 'bad' : 'ok'}">${d == null ? '' : (d > 0 ? '+' : '') + d.toFixed(1)}</td><td>${maAt(p.ts).toFixed(2)}</td><td><button onclick="delW(${p.ts})">×</button></td></tr>`; }).join('')}</table>` : '<div class="empty">No weigh-ins yet.</div>';
 }
@@ -1845,12 +1847,12 @@ function renderPlan() {
   const y = planMon.getFullYear(), m = planMon.getMonth(), first = keyOf(new Date(y, m, 1, 12)), last = keyOf(new Date(y, m + 1, 0, 12));
   const minMon = new Date(p.start + 'T12:00'), maxMon = new Date(end + 'T12:00'), canBack = y * 12 + m > minMon.getFullYear() * 12 + minMon.getMonth(), canFwd = y * 12 + m < maxMon.getFullYear() * 12 + maxMon.getMonth();
   let h = `<div class="sec" style="margin-top:0"><h2>Goal plan</h2><span class="note" style="margin:0">${PLAN_RATE} kg a week</span></div>
-    <div class="row" style="margin-bottom:12px"><div class="stat" style="background:var(--sky)"><span>Today's goal</span><b>${tg != null ? tg.toFixed(2) + ' kg' : '–'}</b></div><div class="stat" style="background:var(--sage)"><span>Final goal</span><b>${(+settings.goal).toFixed(1)} kg</b><small>${n ? 'by ' + fmtDay(end).slice(4) + ' ' + end.slice(0, 4) : 'reached'}</small></div></div>
+    <div class="row" style="margin-bottom:12px">${(() => { let nk = t; while (!isWeighDay(nk)) nk = addDays(nk, 1); const ng = dayGoal(nk); return `<div class="stat" style="background:var(--sky)"><span>${nk === t ? "Today's goal" : 'Next weigh-in · ' + fmtDay(nk).slice(0, 3)}</span><b>${ng != null ? ng.toFixed(2) + ' kg' : '–'}</b></div>`; })()}<div class="stat" style="background:var(--sage)"><span>Final goal</span><b>${(+settings.goal).toFixed(1)} kg</b><small>${n ? 'by ' + fmtDay(end).slice(4) + ' ' + end.slice(0, 4) : 'reached'}</small></div></div>
     <div class="monbar"><button class="arrow" ${canBack ? '' : 'disabled'} onclick="shiftMon(-1)">${ico('left')}</button><b>${planMon.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</b><button class="arrow" ${canFwd ? '' : 'disabled'} onclick="shiftMon(1)">${ico('right')}</button></div>
     <div class="cal dcal">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(d => `<div class="dow">${d}</div>`).join('')}`;
   for (let i = 0, lead = (new Date(first + 'T12:00').getDay() + 6) % 7; i < lead; i++) h += '<div></div>';
   for (let k = first; k <= last; k = addDays(k, 1)) { const g = dayGoal(k), w = dayWeight(k), met = w != null && g != null && w <= g;
-    h += `<div class="cd ${k === t ? 'today' : ''} ${k < t ? 'past' : ''} ${n && k === end ? 'last' : ''} ${w != null && g != null ? (met ? 'hit' : 'miss') : ''}"><small>${+k.slice(8)}</small>${w != null ? `<b>${(+w).toFixed(1)}</b>` : ''}${g != null ? `<i>${g.toFixed(2)}</i>` : ''}</div>`; }
+    h += `<div class="cd ${k === t ? 'today' : ''} ${k < t ? 'past' : ''} ${n && k === end ? 'last' : ''} ${w != null && g != null ? (met ? 'hit' : 'miss') : ''}"><small>${+k.slice(8)}</small>${w != null ? `<b>${(+w).toFixed(1)}</b>` : ''}${g != null && (k < WEIGH_FROM || isWeighDay(k) || w != null) ? `<i>${g.toFixed(2)}</i>` : ''}</div>`; }
   $('planCard').innerHTML = h + '</div>';
 }
 
