@@ -1355,10 +1355,10 @@ function renderProgress() {
   $('plateau').innerHTML = plateauCard();
   // journey
   const lost = start && cw ? Math.max(0, start - cw) : 0, total = start && goal ? start - goal : 0, frac = total > 0 ? lost / total : 0, sl = trend();
-  const tg = dayGoal(todayKey()), vs = tg != null && cw ? tg - cw : null, maNow = w.length ? maAt(Date.now()) : null;
+  const p0 = plan(), tg = p0 ? Math.max(+(goal || 0), p0.kg - PLAN_RATE / 7 * daysBetween(p0.start, todayKey())) : null, vs = tg != null && cw ? tg - cw : null, maNow = w.length ? maAt(Date.now()) : null;
   const proj = sl != null && sl < 0 && goal && maNow ? addDays(todayKey(), Math.ceil((maNow - goal) / -sl)) : null;
   $('journey').innerHTML = `<div class="jrow">${donut([{ v: lost, c: '#1F5FA8' }, { v: Math.max(0, total - lost), c: 'transparent' }], 138, 16, `<b>${Math.round(frac * 100)}%</b><span>${r1(lost)} kg lost</span><span>${goal && cw ? r1(Math.max(0, cw - goal)) : '–'} kg to go</span>`)}
-    <div class="kn"><div><span>Rate</span><b>${sl != null ? (sl * 7 > 0 ? '+' : '') + (sl * 7).toFixed(2) : '–'}</b><small>kg/week</small></div><div><span>vs plan</span><b class="${vs != null && vs < 0 ? 'bad' : 'ok'}">${vs != null ? (vs >= 0 ? '−' : '+') + Math.abs(vs).toFixed(2) : '–'}</b><small>kg</small></div><div><span>Projected</span><b>${proj ? fmtDay(proj).slice(4) : '–'}</b><small>${proj ? proj.slice(0, 4) : 'at your pace'}</small></div><div><span>Lowest</span><b>${w.length ? r1(Math.min(...w.map(p => p.kg))) : '–'}</b><small>kg</small></div></div></div>`;
+    <div class="kn"><div><span>Rate</span><b>${sl != null ? (sl * 7 > 0 ? '+' : '') + (sl * 7).toFixed(2) : '–'}</b><small>kg/week</small></div><div><span>vs original plan</span><b class="${vs != null && vs < 0 ? 'bad' : 'ok'}">${vs != null ? Math.abs(vs).toFixed(2) : '–'}</b><small>kg ${vs != null && vs < 0 ? 'behind' : 'ahead'}</small></div><div><span>Projected</span><b>${proj ? fmtDay(proj).slice(4) : '–'}</b><small>${proj ? proj.slice(0, 4) : 'at your pace'}</small></div><div><span>Lowest</span><b>${w.length ? r1(Math.min(...w.map(p => p.kg))) : '–'}</b><small>kg</small></div></div></div>`;
   $('bigChart').innerHTML = chart(range);
   // weekly deficit + expected vs actual
   const ws = weekStats(8), wt = weekTarget();
