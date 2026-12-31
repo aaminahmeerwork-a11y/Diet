@@ -1880,7 +1880,8 @@ function seedDemo() {
 }
 
 /* ---------- start ---------- */
-history.replaceState({ v: 'home' }, '');
+const QUICK = new URLSearchParams(location.search).get('log');
+history.replaceState({ v: 'home' }, '', location.pathname);
 window.addEventListener('popstate', e => {
   if ($('modal').classList.contains('on')) { $('modal').classList.remove('on'); return; }
   if ($('splash').classList.contains('on')) { $('splash').classList.remove('on'); const k = todayKey(); daily[k] = daily[k] || {}; daily[k].splashSeen = true; save(); return; }
@@ -1893,6 +1894,7 @@ applyDark();
 closeFinishedLocks(); save();
 renderAll();
 if (!settings) { go('profile'); setTimeout(() => { sheetNumbers(); toast('Welcome to Diet ♡ Fill in your goals to start.'); }, 300); }
+else if (['food', 'steps', 'weight'].includes(QUICK)) setTimeout(() => QUICK === 'food' ? openLog('food') : QUICK === 'steps' ? openSteps() : openWeight(), 250);
 else if (needCheckin()) setTimeout(showCheckin, 200); else showSplash();
 if (!DEMO && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
